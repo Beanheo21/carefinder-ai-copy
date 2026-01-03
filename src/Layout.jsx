@@ -2,18 +2,18 @@ import { Link, useLocation } from 'react-router-dom';
 import { createPageUrl } from '@/utils';
 import { useState } from 'react';
 import { Button } from '@/components/ui/button';
-import { 
-  Heart, Menu, X, Home, Search, AlertTriangle, 
-  Building2, Info, Shield, MessageSquare, Phone
-} from 'lucide-react';
+import {
+  Heart, Menu, X, Home, Search, AlertTriangle,
+  Building2, Info, Shield, MessageSquare, Phone } from
+'lucide-react';
 
 const NAV_ITEMS = [
-  { name: 'Home', icon: Home },
-  { name: 'FindCare', label: 'Find Care', icon: Search },
-  { name: 'Emergency', icon: AlertTriangle },
-  { name: 'Hospitals', icon: Building2 },
-  { name: 'About', icon: Info },
-];
+{ name: 'Home', icon: Home },
+{ name: 'FindCare', label: 'Find Care', icon: Search },
+{ name: 'Emergency', icon: AlertTriangle },
+{ name: 'Hospitals', icon: Building2 },
+{ name: 'About', icon: Info }];
+
 
 export default function Layout({ children, currentPageName }) {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
@@ -29,65 +29,65 @@ export default function Layout({ children, currentPageName }) {
               <div className="w-10 h-10 bg-gradient-to-br from-blue-600 to-teal-500 rounded-xl flex items-center justify-center">
                 <Heart className="w-5 h-5 text-white" />
               </div>
-              <span className="font-bold text-xl text-gray-900 hidden sm:block">CareGuide</span>
+              <span className="font-bold text-xl text-gray-900 hidden sm:block">VitaGuide</span>
             </Link>
 
             {/* Desktop Nav */}
             <nav className="hidden md:flex items-center gap-1">
-              {NAV_ITEMS.map(item => {
+              {NAV_ITEMS.map((item) => {
                 const isActive = currentPageName === item.name;
                 return (
                   <Link
                     key={item.name}
                     to={createPageUrl(item.name)}
                     className={`px-4 py-2 rounded-lg text-sm font-medium transition-all ${
-                      isActive 
-                        ? 'bg-blue-50 text-blue-700' 
-                        : 'text-gray-600 hover:text-gray-900 hover:bg-gray-50'
-                    }`}
-                  >
+                    isActive ?
+                    'bg-blue-50 text-blue-700' :
+                    'text-gray-600 hover:text-gray-900 hover:bg-gray-50'}`
+                    }>
+
                     {item.label || item.name}
-                  </Link>
-                );
+                  </Link>);
+
               })}
             </nav>
 
             {/* Mobile Menu Button */}
             <button
               onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-              className="md:hidden p-2 rounded-lg hover:bg-gray-100"
-            >
+              className="md:hidden p-2 rounded-lg hover:bg-gray-100">
+
               {mobileMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
             </button>
           </div>
         </div>
 
         {/* Mobile Nav */}
-        {mobileMenuOpen && (
-          <div className="md:hidden border-t border-gray-100 bg-white">
+        {mobileMenuOpen &&
+        <div className="md:hidden border-t border-gray-100 bg-white">
             <nav className="px-6 py-4 space-y-2">
-              {NAV_ITEMS.map(item => {
-                const Icon = item.icon;
-                const isActive = currentPageName === item.name;
-                return (
-                  <Link
-                    key={item.name}
-                    to={createPageUrl(item.name)}
-                    onClick={() => setMobileMenuOpen(false)}
-                    className={`flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-medium transition-all ${
-                      isActive 
-                        ? 'bg-blue-50 text-blue-700' 
-                        : 'text-gray-600 hover:bg-gray-50'
-                    }`}
-                  >
+              {NAV_ITEMS.map((item) => {
+              const Icon = item.icon;
+              const isActive = currentPageName === item.name;
+              return (
+                <Link
+                  key={item.name}
+                  to={createPageUrl(item.name)}
+                  onClick={() => setMobileMenuOpen(false)}
+                  className={`flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-medium transition-all ${
+                  isActive ?
+                  'bg-blue-50 text-blue-700' :
+                  'text-gray-600 hover:bg-gray-50'}`
+                  }>
+
                     <Icon className="w-5 h-5" />
                     {item.label || item.name}
-                  </Link>
-                );
-              })}
+                  </Link>);
+
+            })}
             </nav>
           </div>
-        )}
+        }
       </header>
 
       {/* Main Content */}
@@ -116,16 +116,16 @@ export default function Layout({ children, currentPageName }) {
             <div>
               <h3 className="font-semibold mb-4">Quick Links</h3>
               <ul className="space-y-2">
-                {['FindCare', 'Emergency', 'Hospitals'].map(page => (
-                  <li key={page}>
-                    <Link 
-                      to={createPageUrl(page)} 
-                      className="text-slate-400 hover:text-white text-sm transition-colors"
-                    >
+                {['FindCare', 'Emergency', 'Hospitals'].map((page) =>
+                <li key={page}>
+                    <Link
+                    to={createPageUrl(page)}
+                    className="text-slate-400 hover:text-white text-sm transition-colors">
+
                       {page === 'FindCare' ? 'Find Care' : page}
                     </Link>
                   </li>
-                ))}
+                )}
               </ul>
             </div>
 
@@ -134,29 +134,29 @@ export default function Layout({ children, currentPageName }) {
               <h3 className="font-semibold mb-4">About</h3>
               <ul className="space-y-2">
                 {[
-                  { page: 'About', label: 'About Us' },
-                  { page: 'Safety', label: 'Safety & Disclaimer' },
-                  { page: 'Feedback', label: 'Give Feedback' },
-                ].map(item => (
-                  <li key={item.page}>
-                    <Link 
-                      to={createPageUrl(item.page)} 
-                      className="text-slate-400 hover:text-white text-sm transition-colors"
-                    >
+                { page: 'About', label: 'About Us' },
+                { page: 'Safety', label: 'Safety & Disclaimer' },
+                { page: 'Feedback', label: 'Give Feedback' }].
+                map((item) =>
+                <li key={item.page}>
+                    <Link
+                    to={createPageUrl(item.page)}
+                    className="text-slate-400 hover:text-white text-sm transition-colors">
+
                       {item.label}
                     </Link>
                   </li>
-                ))}
+                )}
               </ul>
             </div>
 
             {/* Emergency */}
             <div>
               <h3 className="font-semibold mb-4">Emergency</h3>
-              <a 
-                href="tel:911" 
-                className="inline-flex items-center gap-2 bg-red-600 hover:bg-red-700 px-4 py-2 rounded-lg font-medium transition-colors"
-              >
+              <a
+                href="tel:911"
+                className="inline-flex items-center gap-2 bg-red-600 hover:bg-red-700 px-4 py-2 rounded-lg font-medium transition-colors">
+
                 <Phone className="w-4 h-4" />
                 Call 911
               </a>
@@ -172,17 +172,17 @@ export default function Layout({ children, currentPageName }) {
               © {new Date().getFullYear()} CareGuide. A student-built project for community health.
             </p>
             <div className="flex items-center gap-4">
-              <Link 
-                to={createPageUrl('Safety')} 
-                className="text-slate-400 hover:text-white text-sm flex items-center gap-1.5"
-              >
+              <Link
+                to={createPageUrl('Safety')}
+                className="text-slate-400 hover:text-white text-sm flex items-center gap-1.5">
+
                 <Shield className="w-4 h-4" />
                 Disclaimer
               </Link>
-              <Link 
-                to={createPageUrl('Feedback')} 
-                className="text-slate-400 hover:text-white text-sm flex items-center gap-1.5"
-              >
+              <Link
+                to={createPageUrl('Feedback')}
+                className="text-slate-400 hover:text-white text-sm flex items-center gap-1.5">
+
                 <MessageSquare className="w-4 h-4" />
                 Feedback
               </Link>
@@ -190,6 +190,6 @@ export default function Layout({ children, currentPageName }) {
           </div>
         </div>
       </footer>
-    </div>
-  );
+    </div>);
+
 }
