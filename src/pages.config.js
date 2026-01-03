@@ -1,23 +1,23 @@
-import Home from './pages/Home';
-import FindCare from './pages/FindCare';
-import Emergency from './pages/Emergency';
-import Hospitals from './pages/Hospitals';
 import About from './pages/About';
-import Safety from './pages/Safety';
-import Feedback from './pages/Feedback';
 import AdminImport from './pages/AdminImport';
+import Emergency from './pages/Emergency';
+import Feedback from './pages/Feedback';
+import FindCare from './pages/FindCare';
+import Home from './pages/Home';
+import Hospitals from './pages/Hospitals';
+import Safety from './pages/Safety';
 import __Layout from './Layout.jsx';
 
 
 export const PAGES = {
-    "Home": Home,
-    "FindCare": FindCare,
-    "Emergency": Emergency,
-    "Hospitals": Hospitals,
     "About": About,
-    "Safety": Safety,
-    "Feedback": Feedback,
     "AdminImport": AdminImport,
+    "Emergency": Emergency,
+    "Feedback": Feedback,
+    "FindCare": FindCare,
+    "Home": Home,
+    "Hospitals": Hospitals,
+    "Safety": Safety,
 }
 
 export const pagesConfig = {

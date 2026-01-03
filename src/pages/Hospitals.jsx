@@ -6,7 +6,7 @@ import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
 import { 
   Search, Building2, Filter, X, Loader2, 
-  CheckCircle, AlertCircle, DollarSign 
+  CheckCircle, AlertCircle, DollarSign, MapPin 
 } from 'lucide-react';
 import HospitalCard from '@/components/shared/HospitalCard';
 import DisclaimerBanner from '@/components/shared/DisclaimerBanner';
@@ -21,6 +21,9 @@ const FILTERS = [
 export default function Hospitals() {
   const [searchQuery, setSearchQuery] = useState('');
   const [activeFilters, setActiveFilters] = useState([]);
+  const [userLocation, setUserLocation] = useState(null);
+  const [locationLoading, setLocationLoading] = useState(false);
+  const [sortByDistance, setSortByDistance] = useState(false);
 
   const { data: hospitals = [], isLoading } = useQuery({
     queryKey: ['hospitals'],
@@ -40,6 +43,42 @@ export default function Hospitals() {
     setSearchQuery('');
   };
 
+  const getUserLocation = () => {
+    setLocationLoading(true);
+    if (navigator.geolocation) {
+      navigator.geolocation.getCurrentPosition(
+        (position) => {
+          setUserLocation({
+            lat: position.coords.latitude,
+            lng: position.coords.longitude
+          });
+          setSortByDistance(true);
+          setLocationLoading(false);
+        },
+        (error) => {
+          console.error('Error getting location:', error);
+          alert('Unable to get your location. Please allow location access in your browser.');
+          setLocationLoading(false);
+        }
+      );
+    } else {
+      alert('Geolocation is not supported by your browser');
+      setLocationLoading(false);
+    }
+  };
+
+  const calculateDistance = (lat1, lon1, lat2, lon2) => {
+    const R = 3959; // Radius of Earth in miles
+    const dLat = (lat2 - lat1) * Math.PI / 180;
+    const dLon = (lon2 - lon1) * Math.PI / 180;
+    const a = 
+      Math.sin(dLat/2) * Math.sin(dLat/2) +
+      Math.cos(lat1 * Math.PI / 180) * Math.cos(lat2 * Math.PI / 180) *
+      Math.sin(dLon/2) * Math.sin(dLon/2);
+    const c = 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1-a));
+    return R * c;
+  };
+
   const filteredHospitals = hospitals.filter(hospital => {
     // Search filter
     const matchesSearch = !searchQuery || 
@@ -57,6 +96,24 @@ export default function Hospitals() {
 
     return matchesSearch && matchesFilters;
   });
+
+  // Calculate distances and sort if user location is available
+  const hospitalsWithDistance = filteredHospitals.map(hospital => {
+    if (userLocation && hospital.latitude && hospital.longitude) {
+      const distance = calculateDistance(
+        userLocation.lat,
+        userLocation.lng,
+        hospital.latitude,
+        hospital.longitude
+      );
+      return { ...hospital, distance };
+    }
+    return hospital;
+  });
+
+  const sortedHospitals = sortByDistance && userLocation
+    ? [...hospitalsWithDistance].sort((a, b) => (a.distance || Infinity) - (b.distance || Infinity))
+    : hospitalsWithDistance;
 
   return (
     <div className="min-h-screen bg-gradient-to-b from-slate-50 to-white">
@@ -84,6 +141,17 @@ export default function Hospitals() {
                 className="pl-12 h-12 text-lg border-gray-200"
               />
             </div>
+            <Button 
+              onClick={getUserLocation}
+              disabled={locationLoading}
+              className="bg-blue-600 hover:bg-blue-700 gap-2 whitespace-nowrap"
+            >
+              {locationLoading ? (
+                <><Loader2 className="w-4 h-4 animate-spin" /> Getting Location...</>
+              ) : (
+                <><MapPin className="w-4 h-4" /> Find Nearby</>
+              )}
+            </Button>
             {(activeFilters.length > 0 || searchQuery) && (
               <Button 
                 variant="outline" 
@@ -124,7 +192,8 @@ export default function Hospitals() {
         {/* Results Count */}
         <div className="flex items-center justify-between mb-6">
           <p className="text-gray-600">
-            {isLoading ? 'Loading...' : `${filteredHospitals.length} facilities found`}
+            {isLoading ? 'Loading...' : `${sortedHospitals.length} facilities found`}
+            {sortByDistance && userLocation && ' - sorted by distance'}
           </p>
           <Badge variant="outline" className="text-gray-500">
             <CheckCircle className="w-3.5 h-3.5 mr-1.5" />
@@ -137,7 +206,7 @@ export default function Hospitals() {
           <div className="flex items-center justify-center py-20">
             <Loader2 className="w-8 h-8 animate-spin text-blue-600" />
           </div>
-        ) : filteredHospitals.length === 0 ? (
+        ) : sortedHospitals.length === 0 ? (
           <div className="text-center py-20 bg-white rounded-2xl border border-gray-100">
             <Building2 className="w-16 h-16 text-gray-300 mx-auto mb-4" />
             <h3 className="text-xl font-semibold text-gray-900 mb-2">No facilities found</h3>
@@ -154,8 +223,16 @@ export default function Hospitals() {
           </div>
         ) : (
           <div className="grid lg:grid-cols-2 gap-6">
-            {filteredHospitals.map(hospital => (
-              <HospitalCard key={hospital.id} hospital={hospital} />
+            {sortedHospitals.map(hospital => (
+              <div key={hospital.id}>
+                <HospitalCard hospital={hospital} />
+                {hospital.distance && (
+                  <div className="mt-2 text-sm text-blue-600 font-medium flex items-center gap-1.5">
+                    <MapPin className="w-4 h-4" />
+                    {hospital.distance.toFixed(1)} miles away
+                  </div>
+                )}
+              </div>
             ))}
           </div>
         )}
