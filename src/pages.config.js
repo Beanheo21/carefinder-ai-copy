@@ -5,6 +5,8 @@ import Hospitals from './pages/Hospitals';
 import About from './pages/About';
 import Safety from './pages/Safety';
 import Feedback from './pages/Feedback';
+import AdminImport from './pages/AdminImport';
+import __Layout from './Layout.jsx';
 
 
 export const PAGES = {
@@ -15,9 +17,11 @@ export const PAGES = {
     "About": About,
     "Safety": Safety,
     "Feedback": Feedback,
+    "AdminImport": AdminImport,
 }
 
 export const pagesConfig = {
     mainPage: "Home",
     Pages: PAGES,
+    Layout: __Layout,
 };
