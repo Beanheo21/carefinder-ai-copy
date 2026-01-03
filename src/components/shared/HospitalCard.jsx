@@ -1,0 +1,130 @@
+import { MapPin, Phone, Clock, CheckCircle, DollarSign, Stethoscope } from 'lucide-react';
+import { Badge } from '@/components/ui/badge';
+import { Button } from '@/components/ui/button';
+
+export default function HospitalCard({ hospital, showReason = false, reason = '' }) {
+  const typeLabels = {
+    hospital: 'Hospital',
+    urgent_care: 'Urgent Care',
+    clinic: 'Clinic',
+    mental_health: 'Mental Health',
+    free_clinic: 'Free Clinic'
+  };
+
+  const typeColors = {
+    hospital: 'bg-blue-100 text-blue-700',
+    urgent_care: 'bg-teal-100 text-teal-700',
+    clinic: 'bg-purple-100 text-purple-700',
+    mental_health: 'bg-pink-100 text-pink-700',
+    free_clinic: 'bg-green-100 text-green-700'
+  };
+
+  return (
+    <div className="bg-white rounded-2xl border border-gray-100 p-6 hover:shadow-lg hover:shadow-gray-100 transition-all duration-300">
+      <div className="flex items-start justify-between gap-4 mb-4">
+        <div className="flex-1">
+          <div className="flex items-center gap-2 mb-2">
+            <Badge className={`${typeColors[hospital.type]} font-medium`}>
+              {typeLabels[hospital.type]}
+            </Badge>
+            {hospital.has_er && (
+              <Badge className="bg-red-100 text-red-700 font-medium">ER Available</Badge>
+            )}
+            {hospital.verified && (
+              <Badge variant="outline" className="text-green-600 border-green-200 gap-1">
+                <CheckCircle className="w-3 h-3" /> Verified
+              </Badge>
+            )}
+          </div>
+          <h3 className="text-xl font-semibold text-gray-900">{hospital.name}</h3>
+        </div>
+      </div>
+
+      <div className="space-y-3 mb-5">
+        <div className="flex items-start gap-3 text-gray-600">
+          <MapPin className="w-5 h-5 text-gray-400 flex-shrink-0 mt-0.5" />
+          <span className="text-sm">{hospital.address}</span>
+        </div>
+        
+        {hospital.phone && (
+          <div className="flex items-center gap-3 text-gray-600">
+            <Phone className="w-5 h-5 text-gray-400 flex-shrink-0" />
+            <a href={`tel:${hospital.phone}`} className="text-sm hover:text-blue-600">
+              {hospital.phone}
+            </a>
+          </div>
+        )}
+        
+        {hospital.hours && (
+          <div className="flex items-center gap-3 text-gray-600">
+            <Clock className="w-5 h-5 text-gray-400 flex-shrink-0" />
+            <span className="text-sm">{hospital.hours}</span>
+          </div>
+        )}
+
+        <div className="flex flex-wrap gap-2 pt-2">
+          {hospital.accepts_walkins && (
+            <span className="inline-flex items-center gap-1.5 text-xs font-medium text-gray-600 bg-gray-100 px-3 py-1.5 rounded-full">
+              <CheckCircle className="w-3.5 h-3.5 text-green-500" />
+              Walk-ins Welcome
+            </span>
+          )}
+          {hospital.low_cost && (
+            <span className="inline-flex items-center gap-1.5 text-xs font-medium text-gray-600 bg-gray-100 px-3 py-1.5 rounded-full">
+              <DollarSign className="w-3.5 h-3.5 text-green-500" />
+              Low Cost Options
+            </span>
+          )}
+          {hospital.wait_time_estimate && (
+            <span className="inline-flex items-center gap-1.5 text-xs font-medium text-gray-600 bg-gray-100 px-3 py-1.5 rounded-full">
+              <Clock className="w-3.5 h-3.5 text-blue-500" />
+              ~{hospital.wait_time_estimate} wait
+            </span>
+          )}
+        </div>
+
+        {hospital.specialties?.length > 0 && (
+          <div className="flex items-start gap-3 pt-2">
+            <Stethoscope className="w-5 h-5 text-gray-400 flex-shrink-0 mt-0.5" />
+            <div className="flex flex-wrap gap-1.5">
+              {hospital.specialties.map((spec, idx) => (
+                <span key={idx} className="text-xs bg-blue-50 text-blue-700 px-2 py-1 rounded-md">
+                  {spec}
+                </span>
+              ))}
+            </div>
+          </div>
+        )}
+      </div>
+
+      {showReason && reason && (
+        <div className="bg-gradient-to-r from-blue-50 to-teal-50 rounded-xl p-4 mb-5 border border-blue-100">
+          <p className="text-sm text-blue-800 font-medium">Why we recommend this:</p>
+          <p className="text-sm text-blue-700 mt-1">{reason}</p>
+        </div>
+      )}
+
+      <div className="flex gap-3">
+        {hospital.phone && (
+          <a href={`tel:${hospital.phone}`} className="flex-1">
+            <Button variant="outline" className="w-full gap-2">
+              <Phone className="w-4 h-4" />
+              Call
+            </Button>
+          </a>
+        )}
+        <a 
+          href={`https://maps.google.com/?q=${encodeURIComponent(hospital.address)}`}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="flex-1"
+        >
+          <Button className="w-full bg-blue-600 hover:bg-blue-700 gap-2">
+            <MapPin className="w-4 h-4" />
+            Get Directions
+          </Button>
+        </a>
+      </div>
+    </div>
+  );
+}
