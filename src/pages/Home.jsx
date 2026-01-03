@@ -1,0 +1,163 @@
+import { Link } from 'react-router-dom';
+import { createPageUrl } from '@/utils';
+import { Button } from '@/components/ui/button';
+import { Heart, MapPin, AlertCircle, Shield, ArrowRight, Sparkles } from 'lucide-react';
+import DisclaimerBanner from '@/components/shared/DisclaimerBanner';
+
+export default function Home() {
+  return (
+    <div className="min-h-screen bg-gradient-to-b from-slate-50 via-white to-blue-50">
+      {/* Hero Section */}
+      <section className="relative overflow-hidden">
+        <div className="absolute inset-0 bg-gradient-to-br from-blue-600/5 via-transparent to-teal-600/5" />
+        <div className="absolute top-20 right-10 w-72 h-72 bg-blue-400/10 rounded-full blur-3xl" />
+        <div className="absolute bottom-20 left-10 w-96 h-96 bg-teal-400/10 rounded-full blur-3xl" />
+        
+        <div className="relative max-w-6xl mx-auto px-6 pt-20 pb-24">
+          <div className="text-center max-w-3xl mx-auto">
+            <div className="inline-flex items-center gap-2 bg-blue-50 text-blue-700 px-4 py-2 rounded-full text-sm font-medium mb-8">
+              <Sparkles className="w-4 h-4" />
+              Student-Built Healthcare Guide
+            </div>
+            
+            <h1 className="text-5xl sm:text-6xl lg:text-7xl font-bold text-gray-900 tracking-tight leading-tight mb-6">
+              Find the right care
+              <span className="block text-transparent bg-clip-text bg-gradient-to-r from-blue-600 to-teal-600">
+                faster, safer
+              </span>
+            </h1>
+            
+            <p className="text-xl text-gray-600 leading-relaxed mb-10 max-w-2xl mx-auto">
+              Get guidance on where to go and what to do — with safe, verified recommendations 
+              matched to your needs.
+            </p>
+
+            <div className="flex flex-col sm:flex-row items-center justify-center gap-4 mb-8">
+              <Link to={createPageUrl('FindCare')}>
+                <Button 
+                  size="lg" 
+                  className="h-14 px-8 text-lg bg-gradient-to-r from-blue-600 to-blue-700 hover:from-blue-700 hover:to-blue-800 shadow-lg shadow-blue-200 gap-2"
+                >
+                  <AlertCircle className="w-5 h-5" />
+                  Get Help Now
+                  <ArrowRight className="w-5 h-5" />
+                </Button>
+              </Link>
+              
+              <Link to={createPageUrl('Hospitals')}>
+                <Button 
+                  size="lg" 
+                  variant="outline"
+                  className="h-14 px-8 text-lg border-2 gap-2"
+                >
+                  <MapPin className="w-5 h-5" />
+                  Find Care Near Me
+                </Button>
+              </Link>
+            </div>
+
+            <DisclaimerBanner compact />
+          </div>
+        </div>
+      </section>
+
+      {/* Features Section */}
+      <section className="max-w-6xl mx-auto px-6 py-20">
+        <div className="grid md:grid-cols-3 gap-8">
+          <Link 
+            to={createPageUrl('FindCare')} 
+            className="group bg-white rounded-3xl p-8 border border-gray-100 hover:border-blue-200 hover:shadow-xl hover:shadow-blue-100/50 transition-all duration-300"
+          >
+            <div className="w-16 h-16 bg-gradient-to-br from-blue-500 to-blue-600 rounded-2xl flex items-center justify-center mb-6 group-hover:scale-110 transition-transform">
+              <Heart className="w-8 h-8 text-white" />
+            </div>
+            <h3 className="text-xl font-semibold text-gray-900 mb-3">Get Recommendations</h3>
+            <p className="text-gray-600 leading-relaxed">
+              Tell us what you need and we'll match you with the right hospitals and clinics for your situation.
+            </p>
+            <span className="inline-flex items-center gap-2 text-blue-600 font-medium mt-4 group-hover:gap-3 transition-all">
+              Find Care <ArrowRight className="w-4 h-4" />
+            </span>
+          </Link>
+
+          <Link 
+            to={createPageUrl('Emergency')} 
+            className="group bg-white rounded-3xl p-8 border border-gray-100 hover:border-red-200 hover:shadow-xl hover:shadow-red-100/50 transition-all duration-300"
+          >
+            <div className="w-16 h-16 bg-gradient-to-br from-red-500 to-red-600 rounded-2xl flex items-center justify-center mb-6 group-hover:scale-110 transition-transform">
+              <AlertCircle className="w-8 h-8 text-white" />
+            </div>
+            <h3 className="text-xl font-semibold text-gray-900 mb-3">Emergency Guidance</h3>
+            <p className="text-gray-600 leading-relaxed">
+              Learn what to do while waiting for help — immediate safety steps and when to call 911.
+            </p>
+            <span className="inline-flex items-center gap-2 text-red-600 font-medium mt-4 group-hover:gap-3 transition-all">
+              View Guidance <ArrowRight className="w-4 h-4" />
+            </span>
+          </Link>
+
+          <Link 
+            to={createPageUrl('Hospitals')} 
+            className="group bg-white rounded-3xl p-8 border border-gray-100 hover:border-teal-200 hover:shadow-xl hover:shadow-teal-100/50 transition-all duration-300"
+          >
+            <div className="w-16 h-16 bg-gradient-to-br from-teal-500 to-teal-600 rounded-2xl flex items-center justify-center mb-6 group-hover:scale-110 transition-transform">
+              <MapPin className="w-8 h-8 text-white" />
+            </div>
+            <h3 className="text-xl font-semibold text-gray-900 mb-3">Browse All Facilities</h3>
+            <p className="text-gray-600 leading-relaxed">
+              Search our verified list of hospitals, urgent cares, and clinics in your community.
+            </p>
+            <span className="inline-flex items-center gap-2 text-teal-600 font-medium mt-4 group-hover:gap-3 transition-all">
+              View All <ArrowRight className="w-4 h-4" />
+            </span>
+          </Link>
+        </div>
+      </section>
+
+      {/* Trust Section */}
+      <section className="max-w-6xl mx-auto px-6 py-16">
+        <div className="bg-gradient-to-br from-slate-900 to-slate-800 rounded-3xl p-10 sm:p-14 text-center">
+          <div className="inline-flex items-center justify-center w-16 h-16 bg-white/10 rounded-2xl mb-6">
+            <Shield className="w-8 h-8 text-white" />
+          </div>
+          <h2 className="text-3xl font-bold text-white mb-4">Built for Your Community</h2>
+          <p className="text-slate-300 max-w-2xl mx-auto leading-relaxed mb-8">
+            This app was created by students who care about making healthcare access easier. 
+            All recommendations are verified and designed to help — not replace — professional medical care.
+          </p>
+          <div className="flex flex-wrap items-center justify-center gap-6">
+            <div className="text-center">
+              <div className="text-2xl font-bold text-white">100%</div>
+              <div className="text-sm text-slate-400">Student-Built</div>
+            </div>
+            <div className="w-px h-10 bg-slate-700 hidden sm:block" />
+            <div className="text-center">
+              <div className="text-2xl font-bold text-white">Free</div>
+              <div className="text-sm text-slate-400">Always</div>
+            </div>
+            <div className="w-px h-10 bg-slate-700 hidden sm:block" />
+            <div className="text-center">
+              <div className="text-2xl font-bold text-white">Verified</div>
+              <div className="text-sm text-slate-400">Data</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* CTA Section */}
+      <section className="max-w-6xl mx-auto px-6 pb-20">
+        <div className="bg-gradient-to-r from-blue-600 to-teal-600 rounded-3xl p-10 sm:p-14 flex flex-col sm:flex-row items-center justify-between gap-8">
+          <div className="text-white text-center sm:text-left">
+            <h2 className="text-3xl font-bold mb-2">Need help right now?</h2>
+            <p className="text-blue-100">Get matched with the right care in under a minute.</p>
+          </div>
+          <Link to={createPageUrl('FindCare')}>
+            <Button size="lg" className="h-14 px-8 bg-white text-blue-600 hover:bg-blue-50 font-semibold gap-2">
+              Get Started <ArrowRight className="w-5 h-5" />
+            </Button>
+          </Link>
+        </div>
+      </section>
+    </div>
+  );
+}
