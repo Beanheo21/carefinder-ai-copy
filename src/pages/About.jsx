@@ -1,0 +1,176 @@
+import { Link } from 'react-router-dom';
+import { createPageUrl } from '@/utils';
+import { Button } from '@/components/ui/button';
+import { 
+  Heart, Users, Shield, Target, CheckCircle, 
+  XCircle, ArrowRight, GraduationCap, Lightbulb
+} from 'lucide-react';
+
+export default function About() {
+  return (
+    <div className="min-h-screen bg-gradient-to-b from-slate-50 to-white">
+      <div className="max-w-4xl mx-auto px-6 py-16">
+        {/* Header */}
+        <div className="text-center mb-16">
+          <div className="inline-flex items-center justify-center w-16 h-16 bg-gradient-to-br from-blue-500 to-teal-500 rounded-2xl mb-6">
+            <Heart className="w-8 h-8 text-white" />
+          </div>
+          <h1 className="text-4xl sm:text-5xl font-bold text-gray-900 mb-4">
+            About This Project
+          </h1>
+          <p className="text-xl text-gray-600 max-w-2xl mx-auto leading-relaxed">
+            A student-built app designed to help our community find the right healthcare faster.
+          </p>
+        </div>
+
+        {/* Mission Section */}
+        <section className="mb-16">
+          <div className="bg-gradient-to-br from-blue-600 to-teal-600 rounded-3xl p-8 sm:p-10 text-white">
+            <div className="flex items-start gap-5">
+              <div className="p-3 bg-white/20 rounded-xl">
+                <Target className="w-7 h-7" />
+              </div>
+              <div>
+                <h2 className="text-2xl font-bold mb-3">Our Mission</h2>
+                <p className="text-blue-100 text-lg leading-relaxed">
+                  We believe everyone deserves quick access to healthcare information. 
+                  Our goal is to help you find the right care — whether it's an emergency room, 
+                  urgent care, or affordable clinic — without the confusion.
+                </p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        {/* What We Do / Don't Do */}
+        <section className="mb-16">
+          <h2 className="text-2xl font-bold text-gray-900 mb-8 text-center">What This App Does</h2>
+          
+          <div className="grid md:grid-cols-2 gap-6">
+            <div className="bg-white rounded-2xl border border-green-200 p-6">
+              <div className="flex items-center gap-3 mb-5">
+                <div className="w-12 h-12 bg-green-100 rounded-xl flex items-center justify-center">
+                  <CheckCircle className="w-6 h-6 text-green-600" />
+                </div>
+                <h3 className="text-xl font-semibold text-gray-900">What We Do</h3>
+              </div>
+              <ul className="space-y-3">
+                {[
+                  'Help you find nearby hospitals and clinics',
+                  'Match you with facilities based on your needs',
+                  'Provide basic first-aid guidance',
+                  'Show verified, student-researched information',
+                  'Offer low-cost and free care options'
+                ].map((item, idx) => (
+                  <li key={idx} className="flex items-start gap-3">
+                    <CheckCircle className="w-5 h-5 text-green-500 flex-shrink-0 mt-0.5" />
+                    <span className="text-gray-700">{item}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+
+            <div className="bg-white rounded-2xl border border-red-200 p-6">
+              <div className="flex items-center gap-3 mb-5">
+                <div className="w-12 h-12 bg-red-100 rounded-xl flex items-center justify-center">
+                  <XCircle className="w-6 h-6 text-red-600" />
+                </div>
+                <h3 className="text-xl font-semibold text-gray-900">What We Don't Do</h3>
+              </div>
+              <ul className="space-y-3">
+                {[
+                  'Provide medical diagnoses',
+                  'Replace professional medical advice',
+                  'Guarantee availability or wait times',
+                  'Handle emergency dispatch (call 911)',
+                  'Store your personal health data'
+                ].map((item, idx) => (
+                  <li key={idx} className="flex items-start gap-3">
+                    <XCircle className="w-5 h-5 text-red-400 flex-shrink-0 mt-0.5" />
+                    <span className="text-gray-700">{item}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </div>
+        </section>
+
+        {/* Student Built */}
+        <section className="mb-16">
+          <div className="bg-gradient-to-br from-slate-900 to-slate-800 rounded-3xl p-8 sm:p-10 text-white">
+            <div className="flex flex-col sm:flex-row items-start gap-6">
+              <div className="p-4 bg-white/10 rounded-2xl">
+                <GraduationCap className="w-8 h-8" />
+              </div>
+              <div>
+                <h2 className="text-2xl font-bold mb-3">Built by Students</h2>
+                <p className="text-slate-300 text-lg leading-relaxed mb-4">
+                  This project was created by students who saw a need in our community. 
+                  We noticed that when people need healthcare, they often don't know where to go 
+                  or what to do first — especially in stressful situations.
+                </p>
+                <p className="text-slate-300 text-lg leading-relaxed">
+                  Every piece of information in this app has been carefully researched and verified. 
+                  We're committed to keeping this resource accurate, helpful, and free for everyone.
+                </p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        {/* Safety & Ethics */}
+        <section className="mb-16">
+          <div className="bg-amber-50 border border-amber-200 rounded-2xl p-8">
+            <div className="flex items-start gap-5">
+              <div className="p-3 bg-amber-100 rounded-xl">
+                <Shield className="w-6 h-6 text-amber-600" />
+              </div>
+              <div>
+                <h2 className="text-xl font-bold text-amber-900 mb-3">Safety & Ethics Statement</h2>
+                <ul className="space-y-2 text-amber-800">
+                  <li className="flex items-start gap-2">
+                    <span className="text-amber-500 mt-1">•</span>
+                    We prioritize user safety in all our guidance
+                  </li>
+                  <li className="flex items-start gap-2">
+                    <span className="text-amber-500 mt-1">•</span>
+                    We never collect or store personal health information
+                  </li>
+                  <li className="flex items-start gap-2">
+                    <span className="text-amber-500 mt-1">•</span>
+                    Our recommendations are suggestions only, not medical advice
+                  </li>
+                  <li className="flex items-start gap-2">
+                    <span className="text-amber-500 mt-1">•</span>
+                    We encourage users to call 911 for any life-threatening emergencies
+                  </li>
+                </ul>
+                <Link to={createPageUrl('Safety')} className="inline-block mt-4">
+                  <Button variant="outline" className="border-amber-300 text-amber-800 hover:bg-amber-100 gap-2">
+                    Read Full Disclaimer <ArrowRight className="w-4 h-4" />
+                  </Button>
+                </Link>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        {/* CTA */}
+        <section className="text-center">
+          <div className="inline-flex items-center justify-center w-14 h-14 bg-blue-100 rounded-2xl mb-6">
+            <Lightbulb className="w-7 h-7 text-blue-600" />
+          </div>
+          <h2 className="text-2xl font-bold text-gray-900 mb-4">Have Feedback?</h2>
+          <p className="text-gray-600 mb-6 max-w-lg mx-auto">
+            Help us improve this app by sharing your experience. Every piece of feedback makes a difference.
+          </p>
+          <Link to={createPageUrl('Feedback')}>
+            <Button className="bg-blue-600 hover:bg-blue-700 gap-2">
+              Share Feedback <ArrowRight className="w-4 h-4" />
+            </Button>
+          </Link>
+        </section>
+      </div>
+    </div>
+  );
+}

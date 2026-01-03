@@ -1,0 +1,181 @@
+import { useState } from 'react';
+import { useMutation } from '@tanstack/react-query';
+import { base44 } from '@/api/base44Client';
+import { Button } from '@/components/ui/button';
+import { Textarea } from '@/components/ui/textarea';
+import { Input } from '@/components/ui/input';
+import { Checkbox } from '@/components/ui/checkbox';
+import { 
+  MessageSquare, ThumbsUp, Meh, ThumbsDown, 
+  Send, CheckCircle, Loader2 
+} from 'lucide-react';
+
+const HELPFUL_OPTIONS = [
+  { id: 'yes', label: 'Yes, very helpful!', icon: ThumbsUp, color: 'green' },
+  { id: 'somewhat', label: 'Somewhat helpful', icon: Meh, color: 'yellow' },
+  { id: 'no', label: 'Not really', icon: ThumbsDown, color: 'red' },
+];
+
+export default function Feedback() {
+  const [helpful, setHelpful] = useState(null);
+  const [improvement, setImprovement] = useState('');
+  const [email, setEmail] = useState('');
+  const [anonymous, setAnonymous] = useState(false);
+  const [submitted, setSubmitted] = useState(false);
+
+  const submitMutation = useMutation({
+    mutationFn: (data) => base44.entities.Feedback.create(data),
+    onSuccess: () => setSubmitted(true),
+  });
+
+  const handleSubmit = (e) => {
+    e.preventDefault();
+    submitMutation.mutate({
+      helpful,
+      improvement,
+      email: anonymous ? '' : email,
+      anonymous,
+    });
+  };
+
+  if (submitted) {
+    return (
+      <div className="min-h-screen bg-gradient-to-b from-slate-50 to-white flex items-center justify-center px-6">
+        <div className="text-center max-w-md">
+          <div className="inline-flex items-center justify-center w-20 h-20 bg-green-100 rounded-full mb-6">
+            <CheckCircle className="w-10 h-10 text-green-600" />
+          </div>
+          <h1 className="text-3xl font-bold text-gray-900 mb-4">Thank You!</h1>
+          <p className="text-gray-600 text-lg">
+            Your feedback helps us improve this app for our community. 
+            We truly appreciate you taking the time to share your thoughts.
+          </p>
+        </div>
+      </div>
+    );
+  }
+
+  return (
+    <div className="min-h-screen bg-gradient-to-b from-slate-50 to-white">
+      <div className="max-w-2xl mx-auto px-6 py-16">
+        {/* Header */}
+        <div className="text-center mb-12">
+          <div className="inline-flex items-center justify-center w-16 h-16 bg-blue-100 rounded-2xl mb-6">
+            <MessageSquare className="w-8 h-8 text-blue-600" />
+          </div>
+          <h1 className="text-4xl font-bold text-gray-900 mb-4">Share Your Feedback</h1>
+          <p className="text-xl text-gray-600">
+            Help us improve this app for everyone in our community
+          </p>
+        </div>
+
+        <form onSubmit={handleSubmit} className="space-y-8">
+          {/* Helpful Question */}
+          <div className="bg-white rounded-2xl border border-gray-100 p-8">
+            <h2 className="text-xl font-semibold text-gray-900 mb-6">
+              Was this app helpful to you?
+            </h2>
+            
+            <div className="grid sm:grid-cols-3 gap-4">
+              {HELPFUL_OPTIONS.map(option => {
+                const Icon = option.icon;
+                const isSelected = helpful === option.id;
+                const colorStyles = {
+                  green: 'border-green-300 bg-green-50 ring-green-200',
+                  yellow: 'border-yellow-300 bg-yellow-50 ring-yellow-200',
+                  red: 'border-red-300 bg-red-50 ring-red-200',
+                };
+                const iconColors = {
+                  green: 'text-green-500',
+                  yellow: 'text-yellow-500',
+                  red: 'text-red-500',
+                };
+
+                return (
+                  <button
+                    key={option.id}
+                    type="button"
+                    onClick={() => setHelpful(option.id)}
+                    className={`p-5 rounded-xl border-2 text-center transition-all ${
+                      isSelected 
+                        ? `${colorStyles[option.color]} ring-4` 
+                        : 'border-gray-200 hover:border-gray-300'
+                    }`}
+                  >
+                    <Icon className={`w-8 h-8 mx-auto mb-3 ${isSelected ? iconColors[option.color] : 'text-gray-400'}`} />
+                    <span className={`font-medium ${isSelected ? 'text-gray-900' : 'text-gray-600'}`}>
+                      {option.label}
+                    </span>
+                  </button>
+                );
+              })}
+            </div>
+          </div>
+
+          {/* Improvement Suggestions */}
+          <div className="bg-white rounded-2xl border border-gray-100 p-8">
+            <h2 className="text-xl font-semibold text-gray-900 mb-2">
+              How can we improve?
+            </h2>
+            <p className="text-gray-500 mb-4">
+              Any suggestions, issues, or features you'd like to see?
+            </p>
+            <Textarea
+              value={improvement}
+              onChange={(e) => setImprovement(e.target.value)}
+              placeholder="Share your thoughts..."
+              className="min-h-32 text-lg"
+            />
+          </div>
+
+          {/* Contact (Optional) */}
+          <div className="bg-white rounded-2xl border border-gray-100 p-8">
+            <h2 className="text-xl font-semibold text-gray-900 mb-2">
+              Your Email (Optional)
+            </h2>
+            <p className="text-gray-500 mb-4">
+              Leave your email if you'd like us to follow up
+            </p>
+            <Input
+              type="email"
+              value={email}
+              onChange={(e) => setEmail(e.target.value)}
+              placeholder="your.email@example.com"
+              className="h-12 text-lg mb-4"
+              disabled={anonymous}
+            />
+            <div className="flex items-center space-x-2">
+              <Checkbox 
+                id="anonymous" 
+                checked={anonymous}
+                onCheckedChange={setAnonymous}
+              />
+              <label
+                htmlFor="anonymous"
+                className="text-sm text-gray-600 cursor-pointer"
+              >
+                Submit anonymously
+              </label>
+            </div>
+          </div>
+
+          {/* Submit */}
+          <Button
+            type="submit"
+            disabled={!helpful || submitMutation.isPending}
+            className="w-full h-14 text-lg bg-blue-600 hover:bg-blue-700 gap-2"
+          >
+            {submitMutation.isPending ? (
+              <Loader2 className="w-5 h-5 animate-spin" />
+            ) : (
+              <>
+                <Send className="w-5 h-5" />
+                Submit Feedback
+              </>
+            )}
+          </Button>
+        </form>
+      </div>
+    </div>
+  );
+}
