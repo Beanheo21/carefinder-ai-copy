@@ -14,7 +14,6 @@ import DisclaimerBanner from '@/components/shared/DisclaimerBanner';
 const FILTERS = [
   { id: 'has_er', label: 'Emergency Room', icon: AlertCircle },
   { id: 'urgent_care', label: 'Urgent Care', icon: Building2 },
-  { id: 'low_cost', label: 'Low Cost', icon: DollarSign },
   { id: 'verified', label: 'Verified', icon: CheckCircle },
 ];
 
@@ -89,7 +88,6 @@ export default function Hospitals() {
     const matchesFilters = activeFilters.every(filter => {
       if (filter === 'has_er') return hospital.has_er;
       if (filter === 'urgent_care') return hospital.type === 'urgent_care';
-      if (filter === 'low_cost') return hospital.low_cost || hospital.type === 'free_clinic';
       if (filter === 'verified') return hospital.verified;
       return true;
     });
