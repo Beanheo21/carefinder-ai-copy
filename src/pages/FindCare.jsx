@@ -24,18 +24,13 @@ const URGENCY_LEVELS = [
   { id: 'soon', label: 'This Week', description: 'Not urgent but need attention', color: 'blue' },
 ];
 
-const COST_PREFERENCES = [
-  { id: 'any', label: 'Any', icon: DollarSign, description: "Cost doesn't matter" },
-  { id: 'low_cost', label: 'Low Cost', icon: DollarSign, description: 'Need affordable options' },
-  { id: 'free', label: 'Free Only', icon: CheckCircle, description: 'Free or sliding scale only' },
-];
+
 
 export default function FindCare() {
   const [step, setStep] = useState(1);
   const [selections, setSelections] = useState({
     needType: null,
     urgency: null,
-    costPreference: null,
   });
   const [showResults, setShowResults] = useState(false);
 
@@ -56,10 +51,7 @@ export default function FindCare() {
       filtered = filtered.filter(h => h.has_er || h.type === 'urgent_care');
     }
 
-    // Filter by cost
-    if (selections.costPreference === 'low_cost' || selections.costPreference === 'free') {
-      filtered = filtered.filter(h => h.low_cost || h.type === 'free_clinic');
-    }
+
 
     // Sort by relevance (ER first for emergencies, etc.)
     if (selections.urgency === 'immediate') {
@@ -78,9 +70,6 @@ export default function FindCare() {
     if (selections.needType === 'mental_health' && (hospital.type === 'mental_health' || hospital.specialties?.includes('Mental Health'))) {
       reasons.push('Specializes in mental health');
     }
-    if (selections.costPreference !== 'any' && (hospital.low_cost || hospital.type === 'free_clinic')) {
-      reasons.push('Offers affordable care');
-    }
     if (hospital.accepts_walkins) {
       reasons.push('Accepts walk-ins');
     }
@@ -96,7 +85,7 @@ export default function FindCare() {
   };
 
   const handleNext = () => {
-    if (step < 3) {
+    if (step < 2) {
       setStep(step + 1);
     } else {
       setShowResults(true);
@@ -114,7 +103,6 @@ export default function FindCare() {
   const canProceed = () => {
     if (step === 1) return selections.needType !== null;
     if (step === 2) return selections.urgency !== null;
-    if (step === 3) return selections.costPreference !== null;
     return false;
   };
 
@@ -140,8 +128,7 @@ export default function FindCare() {
             </h1>
             <p className="text-gray-600">
               Based on your needs: {NEED_TYPES.find(n => n.id === selections.needType)?.label} • 
-              {URGENCY_LEVELS.find(u => u.id === selections.urgency)?.label} • 
-              {COST_PREFERENCES.find(c => c.id === selections.costPreference)?.label}
+              {URGENCY_LEVELS.find(u => u.id === selections.urgency)?.label}
             </p>
           </div>
 
@@ -181,7 +168,7 @@ export default function FindCare() {
       <div className="max-w-3xl mx-auto px-6 py-12">
         {/* Progress */}
         <div className="flex items-center justify-center gap-2 mb-12">
-          {[1, 2, 3].map(i => (
+          {[1, 2].map(i => (
             <div key={i} className="flex items-center">
               <div className={`w-10 h-10 rounded-full flex items-center justify-center font-medium transition-all ${
                 i < step ? 'bg-blue-600 text-white' :
@@ -190,7 +177,7 @@ export default function FindCare() {
               }`}>
                 {i < step ? <CheckCircle className="w-5 h-5" /> : i}
               </div>
-              {i < 3 && (
+              {i < 2 && (
                 <div className={`w-20 h-1 mx-2 rounded ${i < step ? 'bg-blue-600' : 'bg-gray-200'}`} />
               )}
             </div>
@@ -293,45 +280,7 @@ export default function FindCare() {
             </div>
           )}
 
-          {step === 3 && (
-            <div>
-              <h1 className="text-3xl font-bold text-gray-900 mb-3 text-center">
-                What's your cost preference?
-              </h1>
-              <p className="text-gray-600 text-center mb-10">
-                We can filter for affordable options
-              </p>
 
-              <div className="space-y-4">
-                {COST_PREFERENCES.map(pref => {
-                  const Icon = pref.icon;
-                  const isSelected = selections.costPreference === pref.id;
-
-                  return (
-                    <button
-                      key={pref.id}
-                      onClick={() => handleSelect('costPreference', pref.id)}
-                      className={`w-full p-6 rounded-2xl border-2 text-left transition-all ${
-                        isSelected 
-                          ? 'border-green-300 bg-green-50 ring-4 ring-green-200' 
-                          : 'border-gray-200 bg-white hover:border-gray-300'
-                      }`}
-                    >
-                      <div className="flex items-center gap-4">
-                        <div className="w-10 h-10 bg-green-100 rounded-xl flex items-center justify-center">
-                          <Icon className="w-5 h-5 text-green-600" />
-                        </div>
-                        <div>
-                          <h3 className="text-lg font-semibold text-gray-900">{pref.label}</h3>
-                          <p className="text-sm text-gray-600">{pref.description}</p>
-                        </div>
-                      </div>
-                    </button>
-                  );
-                })}
-              </div>
-            </div>
-          )}
 
           {/* Navigation */}
           <div className="flex items-center justify-between mt-10">
@@ -349,7 +298,7 @@ export default function FindCare() {
               disabled={!canProceed()}
               className="bg-blue-600 hover:bg-blue-700 gap-2"
             >
-              {step === 3 ? 'See Recommendations' : 'Continue'} <ArrowRight className="w-4 h-4" />
+              {step === 2 ? 'See Recommendations' : 'Continue'} <ArrowRight className="w-4 h-4" />
             </Button>
           </div>
         </div>

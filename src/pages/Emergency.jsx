@@ -125,6 +125,158 @@ const INJURY_TYPES = [
       'Do NOT use cotton balls or fibers near the eye'
     ]
   },
+  { 
+    id: 'choking', 
+    label: 'Choking', 
+    icon: AlertTriangle,
+    color: 'red',
+    call911: 'Cannot cough, speak, or breathe',
+    doThis: [
+      'Encourage them to cough if they can',
+      'Give 5 back blows between shoulder blades with heel of hand',
+      'Give 5 abdominal thrusts (Heimlich maneuver)',
+      'Repeat back blows and thrusts until object is expelled'
+    ],
+    dontDo: [
+      'Do NOT perform Heimlich on pregnant women or infants',
+      'Do NOT slap them on the back if they can cough or speak',
+      'Do NOT try to remove object with fingers unless visible',
+      'Do NOT give water to help them swallow'
+    ]
+  },
+  { 
+    id: 'poisoning', 
+    label: 'Poisoning', 
+    icon: XCircle,
+    color: 'purple',
+    call911: 'Unconscious, having seizures, difficulty breathing, or suspected poisoning',
+    doThis: [
+      'Call Poison Control: 1-800-222-1222',
+      'Have the substance container with you when calling',
+      'Follow Poison Control instructions exactly',
+      'Keep the person calm and still'
+    ],
+    dontDo: [
+      'Do NOT make the person vomit unless instructed',
+      'Do NOT give anything by mouth unless directed',
+      'Do NOT try to neutralize the poison',
+      'Do NOT wait for symptoms to appear before calling'
+    ]
+  },
+  { 
+    id: 'seizure', 
+    label: 'Seizure', 
+    icon: Brain,
+    color: 'purple',
+    call911: 'First-time seizure, lasts over 5 minutes, person is injured, or has difficulty breathing after',
+    doThis: [
+      'Clear the area of hard or sharp objects',
+      'Cushion their head with something soft',
+      'Turn them on their side after seizure stops',
+      'Time the seizure and stay with them until fully conscious'
+    ],
+    dontDo: [
+      'Do NOT restrain the person',
+      'Do NOT put anything in their mouth',
+      'Do NOT give them water or food until fully alert',
+      'Do NOT leave them alone immediately after'
+    ]
+  },
+  { 
+    id: 'allergic_reaction', 
+    label: 'Allergic Reaction', 
+    icon: AlertTriangle,
+    color: 'orange',
+    call911: 'Difficulty breathing, swelling of throat/tongue, dizziness, or rapid pulse',
+    doThis: [
+      'Use epinephrine auto-injector (EpiPen) if available',
+      'Have person lie down with legs elevated',
+      'Loosen tight clothing',
+      'Be prepared to perform CPR if needed'
+    ],
+    dontDo: [
+      'Do NOT give oral medication if having trouble breathing',
+      'Do NOT assume improvement means danger is over',
+      'Do NOT make them sit up if dizzy or weak',
+      'Do NOT delay calling 911 for severe reactions'
+    ]
+  },
+  { 
+    id: 'heatstroke', 
+    label: 'Heat Stroke', 
+    icon: Flame,
+    color: 'red',
+    call911: 'Body temperature above 103°F, confusion, unconsciousness, or hot dry skin',
+    doThis: [
+      'Move person to cool, shaded area immediately',
+      'Remove excess clothing',
+      'Cool with wet cloths or spray with cool water',
+      'Fan the person while applying water'
+    ],
+    dontDo: [
+      'Do NOT give aspirin or acetaminophen',
+      'Do NOT give anything to drink if unconscious',
+      'Do NOT use ice or very cold water (can cause shock)',
+      'Do NOT leave them alone'
+    ]
+  },
+  { 
+    id: 'hypothermia', 
+    label: 'Hypothermia', 
+    icon: AlertTriangle,
+    color: 'blue',
+    call911: 'Shivering stops, confusion, slurred speech, or loss of coordination',
+    doThis: [
+      'Move to warm, dry location',
+      'Remove wet clothing',
+      'Warm center of body first (chest, neck, head)',
+      'Give warm, non-alcoholic beverages if conscious'
+    ],
+    dontDo: [
+      'Do NOT apply direct heat (heating pads, hot water)',
+      'Do NOT rub or massage limbs',
+      'Do NOT give alcohol',
+      'Do NOT rewarm too quickly'
+    ]
+  },
+  { 
+    id: 'spinal_injury', 
+    label: 'Spinal Injury', 
+    icon: Bone,
+    color: 'red',
+    call911: 'Suspected neck or back injury after accident or fall',
+    doThis: [
+      'Keep person completely still',
+      'Support head and neck in position found',
+      'Call 911 immediately',
+      'Monitor breathing and consciousness'
+    ],
+    dontDo: [
+      'Do NOT move the person unless in immediate danger',
+      'Do NOT remove helmet if present',
+      'Do NOT try to reposition the head or neck',
+      'Do NOT let them sit up or walk'
+    ]
+  },
+  { 
+    id: 'stroke', 
+    label: 'Stroke', 
+    icon: Brain,
+    color: 'red',
+    call911: 'Face drooping, arm weakness, speech difficulty, sudden confusion, or severe headache',
+    doThis: [
+      'Note the time symptoms started',
+      'Keep person calm and lying down',
+      'Loosen any tight clothing',
+      'Do not give anything to eat or drink'
+    ],
+    dontDo: [
+      'Do NOT let them drive themselves',
+      'Do NOT give aspirin or medication',
+      'Do NOT wait to see if symptoms go away',
+      'Do NOT leave them alone'
+    ]
+  },
 ];
 
 export default function Emergency() {
