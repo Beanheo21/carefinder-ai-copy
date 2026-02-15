@@ -1,10 +1,19 @@
-import { Link } from 'react-router-dom';
+import React, { useState } from 'react';
+import { Link, useNavigate } from 'react-router-dom';
 import { createPageUrl } from '@/utils';
 import { Button } from '@/components/ui/button';
 import { Heart, MapPin, AlertCircle, Shield, ArrowRight, Sparkles } from 'lucide-react';
 import DisclaimerBanner from '@/components/shared/DisclaimerBanner';
+import LocationSearch from '@/components/LocationSearch';
 
 export default function Home() {
+  const [showLocationSearch, setShowLocationSearch] = useState(false);
+  const navigate = useNavigate();
+
+  const handleLocationFound = (location) => {
+    navigate(createPageUrl('Results') + `?lat=${location.latitude}&lng=${location.longitude}`);
+  };
+
   return (
     <div className="min-h-screen bg-gradient-to-b from-slate-50 via-white to-blue-50">
       {/* Hero Section */}
@@ -28,33 +37,39 @@ export default function Home() {
             </h1>
             
             <p className="text-xl text-gray-600 leading-relaxed mb-10 max-w-2xl mx-auto">
-              Get guidance on where to go and what to do — with safe, verified recommendations 
-              matched to your needs.
+              Discover the closest hospitals to your location with verified data and real-time directions.
             </p>
 
-            <div className="flex flex-col sm:flex-row items-center justify-center gap-4 mb-8">
-              <Link to={createPageUrl('FindCare')}>
-                <Button 
-                  size="lg" 
-                  className="h-14 px-8 text-lg bg-gradient-to-r from-blue-600 to-blue-700 hover:from-blue-700 hover:to-blue-800 shadow-lg shadow-blue-200 gap-2"
-                >
-                  <AlertCircle className="w-5 h-5" />
-                  Get Help Now
-                  <ArrowRight className="w-5 h-5" />
-                </Button>
-              </Link>
-              
-              <Link to={createPageUrl('Hospitals')}>
-                <Button 
-                  size="lg" 
-                  variant="outline"
-                  className="h-14 px-8 text-lg border-2 gap-2"
-                >
-                  <MapPin className="w-5 h-5" />
-                  Find Care Near Me
-                </Button>
-              </Link>
-            </div>
+            {!showLocationSearch ? (
+              <>
+                <div className="flex flex-col sm:flex-row items-center justify-center gap-4 mb-8">
+                  <Button 
+                    size="lg" 
+                    onClick={() => setShowLocationSearch(true)}
+                    className="h-14 px-8 text-lg bg-gradient-to-r from-blue-600 to-teal-600 hover:from-blue-700 hover:to-teal-700 shadow-lg shadow-blue-200 gap-2"
+                  >
+                    <MapPin className="w-5 h-5" />
+                    Find Care Near Me
+                    <ArrowRight className="w-5 h-5" />
+                  </Button>
+                  
+                  <Link to={createPageUrl('Emergency')}>
+                    <Button 
+                      size="lg" 
+                      variant="outline"
+                      className="h-14 px-8 text-lg border-2 gap-2"
+                    >
+                      <AlertCircle className="w-5 h-5" />
+                      Emergency Guidance
+                    </Button>
+                  </Link>
+                </div>
+              </>
+            ) : (
+              <div className="mb-8">
+                <LocationSearch onLocationFound={handleLocationFound} />
+              </div>
+            )}
 
             <DisclaimerBanner compact />
           </div>
