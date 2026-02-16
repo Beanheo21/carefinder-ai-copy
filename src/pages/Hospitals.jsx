@@ -81,13 +81,13 @@ export default function Hospitals() {
   const filteredHospitals = hospitals.filter(hospital => {
     // Search filter
     const matchesSearch = !searchQuery || 
-      hospital.name?.toLowerCase().includes(searchQuery.toLowerCase()) ||
+      hospital.facility_name?.toLowerCase().includes(searchQuery.toLowerCase()) ||
       hospital.address?.toLowerCase().includes(searchQuery.toLowerCase());
 
     // Active filters
     const matchesFilters = activeFilters.every(filter => {
-      if (filter === 'has_er') return hospital.has_er;
-      if (filter === 'urgent_care') return hospital.type === 'urgent_care';
+      if (filter === 'has_er') return hospital.emergency_services === 'Yes';
+      if (filter === 'urgent_care') return hospital.hospital_type?.includes('Urgent');
       if (filter === 'verified') return hospital.verified;
       return true;
     });

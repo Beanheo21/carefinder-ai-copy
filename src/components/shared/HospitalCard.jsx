@@ -1,6 +1,8 @@
-import { MapPin, Phone, Clock, CheckCircle, DollarSign, Stethoscope } from 'lucide-react';
+import { MapPin, Phone, Clock, CheckCircle, DollarSign, Stethoscope, Star, ThumbsUp, Shield, Wifi, Car, Coffee } from 'lucide-react';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
+import { useQuery } from '@tanstack/react-query';
+import { base44 } from '@/api/base44Client';
 
 export default function HospitalCard({ hospital, showReason = false, reason = '' }) {
   const typeLabels = {
@@ -19,6 +21,26 @@ export default function HospitalCard({ hospital, showReason = false, reason = ''
     free_clinic: 'bg-green-100 text-green-700'
   };
 
+  const amenityIcons = {
+    'Parking': Car,
+    'Cafeteria': Coffee,
+    'Wi-Fi': Wifi,
+    'WiFi': Wifi,
+  };
+
+  // Fetch reviews for this hospital
+  const { data: reviews = [] } = useQuery({
+    queryKey: ['reviews', hospital.id],
+    queryFn: () => base44.entities.Review.filter({ hospital_id: hospital.id }),
+    enabled: !!hospital.id
+  });
+
+  const averageRating = reviews.length > 0 
+    ? (reviews.reduce((sum, r) => sum + r.rating, 0) / reviews.length).toFixed(1)
+    : null;
+
+  const recommendCount = reviews.filter(r => r.would_recommend).length;
+
   return (
     <div className="bg-white rounded-2xl border border-gray-100 p-6 hover:shadow-lg hover:shadow-gray-100 transition-all duration-300">
       <div className="flex items-start justify-between gap-4 mb-4">
@@ -27,7 +49,7 @@ export default function HospitalCard({ hospital, showReason = false, reason = ''
             <Badge className={`${typeColors[hospital.type]} font-medium`}>
               {typeLabels[hospital.type]}
             </Badge>
-            {hospital.has_er && (
+            {hospital.emergency_services === 'Yes' && (
               <Badge className="bg-red-100 text-red-700 font-medium">ER Available</Badge>
             )}
             {hospital.verified && (
@@ -36,7 +58,24 @@ export default function HospitalCard({ hospital, showReason = false, reason = ''
               </Badge>
             )}
           </div>
-          <h3 className="text-xl font-semibold text-gray-900">{hospital.name}</h3>
+          <h3 className="text-xl font-semibold text-gray-900">{hospital.facility_name}</h3>
+          
+          {/* Ratings */}
+          {averageRating && (
+            <div className="flex items-center gap-2 mt-2">
+              <div className="flex items-center gap-1 text-amber-500">
+                <Star className="w-4 h-4 fill-current" />
+                <span className="font-semibold text-gray-900">{averageRating}</span>
+              </div>
+              <span className="text-sm text-gray-500">({reviews.length} reviews)</span>
+              {recommendCount > 0 && (
+                <span className="text-sm text-gray-500 flex items-center gap-1">
+                  <ThumbsUp className="w-3 h-3" />
+                  {recommendCount} recommend
+                </span>
+              )}
+            </div>
+          )}
         </div>
       </div>
 
@@ -62,6 +101,54 @@ export default function HospitalCard({ hospital, showReason = false, reason = ''
           </div>
         )}
 
+        {/* Specialties Offered */}
+        {hospital.specialties_offered?.length > 0 && (
+          <div className="flex items-start gap-3 pt-2">
+            <Stethoscope className="w-5 h-5 text-gray-400 flex-shrink-0 mt-0.5" />
+            <div className="flex flex-wrap gap-1.5">
+              {hospital.specialties_offered.map((spec, idx) => (
+                <span key={idx} className="text-xs bg-blue-50 text-blue-700 px-2 py-1 rounded-md">
+                  {spec}
+                </span>
+              ))}
+            </div>
+          </div>
+        )}
+
+        {/* Insurances Accepted */}
+        {hospital.insurances_accepted?.length > 0 && (
+          <div className="flex items-start gap-3 pt-2">
+            <Shield className="w-5 h-5 text-gray-400 flex-shrink-0 mt-0.5" />
+            <div>
+              <p className="text-xs font-semibold text-gray-700 mb-1">Insurances Accepted:</p>
+              <div className="flex flex-wrap gap-1.5">
+                {hospital.insurances_accepted.map((insurance, idx) => (
+                  <span key={idx} className="text-xs bg-green-50 text-green-700 px-2 py-1 rounded-md">
+                    {insurance}
+                  </span>
+                ))}
+              </div>
+            </div>
+          </div>
+        )}
+
+        {/* Amenities */}
+        {hospital.amenities?.length > 0 && (
+          <div className="flex items-start gap-3 pt-2">
+            <div className="flex flex-wrap gap-2">
+              {hospital.amenities.map((amenity, idx) => {
+                const Icon = amenityIcons[amenity] || CheckCircle;
+                return (
+                  <span key={idx} className="inline-flex items-center gap-1.5 text-xs font-medium text-gray-600 bg-gray-100 px-3 py-1.5 rounded-full">
+                    <Icon className="w-3.5 h-3.5 text-gray-500" />
+                    {amenity}
+                  </span>
+                );
+              })}
+            </div>
+          </div>
+        )}
+
         <div className="flex flex-wrap gap-2 pt-2">
           {hospital.accepts_walkins && (
             <span className="inline-flex items-center gap-1.5 text-xs font-medium text-gray-600 bg-gray-100 px-3 py-1.5 rounded-full">
@@ -82,19 +169,6 @@ export default function HospitalCard({ hospital, showReason = false, reason = ''
             </span>
           )}
         </div>
-
-        {hospital.specialties?.length > 0 && (
-          <div className="flex items-start gap-3 pt-2">
-            <Stethoscope className="w-5 h-5 text-gray-400 flex-shrink-0 mt-0.5" />
-            <div className="flex flex-wrap gap-1.5">
-              {hospital.specialties.map((spec, idx) => (
-                <span key={idx} className="text-xs bg-blue-50 text-blue-700 px-2 py-1 rounded-md">
-                  {spec}
-                </span>
-              ))}
-            </div>
-          </div>
-        )}
       </div>
 
       {showReason && reason && (
