@@ -5,11 +5,13 @@ import { Button } from '@/components/ui/button';
 import { 
   Heart, Stethoscope, Brain, AlertTriangle, 
   ArrowRight, ArrowLeft, Loader2, Search,
-  DollarSign, Clock, CheckCircle
+  DollarSign, Clock, CheckCircle, MapPin
 } from 'lucide-react';
 import EmergencyBanner from '@/components/shared/EmergencyBanner';
 import DisclaimerBanner from '@/components/shared/DisclaimerBanner';
 import HospitalCard from '@/components/shared/HospitalCard';
+import LocationSearch from '@/components/LocationSearch';
+import HospitalResultCard from '@/components/HospitalResultCard';
 
 const NEED_TYPES = [
   { id: 'emergency', label: 'Emergency', icon: AlertTriangle, color: 'red', description: 'Urgent medical attention needed' },
@@ -26,11 +28,24 @@ const URGENCY_LEVELS = [
 
 
 
+function calculateDistance(lat1, lon1, lat2, lon2) {
+  const R = 3959; // Earth radius in miles
+  const dLat = (lat2 - lat1) * Math.PI / 180;
+  const dLon = (lon2 - lon1) * Math.PI / 180;
+  const a = 
+    Math.sin(dLat/2) * Math.sin(dLat/2) +
+    Math.cos(lat1 * Math.PI / 180) * Math.cos(lat2 * Math.PI / 180) *
+    Math.sin(dLon/2) * Math.sin(dLon/2);
+  const c = 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1-a));
+  return R * c;
+}
+
 export default function FindCare() {
   const [step, setStep] = useState(1);
   const [selections, setSelections] = useState({
     needType: null,
     urgency: null,
+    location: null,
   });
   const [showResults, setShowResults] = useState(false);
 
@@ -40,22 +55,41 @@ export default function FindCare() {
   });
 
   const getFilteredHospitals = () => {
-    let filtered = [...hospitals];
+    let filtered = [...hospitals].filter(h => h.latitude && h.longitude);
     
     // Filter by need type
     if (selections.needType === 'emergency') {
-      filtered = filtered.filter(h => h.has_er);
+      filtered = filtered.filter(h => h.emergency_services === 'Yes');
     } else if (selections.needType === 'mental_health') {
-      filtered = filtered.filter(h => h.type === 'mental_health' || h.specialties?.includes('Mental Health'));
+      filtered = filtered.filter(h => h.hospital_type?.includes('Psychiatric'));
     } else if (selections.needType === 'injury') {
-      filtered = filtered.filter(h => h.has_er || h.type === 'urgent_care');
+      filtered = filtered.filter(h => h.emergency_services === 'Yes');
     }
 
+    // Add distance if location is available
+    if (selections.location) {
+      filtered = filtered.map(hospital => ({
+        ...hospital,
+        distance: calculateDistance(
+          selections.location.latitude,
+          selections.location.longitude,
+          hospital.latitude,
+          hospital.longitude
+        )
+      }));
 
-
-    // Sort by relevance (ER first for emergencies, etc.)
-    if (selections.urgency === 'immediate') {
-      filtered.sort((a, b) => (b.has_er ? 1 : 0) - (a.has_er ? 1 : 0));
+      // Sort by distance
+      filtered.sort((a, b) => a.distance - b.distance);
+      
+      // Limit to 20 closest
+      filtered = filtered.slice(0, 20);
+    } else {
+      // If no location, sort by rating
+      filtered.sort((a, b) => {
+        const ratingA = parseInt(a.overall_rating) || 0;
+        const ratingB = parseInt(b.overall_rating) || 0;
+        return ratingB - ratingA;
+      });
     }
 
     return filtered;
@@ -64,17 +98,17 @@ export default function FindCare() {
   const getRecommendationReason = (hospital) => {
     const reasons = [];
     
-    if (selections.needType === 'emergency' && hospital.has_er) {
-      reasons.push('Has emergency room');
+    if (selections.needType === 'emergency' && hospital.emergency_services === 'Yes') {
+      reasons.push('Has emergency services');
     }
-    if (selections.needType === 'mental_health' && (hospital.type === 'mental_health' || hospital.specialties?.includes('Mental Health'))) {
-      reasons.push('Specializes in mental health');
+    if (selections.needType === 'mental_health' && hospital.hospital_type?.includes('Psychiatric')) {
+      reasons.push('Mental health facility');
     }
-    if (hospital.accepts_walkins) {
-      reasons.push('Accepts walk-ins');
+    if (hospital.distance) {
+      reasons.push(`${hospital.distance.toFixed(1)} miles away`);
     }
-    if (hospital.verified) {
-      reasons.push('Verified by students');
+    if (hospital.overall_rating && hospital.overall_rating !== 'Not Available') {
+      reasons.push(`${hospital.overall_rating} star rating`);
     }
 
     return reasons.join(' • ');
@@ -85,7 +119,7 @@ export default function FindCare() {
   };
 
   const handleNext = () => {
-    if (step < 2) {
+    if (step < 3) {
       setStep(step + 1);
     } else {
       setShowResults(true);
@@ -103,6 +137,7 @@ export default function FindCare() {
   const canProceed = () => {
     if (step === 1) return selections.needType !== null;
     if (step === 2) return selections.urgency !== null;
+    if (step === 3) return selections.location !== null;
     return false;
   };
 
@@ -129,6 +164,7 @@ export default function FindCare() {
             <p className="text-gray-600">
               Based on your needs: {NEED_TYPES.find(n => n.id === selections.needType)?.label} • 
               {URGENCY_LEVELS.find(u => u.id === selections.urgency)?.label}
+              {selections.location && ' • Near your location'}
             </p>
           </div>
 
@@ -143,14 +179,23 @@ export default function FindCare() {
               <p className="text-gray-600">Try adjusting your preferences or view all facilities.</p>
             </div>
           ) : (
-            <div className="space-y-6">
+            <div className="grid md:grid-cols-2 gap-6">
               {filtered.map(hospital => (
-                <HospitalCard 
-                  key={hospital.id} 
-                  hospital={hospital}
-                  showReason
-                  reason={getRecommendationReason(hospital)}
-                />
+                selections.location ? (
+                  <HospitalResultCard
+                    key={hospital.id}
+                    hospital={hospital}
+                    distance={hospital.distance}
+                    userLocation={selections.location}
+                  />
+                ) : (
+                  <HospitalCard 
+                    key={hospital.id} 
+                    hospital={hospital}
+                    showReason
+                    reason={getRecommendationReason(hospital)}
+                  />
+                )
               ))}
             </div>
           )}
@@ -168,7 +213,7 @@ export default function FindCare() {
       <div className="max-w-3xl mx-auto px-6 py-12">
         {/* Progress */}
         <div className="flex items-center justify-center gap-2 mb-12">
-          {[1, 2].map(i => (
+          {[1, 2, 3].map(i => (
             <div key={i} className="flex items-center">
               <div className={`w-10 h-10 rounded-full flex items-center justify-center font-medium transition-all ${
                 i < step ? 'bg-blue-600 text-white' :
@@ -177,7 +222,7 @@ export default function FindCare() {
               }`}>
                 {i < step ? <CheckCircle className="w-5 h-5" /> : i}
               </div>
-              {i < 2 && (
+              {i < 3 && (
                 <div className={`w-20 h-1 mx-2 rounded ${i < step ? 'bg-blue-600' : 'bg-gray-200'}`} />
               )}
             </div>
@@ -280,6 +325,21 @@ export default function FindCare() {
             </div>
           )}
 
+          {step === 3 && (
+            <div>
+              <h1 className="text-3xl font-bold text-gray-900 mb-3 text-center">
+                Where are you located?
+              </h1>
+              <p className="text-gray-600 text-center mb-10">
+                We'll find the closest facilities to you
+              </p>
+
+              <LocationSearch 
+                onLocationFound={(location) => handleSelect('location', location)}
+              />
+            </div>
+          )}
+
 
 
           {/* Navigation */}
@@ -298,7 +358,7 @@ export default function FindCare() {
               disabled={!canProceed()}
               className="bg-blue-600 hover:bg-blue-700 gap-2"
             >
-              {step === 2 ? 'See Recommendations' : 'Continue'} <ArrowRight className="w-4 h-4" />
+              {step === 3 ? 'See Recommendations' : 'Continue'} <ArrowRight className="w-4 h-4" />
             </Button>
           </div>
         </div>

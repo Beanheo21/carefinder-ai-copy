@@ -54,8 +54,8 @@ import Feedback from './pages/Feedback';
 import FindCare from './pages/FindCare';
 import Home from './pages/Home';
 import Hospitals from './pages/Hospitals';
-import Safety from './pages/Safety';
 import Results from './pages/Results';
+import Safety from './pages/Safety';
 import __Layout from './Layout.jsx';
 
 
@@ -67,8 +67,8 @@ export const PAGES = {
     "FindCare": FindCare,
     "Home": Home,
     "Hospitals": Hospitals,
-    "Safety": Safety,
     "Results": Results,
+    "Safety": Safety,
 }
 
 export const pagesConfig = {
