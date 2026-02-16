@@ -1,0 +1,82 @@
+import { useQuery } from '@tanstack/react-query';
+import { base44 } from '@/api/base44Client';
+import { Star, ThumbsUp, ThumbsDown, User } from 'lucide-react';
+import { Badge } from '@/components/ui/badge';
+import { format } from 'date-fns';
+
+export default function ReviewsList({ hospitalId }) {
+  const { data: reviews = [], isLoading } = useQuery({
+    queryKey: ['reviews', hospitalId],
+    queryFn: () => base44.entities.Review.filter({ hospital_id: hospitalId }, '-created_date'),
+  });
+
+  if (isLoading) {
+    return <div className="text-center py-8 text-gray-500">Loading reviews...</div>;
+  }
+
+  if (reviews.length === 0) {
+    return (
+      <div className="text-center py-12 bg-gray-50 rounded-2xl">
+        <p className="text-gray-600">No reviews yet. Be the first to review this facility!</p>
+      </div>
+    );
+  }
+
+  return (
+    <div className="space-y-4">
+      {reviews.map((review) => (
+        <div key={review.id} className="bg-white rounded-xl border border-gray-100 p-6">
+          <div className="flex items-start justify-between mb-3">
+            <div className="flex items-center gap-3">
+              <div className="w-10 h-10 bg-blue-100 rounded-full flex items-center justify-center">
+                <User className="w-5 h-5 text-blue-600" />
+              </div>
+              <div>
+                <div className="flex items-center gap-2 mb-1">
+                  <div className="flex">
+                    {[1, 2, 3, 4, 5].map((star) => (
+                      <Star
+                        key={star}
+                        className={`w-4 h-4 ${
+                          star <= review.rating
+                            ? 'fill-amber-400 text-amber-400'
+                            : 'text-gray-300'
+                        }`}
+                      />
+                    ))}
+                  </div>
+                  <span className="text-sm font-semibold text-gray-900">{review.rating}.0</span>
+                </div>
+                <p className="text-xs text-gray-500">
+                  {format(new Date(review.created_date), 'MMMM d, yyyy')}
+                  {review.visit_date && ` • Visited ${format(new Date(review.visit_date), 'MMM yyyy')}`}
+                </p>
+              </div>
+            </div>
+            <Badge
+              className={`${
+                review.would_recommend
+                  ? 'bg-green-100 text-green-700'
+                  : 'bg-red-100 text-red-700'
+              } gap-1`}
+            >
+              {review.would_recommend ? (
+                <>
+                  <ThumbsUp className="w-3 h-3" /> Recommends
+                </>
+              ) : (
+                <>
+                  <ThumbsDown className="w-3 h-3" /> Does Not Recommend
+                </>
+              )}
+            </Badge>
+          </div>
+          
+          {review.review_text && (
+            <p className="text-gray-700 text-sm leading-relaxed">{review.review_text}</p>
+          )}
+        </div>
+      ))}
+    </div>
+  );
+}
