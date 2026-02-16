@@ -3,6 +3,8 @@ import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { useQuery } from '@tanstack/react-query';
 import { base44 } from '@/api/base44Client';
+import { Link } from 'react-router-dom';
+import { createPageUrl } from '@/utils';
 
 export default function HospitalCard({ hospital, showReason = false, reason = '' }) {
   const typeLabels = {
@@ -58,7 +60,12 @@ export default function HospitalCard({ hospital, showReason = false, reason = ''
               </Badge>
             )}
           </div>
-          <h3 className="text-xl font-semibold text-gray-900">{hospital.facility_name}</h3>
+          <Link 
+            to={`${createPageUrl('HospitalDetail')}?id=${hospital.id}`}
+            className="hover:text-blue-600 transition-colors"
+          >
+            <h3 className="text-xl font-semibold text-gray-900 hover:underline">{hospital.facility_name}</h3>
+          </Link>
           
           {/* Ratings */}
           {averageRating && (
@@ -106,11 +113,16 @@ export default function HospitalCard({ hospital, showReason = false, reason = ''
           <div className="flex items-start gap-3 pt-2">
             <Stethoscope className="w-5 h-5 text-gray-400 flex-shrink-0 mt-0.5" />
             <div className="flex flex-wrap gap-1.5">
-              {hospital.specialties_offered.map((spec, idx) => (
+              {hospital.specialties_offered.slice(0, 3).map((spec, idx) => (
                 <span key={idx} className="text-xs bg-blue-50 text-blue-700 px-2 py-1 rounded-md">
                   {spec}
                 </span>
               ))}
+              {hospital.specialties_offered.length > 3 && (
+                <span className="text-xs text-gray-500 px-2 py-1">
+                  +{hospital.specialties_offered.length - 3} more
+                </span>
+              )}
             </div>
           </div>
         )}
@@ -122,11 +134,16 @@ export default function HospitalCard({ hospital, showReason = false, reason = ''
             <div>
               <p className="text-xs font-semibold text-gray-700 mb-1">Insurances Accepted:</p>
               <div className="flex flex-wrap gap-1.5">
-                {hospital.insurances_accepted.map((insurance, idx) => (
+                {hospital.insurances_accepted.slice(0, 3).map((insurance, idx) => (
                   <span key={idx} className="text-xs bg-green-50 text-green-700 px-2 py-1 rounded-md">
                     {insurance}
                   </span>
                 ))}
+                {hospital.insurances_accepted.length > 3 && (
+                  <span className="text-xs text-gray-500 px-2 py-1">
+                    +{hospital.insurances_accepted.length - 3} more
+                  </span>
+                )}
               </div>
             </div>
           </div>
