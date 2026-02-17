@@ -20,15 +20,6 @@ export default function Layout({ children, currentPageName }) {
     return localStorage.getItem('termsAccepted') === 'true';
   });
 
-  const handleAcceptTerms = () => {
-    localStorage.setItem('termsAccepted', 'true');
-    setTermsAccepted(true);
-  };
-
-  if (!termsAccepted) {
-    return <TermsAgreement onAccept={handleAcceptTerms} />;
-  }
-
   useEffect(() => {
     const currentIndex = TAB_ITEMS.findIndex(item => item.name === currentPageName);
     const prevIndex = TAB_ITEMS.findIndex(item => prevPath.includes(item.name.toLowerCase()));
@@ -39,7 +30,16 @@ export default function Layout({ children, currentPageName }) {
     setPrevPath(location.pathname);
   }, [location.pathname, currentPageName, prevPath]);
 
+  const handleAcceptTerms = () => {
+    localStorage.setItem('termsAccepted', 'true');
+    setTermsAccepted(true);
+  };
+
   const isTabPage = TAB_ITEMS.some(item => item.name === currentPageName);
+
+  if (!termsAccepted) {
+    return <TermsAgreement onAccept={handleAcceptTerms} />;
+  }
 
   const pageVariants = {
     initial: (direction) => ({
