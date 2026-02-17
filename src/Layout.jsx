@@ -3,6 +3,7 @@ import { createPageUrl } from '@/utils';
 import { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Home, Search, AlertTriangle, Building2 } from 'lucide-react';
+import TermsAgreement from '@/components/TermsAgreement';
 
 const TAB_ITEMS = [
   { name: 'Home', icon: Home, label: 'Home' },
@@ -15,6 +16,18 @@ export default function Layout({ children, currentPageName }) {
   const location = useLocation();
   const [direction, setDirection] = useState(0);
   const [prevPath, setPrevPath] = useState(location.pathname);
+  const [termsAccepted, setTermsAccepted] = useState(() => {
+    return localStorage.getItem('termsAccepted') === 'true';
+  });
+
+  const handleAcceptTerms = () => {
+    localStorage.setItem('termsAccepted', 'true');
+    setTermsAccepted(true);
+  };
+
+  if (!termsAccepted) {
+    return <TermsAgreement onAccept={handleAcceptTerms} />;
+  }
 
   useEffect(() => {
     const currentIndex = TAB_ITEMS.findIndex(item => item.name === currentPageName);
