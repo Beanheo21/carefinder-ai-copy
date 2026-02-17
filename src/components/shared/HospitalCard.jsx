@@ -44,7 +44,7 @@ export default function HospitalCard({ hospital, showReason = false, reason = ''
   const recommendCount = reviews.filter(r => r.would_recommend).length;
 
   return (
-    <div className="bg-white rounded-2xl border border-gray-100 p-6 hover:shadow-lg hover:shadow-gray-100 transition-all duration-300">
+    <div className="bg-white dark:bg-gray-800 rounded-2xl border border-gray-100 dark:border-gray-700 p-6 hover:shadow-lg hover:shadow-gray-100 dark:hover:shadow-gray-900 transition-all duration-300">
       <div className="flex items-start justify-between gap-4 mb-4">
         <div className="flex-1">
           <div className="flex items-center gap-2 mb-2">
@@ -62,19 +62,19 @@ export default function HospitalCard({ hospital, showReason = false, reason = ''
           </div>
           <Link 
             to={`${createPageUrl('HospitalDetail')}?id=${hospital.id}`}
-            className="hover:text-blue-600 transition-colors"
+            className="hover:text-blue-600 dark:hover:text-blue-400 transition-colors"
           >
-            <h3 className="text-xl font-semibold text-gray-900 hover:underline">{hospital.facility_name}</h3>
+            <h3 className="text-xl font-semibold text-gray-900 dark:text-white hover:underline">{hospital.facility_name}</h3>
           </Link>
           
           {/* Ratings */}
           {averageRating && (
             <div className="flex items-center gap-2 mt-2">
-              <div className="flex items-center gap-1 text-amber-500">
+              <div className="flex items-center gap-1 text-amber-500 dark:text-amber-400">
                 <Star className="w-4 h-4 fill-current" />
-                <span className="font-semibold text-gray-900">{averageRating}</span>
+                <span className="font-semibold text-gray-900 dark:text-white">{averageRating}</span>
               </div>
-              <span className="text-sm text-gray-500">({reviews.length} reviews)</span>
+              <span className="text-sm text-gray-500 dark:text-gray-400">({reviews.length} reviews)</span>
               {recommendCount > 0 && (
                 <span className="text-sm text-gray-500 flex items-center gap-1">
                   <ThumbsUp className="w-3 h-3" />
@@ -87,23 +87,23 @@ export default function HospitalCard({ hospital, showReason = false, reason = ''
       </div>
 
       <div className="space-y-3 mb-5">
-        <div className="flex items-start gap-3 text-gray-600">
-          <MapPin className="w-5 h-5 text-gray-400 flex-shrink-0 mt-0.5" />
+        <div className="flex items-start gap-3 text-gray-600 dark:text-gray-300">
+          <MapPin className="w-5 h-5 text-gray-400 dark:text-gray-500 flex-shrink-0 mt-0.5" />
           <span className="text-sm">{hospital.address}</span>
         </div>
         
         {hospital.phone && (
-          <div className="flex items-center gap-3 text-gray-600">
-            <Phone className="w-5 h-5 text-gray-400 flex-shrink-0" />
-            <a href={`tel:${hospital.phone}`} className="text-sm hover:text-blue-600">
+          <div className="flex items-center gap-3 text-gray-600 dark:text-gray-300">
+            <Phone className="w-5 h-5 text-gray-400 dark:text-gray-500 flex-shrink-0" />
+            <a href={`tel:${hospital.phone}`} className="text-sm hover:text-blue-600 dark:hover:text-blue-400">
               {hospital.phone}
             </a>
           </div>
         )}
         
         {hospital.hours && (
-          <div className="flex items-center gap-3 text-gray-600">
-            <Clock className="w-5 h-5 text-gray-400 flex-shrink-0" />
+          <div className="flex items-center gap-3 text-gray-600 dark:text-gray-300">
+            <Clock className="w-5 h-5 text-gray-400 dark:text-gray-500 flex-shrink-0" />
             <span className="text-sm">{hospital.hours}</span>
           </div>
         )}

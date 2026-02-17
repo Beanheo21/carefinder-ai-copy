@@ -53,10 +53,10 @@ import Emergency from './pages/Emergency';
 import Feedback from './pages/Feedback';
 import FindCare from './pages/FindCare';
 import Home from './pages/Home';
+import HospitalDetail from './pages/HospitalDetail';
 import Hospitals from './pages/Hospitals';
 import Results from './pages/Results';
 import Safety from './pages/Safety';
-import HospitalDetail from './pages/HospitalDetail';
 import __Layout from './Layout.jsx';
 
 
@@ -67,10 +67,10 @@ export const PAGES = {
     "Feedback": Feedback,
     "FindCare": FindCare,
     "Home": Home,
+    "HospitalDetail": HospitalDetail,
     "Hospitals": Hospitals,
     "Results": Results,
     "Safety": Safety,
-    "HospitalDetail": HospitalDetail,
 }
 
 export const pagesConfig = {

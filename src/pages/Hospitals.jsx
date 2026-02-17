@@ -1,5 +1,5 @@
-import { useState } from 'react';
-import { useQuery } from '@tanstack/react-query';
+import { useState, useCallback } from 'react';
+import { useQuery, useQueryClient } from '@tanstack/react-query';
 import { base44 } from '@/api/base44Client';
 import { Input } from '@/components/ui/input';
 import { Button } from '@/components/ui/button';
@@ -23,11 +23,44 @@ export default function Hospitals() {
   const [userLocation, setUserLocation] = useState(null);
   const [locationLoading, setLocationLoading] = useState(false);
   const [sortByDistance, setSortByDistance] = useState(false);
+  const [refreshing, setRefreshing] = useState(false);
+  const [pullStart, setPullStart] = useState(0);
+  const [pullDistance, setPullDistance] = useState(0);
+
+  const queryClient = useQueryClient();
 
   const { data: hospitals = [], isLoading } = useQuery({
     queryKey: ['hospitals'],
     queryFn: () => base44.entities.Hospital.list(),
   });
+
+  // Pull to refresh handlers
+  const handleTouchStart = useCallback((e) => {
+    if (window.scrollY === 0) {
+      setPullStart(e.touches[0].clientY);
+    }
+  }, []);
+
+  const handleTouchMove = useCallback((e) => {
+    if (pullStart > 0) {
+      const distance = e.touches[0].clientY - pullStart;
+      if (distance > 0 && distance < 150) {
+        setPullDistance(distance);
+      }
+    }
+  }, [pullStart]);
+
+  const handleTouchEnd = useCallback(async () => {
+    if (pullDistance > 80) {
+      setRefreshing(true);
+      await queryClient.invalidateQueries({ queryKey: ['hospitals'] });
+      setTimeout(() => {
+        setRefreshing(false);
+      }, 1000);
+    }
+    setPullStart(0);
+    setPullDistance(0);
+  }, [pullDistance, queryClient]);
 
   const toggleFilter = (filterId) => {
     setActiveFilters(prev => 
@@ -114,29 +147,55 @@ export default function Hospitals() {
     : hospitalsWithDistance;
 
   return (
-    <div className="min-h-screen bg-gradient-to-b from-slate-50 to-white">
+    <div 
+      className="min-h-screen bg-gradient-to-b from-slate-50 to-white dark:from-gray-950 dark:to-gray-900"
+      onTouchStart={handleTouchStart}
+      onTouchMove={handleTouchMove}
+      onTouchEnd={handleTouchEnd}
+    >
+      {/* Pull to refresh indicator */}
+      {pullDistance > 0 && (
+        <div 
+          className="fixed top-0 left-0 right-0 flex justify-center pt-4 z-50 transition-opacity"
+          style={{ opacity: Math.min(pullDistance / 80, 1) }}
+        >
+          <div className="bg-white dark:bg-gray-800 rounded-full p-2 shadow-lg">
+            <Loader2 className={`w-5 h-5 text-blue-600 dark:text-blue-400 ${pullDistance > 80 ? 'animate-spin' : ''}`} />
+          </div>
+        </div>
+      )}
+      
+      {refreshing && (
+        <div className="fixed top-4 left-0 right-0 flex justify-center z-50">
+          <div className="bg-blue-600 dark:bg-blue-500 text-white px-4 py-2 rounded-full shadow-lg flex items-center gap-2">
+            <Loader2 className="w-4 h-4 animate-spin" />
+            Refreshing...
+          </div>
+        </div>
+      )}
+
       <div className="max-w-6xl mx-auto px-6 py-12">
         {/* Header */}
         <div className="text-center mb-12">
-          <div className="inline-flex items-center justify-center w-16 h-16 bg-teal-100 rounded-2xl mb-6">
-            <Building2 className="w-8 h-8 text-teal-600" />
+          <div className="inline-flex items-center justify-center w-16 h-16 bg-teal-100 dark:bg-teal-900 rounded-2xl mb-6">
+            <Building2 className="w-8 h-8 text-teal-600 dark:text-teal-400" />
           </div>
-          <h1 className="text-4xl font-bold text-gray-900 mb-4">Hospitals & Clinics</h1>
-          <p className="text-xl text-gray-600 max-w-2xl mx-auto">
+          <h1 className="text-4xl font-bold text-gray-900 dark:text-white mb-4">Hospitals & Clinics</h1>
+          <p className="text-xl text-gray-600 dark:text-gray-400 max-w-2xl mx-auto">
             Browse our verified list of healthcare facilities in your community
           </p>
         </div>
 
         {/* Search and Filters */}
-        <div className="bg-white rounded-2xl border border-gray-100 p-6 mb-8 shadow-sm">
+        <div className="bg-white dark:bg-gray-800 rounded-2xl border border-gray-100 dark:border-gray-700 p-6 mb-8 shadow-sm">
           <div className="flex flex-col sm:flex-row gap-4 mb-6">
             <div className="relative flex-1">
-              <Search className="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-gray-400" />
+              <Search className="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-gray-400 dark:text-gray-500" />
               <Input
                 placeholder="Search by name or address..."
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
-                className="pl-12 h-12 text-lg border-gray-200"
+                className="pl-12 h-12 text-lg border-gray-200 dark:border-gray-600 dark:bg-gray-900 dark:text-white"
               />
             </div>
             <Button 
@@ -162,7 +221,7 @@ export default function Hospitals() {
           </div>
 
           <div className="flex flex-wrap gap-3">
-            <span className="flex items-center gap-2 text-sm text-gray-500">
+            <span className="flex items-center gap-2 text-sm text-gray-500 dark:text-gray-400 select-none">
               <Filter className="w-4 h-4" /> Filter:
             </span>
             {FILTERS.map(filter => {
@@ -173,10 +232,10 @@ export default function Hospitals() {
                 <button
                   key={filter.id}
                   onClick={() => toggleFilter(filter.id)}
-                  className={`inline-flex items-center gap-2 px-4 py-2 rounded-full text-sm font-medium transition-all ${
+                  className={`inline-flex items-center gap-2 px-4 py-2 rounded-full text-sm font-medium transition-all select-none ${
                     isActive 
-                      ? 'bg-blue-600 text-white' 
-                      : 'bg-gray-100 text-gray-700 hover:bg-gray-200'
+                      ? 'bg-blue-600 dark:bg-blue-500 text-white' 
+                      : 'bg-gray-100 dark:bg-gray-700 text-gray-700 dark:text-gray-300 hover:bg-gray-200 dark:hover:bg-gray-600'
                   }`}
                 >
                   <Icon className="w-4 h-4" />
@@ -189,13 +248,13 @@ export default function Hospitals() {
 
         {/* Results Count */}
         <div className="flex items-center justify-between mb-6">
-          <p className="text-gray-600">
+          <p className="text-gray-600 dark:text-gray-400">
             {isLoading ? 'Loading...' : `${sortedHospitals.length} facilities found`}
             {sortByDistance && userLocation && ' - sorted by distance'}
           </p>
-          <Badge variant="outline" className="text-gray-500">
+          <Badge variant="outline" className="text-gray-500 dark:text-gray-400 dark:border-gray-600">
             <CheckCircle className="w-3.5 h-3.5 mr-1.5" />
-            Data verified by students
+            Data verified
           </Badge>
         </div>
 
@@ -205,10 +264,10 @@ export default function Hospitals() {
             <Loader2 className="w-8 h-8 animate-spin text-blue-600" />
           </div>
         ) : sortedHospitals.length === 0 ? (
-          <div className="text-center py-20 bg-white rounded-2xl border border-gray-100">
-            <Building2 className="w-16 h-16 text-gray-300 mx-auto mb-4" />
-            <h3 className="text-xl font-semibold text-gray-900 mb-2">No facilities found</h3>
-            <p className="text-gray-600 mb-6">
+          <div className="text-center py-20 bg-white dark:bg-gray-800 rounded-2xl border border-gray-100 dark:border-gray-700">
+            <Building2 className="w-16 h-16 text-gray-300 dark:text-gray-600 mx-auto mb-4" />
+            <h3 className="text-xl font-semibold text-gray-900 dark:text-white mb-2">No facilities found</h3>
+            <p className="text-gray-600 dark:text-gray-400 mb-6">
               {searchQuery || activeFilters.length > 0 
                 ? 'Try adjusting your search or filters'
                 : 'No healthcare facilities have been added yet'}
@@ -225,7 +284,7 @@ export default function Hospitals() {
               <div key={hospital.id}>
                 <HospitalCard hospital={hospital} />
                 {hospital.distance && (
-                  <div className="mt-2 text-sm text-blue-600 font-medium flex items-center gap-1.5">
+                  <div className="mt-2 text-sm text-blue-600 dark:text-blue-400 font-medium flex items-center gap-1.5">
                     <MapPin className="w-4 h-4" />
                     {hospital.distance.toFixed(1)} miles away
                   </div>
