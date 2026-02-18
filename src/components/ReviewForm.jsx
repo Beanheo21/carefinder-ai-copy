@@ -18,6 +18,20 @@ export default function ReviewForm({ hospitalId, onSuccess }) {
 
   const createReview = useMutation({
     mutationFn: (reviewData) => base44.entities.Review.create(reviewData),
+    onMutate: async (newReview) => {
+      await queryClient.cancelQueries({ queryKey: ['reviews', hospitalId] });
+      const previousReviews = queryClient.getQueryData(['reviews', hospitalId]);
+      const optimisticReview = {
+        id: `temp-${Date.now()}`,
+        ...newReview,
+        created_date: new Date().toISOString(),
+      };
+      queryClient.setQueryData(['reviews', hospitalId], (old = []) => [optimisticReview, ...old]);
+      return { previousReviews };
+    },
+    onError: (_err, _newReview, context) => {
+      queryClient.setQueryData(['reviews', hospitalId], context.previousReviews);
+    },
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ['reviews', hospitalId] });
       setRating(0);

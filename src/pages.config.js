@@ -57,6 +57,7 @@ import HospitalDetail from './pages/HospitalDetail';
 import Hospitals from './pages/Hospitals';
 import Results from './pages/Results';
 import Safety from './pages/Safety';
+import Settings from './pages/Settings';
 import __Layout from './Layout.jsx';
 
 
@@ -71,6 +72,7 @@ export const PAGES = {
     "Hospitals": Hospitals,
     "Results": Results,
     "Safety": Safety,
+    "Settings": Settings,
 }
 
 export const pagesConfig = {
