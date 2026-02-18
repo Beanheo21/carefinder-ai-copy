@@ -2,14 +2,15 @@ import { Link, useLocation } from 'react-router-dom';
 import { createPageUrl } from '@/utils';
 import { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Home, Search, AlertTriangle, Building2 } from 'lucide-react';
+import { Home, Search, AlertTriangle, Building2, Settings } from 'lucide-react';
 import TermsAgreement from '@/components/TermsAgreement';
 
 const TAB_ITEMS = [
   { name: 'Home', icon: Home, label: 'Home' },
   { name: 'FindCare', icon: Search, label: 'Find Care' },
   { name: 'Emergency', icon: AlertTriangle, label: 'Emergency' },
-  { name: 'Hospitals', icon: Building2, label: 'Hospitals' }
+  { name: 'Hospitals', icon: Building2, label: 'Hospitals' },
+  { name: 'Settings', icon: Settings, label: 'Settings' },
 ];
 
 export default function Layout({ children, currentPageName }) {
