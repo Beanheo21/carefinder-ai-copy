@@ -102,12 +102,13 @@ export default function Layout({ children, currentPageName }) {
             {TAB_ITEMS.map((item) => {
               const Icon = item.icon;
               const isActive = currentPageName === item.name;
-              
+
               return (
                 <Link
                   key={item.name}
                   to={createPageUrl(item.name)}
-                  className={`flex flex-col items-center justify-center flex-1 h-full gap-1 transition-colors ${
+                  replace={isActive}
+                  className={`flex flex-col items-center justify-center flex-1 h-full gap-1 transition-colors select-none ${
                     isActive
                       ? 'text-blue-600 dark:text-blue-400'
                       : 'text-gray-500 dark:text-gray-400'
