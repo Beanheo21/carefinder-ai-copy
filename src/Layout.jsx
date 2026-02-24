@@ -15,6 +15,7 @@ const TAB_ITEMS = [
 
 export default function Layout({ children, currentPageName }) {
   const location = useLocation();
+  const navigate = useNavigate();
   const [direction, setDirection] = useState(0);
   const [prevPath, setPrevPath] = useState(location.pathname);
   const [termsAccepted, setTermsAccepted] = useState(() => {
