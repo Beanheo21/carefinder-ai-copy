@@ -104,11 +104,18 @@ export default function Layout({ children, currentPageName }) {
               const Icon = item.icon;
               const isActive = currentPageName === item.name;
 
+              const handleTabPress = (e) => {
+                if (isActive) {
+                  e.preventDefault();
+                  navigate(createPageUrl(item.name), { replace: true });
+                }
+              };
+
               return (
                 <Link
                   key={item.name}
                   to={createPageUrl(item.name)}
-                  replace={isActive}
+                  onClick={handleTabPress}
                   className={`flex flex-col items-center justify-center flex-1 h-full gap-1 transition-colors select-none ${
                     isActive
                       ? 'text-blue-600 dark:text-blue-400'
