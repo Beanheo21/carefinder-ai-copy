@@ -94,6 +94,18 @@ export default function Layout({ children, currentPageName }) {
 
   return (
     <div className="min-h-screen flex flex-col bg-gradient-to-b from-slate-50 to-white dark:from-gray-950 dark:to-gray-900 overflow-x-hidden">
+      <style>{`
+        body { overscroll-behavior-y: none; overflow: hidden; }
+        button, a, nav, [role="button"] {
+          -webkit-touch-callout: none;
+          -webkit-user-select: none;
+          user-select: none;
+        }
+        p, span, h1, h2, h3, h4, h5, h6, li, td, th, article {
+          -webkit-user-select: text;
+          user-select: text;
+        }
+      `}</style>
       {/* Main Content — only this element scrolls */}
       <main 
         className="flex-1 overflow-y-auto"
