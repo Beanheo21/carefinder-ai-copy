@@ -21,6 +21,30 @@ export default function Layout({ children, currentPageName }) {
   const [termsAccepted, setTermsAccepted] = useState(() => {
     return localStorage.getItem('termsAccepted') === 'true';
   });
+  // Track scroll position per tab so switching tabs restores position
+  const tabScrollPositions = useRef({});
+
+  // Sync dark class with system preference
+  useEffect(() => {
+    const applyTheme = (dark) => {
+      document.documentElement.classList.toggle('dark', dark);
+    };
+    const mq = window.matchMedia('(prefers-color-scheme: dark)');
+    applyTheme(mq.matches);
+    const handler = (e) => applyTheme(e.matches);
+    mq.addEventListener('change', handler);
+    return () => mq.removeEventListener('change', handler);
+  }, []);
+
+  // Prevent iOS bounce on body; allow scroll only inside main
+  useEffect(() => {
+    document.body.style.overscrollBehaviorY = 'none';
+    document.body.style.overflow = 'hidden';
+    return () => {
+      document.body.style.overscrollBehaviorY = '';
+      document.body.style.overflow = '';
+    };
+  }, []);
 
   useEffect(() => {
     const currentIndex = TAB_ITEMS.findIndex(item => item.name === currentPageName);
