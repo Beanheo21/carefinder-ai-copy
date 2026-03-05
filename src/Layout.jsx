@@ -94,12 +94,13 @@ export default function Layout({ children, currentPageName }) {
 
   return (
     <div className="min-h-screen flex flex-col bg-gradient-to-b from-slate-50 to-white dark:from-gray-950 dark:to-gray-900 overflow-x-hidden">
-      {/* Main Content with overscroll disabled */}
+      {/* Main Content — only this element scrolls */}
       <main 
-        className="flex-1 overflow-y-auto overscroll-none"
+        className="flex-1 overflow-y-auto"
         style={{ 
           paddingBottom: isTabPage ? 'calc(env(safe-area-inset-bottom) + 4rem)' : '0',
-          WebkitOverflowScrolling: 'touch'
+          WebkitOverflowScrolling: 'touch',
+          overscrollBehaviorY: 'contain',
         }}
       >
         <AnimatePresence mode="wait" custom={direction}>
