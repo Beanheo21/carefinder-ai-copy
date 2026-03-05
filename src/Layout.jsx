@@ -132,7 +132,14 @@ export default function Layout({ children, currentPageName }) {
               const handleTabPress = (e) => {
                 if (isActive) {
                   e.preventDefault();
+                  // Reset scroll to top for this tab
+                  const main = document.querySelector('main');
+                  if (main) main.scrollTop = 0;
                   navigate(createPageUrl(item.name), { replace: true });
+                } else {
+                  // Save current scroll position before leaving
+                  const main = document.querySelector('main');
+                  if (main) tabScrollPositions.current[currentPageName] = main.scrollTop;
                 }
               };
 
