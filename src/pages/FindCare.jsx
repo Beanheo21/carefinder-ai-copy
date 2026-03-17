@@ -146,15 +146,10 @@ export default function FindCare() {
     const filtered = getFilteredHospitals();
     
     return (
-      <div className="min-h-screen bg-gradient-to-b from-slate-50 to-white">
+      <>
+        <MobileHeader title="Your Recommendations" />
+        <div className="min-h-screen bg-gradient-to-b from-slate-50 to-white">
         <div className="max-w-4xl mx-auto px-6 py-12">
-          <Button 
-            variant="ghost" 
-            onClick={handleBack}
-            className="mb-8 gap-2"
-          >
-            <ArrowLeft className="w-4 h-4" /> Change preferences
-          </Button>
 
           <EmergencyBanner />
 
