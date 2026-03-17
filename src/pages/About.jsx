@@ -174,7 +174,7 @@ export default function About() {
           </Link>
         </section>
       </div>
-    </div>
+      </div>
     </>
   );
 }
