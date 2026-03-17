@@ -43,27 +43,9 @@ export default function Hospitals() {
     queryFn: () => base44.entities.Hospital.list(),
   });
 
-  // Pull to refresh handlers
-  const handleTouchStart = useCallback((e) => {
-    if (window.scrollY === 0) setPullStart(e.touches[0].clientY);
-  }, []);
-
-  const handleTouchMove = useCallback((e) => {
-    if (pullStart > 0) {
-      const distance = e.touches[0].clientY - pullStart;
-      if (distance > 0 && distance < 150) setPullDistance(distance);
-    }
-  }, [pullStart]);
-
-  const handleTouchEnd = useCallback(async () => {
-    if (pullDistance > 80) {
-      setRefreshing(true);
-      await queryClient.invalidateQueries({ queryKey: ['hospitals'] });
-      setTimeout(() => setRefreshing(false), 1000);
-    }
-    setPullStart(0);
-    setPullDistance(0);
-  }, [pullDistance, queryClient]);
+  const handleRefresh = useCallback(async () => {
+    await queryClient.invalidateQueries({ queryKey: ['hospitals'] });
+  }, [queryClient]);
 
   const toggleQuickFilter = (id) => {
     setCurrentPage(1);
