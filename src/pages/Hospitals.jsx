@@ -266,6 +266,7 @@ export default function Hospitals() {
           <DisclaimerBanner />
         </div>
       </div>
-    </div>
+      </div>
+    </PullToRefresh>
   );
 }
