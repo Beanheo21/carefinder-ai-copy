@@ -41,7 +41,9 @@ export default function Feedback() {
 
   if (submitted) {
     return (
-      <div className="min-h-screen bg-gradient-to-b from-slate-50 to-white flex items-center justify-center px-6">
+      <>
+        <MobileHeader title="Feedback" />
+        <div className="min-h-screen bg-gradient-to-b from-slate-50 to-white flex items-center justify-center px-6">
         <div className="text-center max-w-md">
           <div className="inline-flex items-center justify-center w-20 h-20 bg-green-100 rounded-full mb-6">
             <CheckCircle className="w-10 h-10 text-green-600" />

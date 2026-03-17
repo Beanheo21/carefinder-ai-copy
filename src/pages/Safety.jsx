@@ -7,13 +7,10 @@ import MobileHeader from '@/components/MobileHeader';
 
 export default function Safety() {
   return (
-    <div className="min-h-screen bg-gradient-to-b from-amber-50 to-white">
+    <>
+      <MobileHeader title="Safety & Disclaimer" />
+      <div className="min-h-screen bg-gradient-to-b from-amber-50 to-white">
       <div className="max-w-4xl mx-auto px-6 py-12">
-        <Link to={createPageUrl('Home')}>
-          <Button variant="ghost" className="mb-8 gap-2">
-            <ArrowLeft className="w-4 h-4" /> Back to Home
-          </Button>
-        </Link>
 
         {/* Header */}
         <div className="text-center mb-12">
