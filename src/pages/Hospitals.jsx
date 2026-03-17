@@ -11,6 +11,7 @@ import HospitalCard from '@/components/shared/HospitalCard';
 import DisclaimerBanner from '@/components/shared/DisclaimerBanner';
 import HospitalFilters from '@/components/hospitals/HospitalFilters';
 import HospitalPagination from '@/components/hospitals/HospitalPagination';
+import PullToRefresh from '@/components/hospitals/PullToRefresh';
 
 const PAGE_SIZE = 12;
 
