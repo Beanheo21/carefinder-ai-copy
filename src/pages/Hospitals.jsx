@@ -155,33 +155,8 @@ export default function Hospitals() {
   };
 
   return (
-    <div
-      className="min-h-screen bg-gradient-to-b from-slate-50 to-white dark:from-gray-950 dark:to-gray-900"
-      onTouchStart={handleTouchStart}
-      onTouchMove={handleTouchMove}
-      onTouchEnd={handleTouchEnd}
-    >
-      {/* Pull to refresh indicator */}
-      {pullDistance > 0 && (
-        <div
-          className="fixed top-0 left-0 right-0 flex justify-center pt-4 z-50 transition-opacity"
-          style={{ opacity: Math.min(pullDistance / 80, 1) }}
-        >
-          <div className="bg-white dark:bg-gray-800 rounded-full p-2 shadow-lg">
-            <Loader2 className={`w-5 h-5 text-blue-600 dark:text-blue-400 ${pullDistance > 80 ? 'animate-spin' : ''}`} />
-          </div>
-        </div>
-      )}
-
-      {refreshing && (
-        <div className="fixed top-4 left-0 right-0 flex justify-center z-50">
-          <div className="bg-blue-600 dark:bg-blue-500 text-white px-4 py-2 rounded-full shadow-lg flex items-center gap-2">
-            <Loader2 className="w-4 h-4 animate-spin" />
-            Refreshing...
-          </div>
-        </div>
-      )}
-
+    <PullToRefresh onRefresh={handleRefresh}>
+      <div className="min-h-screen bg-gradient-to-b from-slate-50 to-white dark:from-gray-950 dark:to-gray-900">
       <div className="max-w-6xl mx-auto px-4 sm:px-6 py-8 sm:py-12">
         {/* Header */}
         <div className="text-center mb-8">
