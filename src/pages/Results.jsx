@@ -3,9 +3,9 @@ import { useNavigate } from 'react-router-dom';
 import { createPageUrl } from '@/utils';
 import { base44 } from '@/api/base44Client';
 import { useQuery } from '@tanstack/react-query';
-import { Button } from '@/components/ui/button';
-import { Loader2, MapPin, ArrowLeft, Navigation } from 'lucide-react';
+import { Loader2, MapPin, Navigation } from 'lucide-react';
 import HospitalResultCard from '@/components/HospitalResultCard';
+import MobileHeader from '@/components/MobileHeader';
 
 function calculateDistance(lat1, lon1, lat2, lon2) {
   const R = 3959; // Earth radius in miles

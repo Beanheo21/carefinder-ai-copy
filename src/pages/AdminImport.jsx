@@ -8,6 +8,7 @@ import {
   Upload, Loader2, CheckCircle, AlertCircle, 
   FileSpreadsheet, Database, ArrowRight 
 } from 'lucide-react';
+import MobileHeader from '@/components/MobileHeader';
 
 export default function AdminImport() {
   const [file, setFile] = useState(null);

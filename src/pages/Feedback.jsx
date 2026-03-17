@@ -9,6 +9,7 @@ import {
   MessageSquare, ThumbsUp, Meh, ThumbsDown, 
   Send, CheckCircle, Loader2 
 } from 'lucide-react';
+import MobileHeader from '@/components/MobileHeader';
 
 const HELPFUL_OPTIONS = [
   { id: 'yes', label: 'Yes, very helpful!', icon: ThumbsUp, color: 'green' },

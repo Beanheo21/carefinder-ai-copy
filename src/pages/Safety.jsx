@@ -1,10 +1,9 @@
-import { Link } from 'react-router-dom';
-import { createPageUrl } from '@/utils';
 import { Button } from '@/components/ui/button';
 import { 
   Shield, AlertTriangle, Phone, FileText, 
-  XCircle, CheckCircle, ArrowLeft
+  XCircle, CheckCircle
 } from 'lucide-react';
+import MobileHeader from '@/components/MobileHeader';
 
 export default function Safety() {
   return (

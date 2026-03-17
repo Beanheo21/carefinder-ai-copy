@@ -5,6 +5,7 @@ import {
   Heart, Users, Shield, Target, CheckCircle, 
   XCircle, ArrowRight, GraduationCap, Lightbulb
 } from 'lucide-react';
+import MobileHeader from '@/components/MobileHeader';
 
 export default function About() {
   return (
