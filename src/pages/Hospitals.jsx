@@ -36,11 +36,6 @@ export default function Hospitals() {
   const [locationLoading, setLocationLoading] = useState(false);
   const [currentPage, setCurrentPage] = useState(1);
 
-  // Pull-to-refresh state
-  const [refreshing, setRefreshing] = useState(false);
-  const [pullStart, setPullStart] = useState(0);
-  const [pullDistance, setPullDistance] = useState(0);
-
   const queryClient = useQueryClient();
 
   const { data: hospitals = [], isLoading } = useQuery({
