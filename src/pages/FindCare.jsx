@@ -12,6 +12,7 @@ import DisclaimerBanner from '@/components/shared/DisclaimerBanner';
 import HospitalCard from '@/components/shared/HospitalCard';
 import LocationSearch from '@/components/LocationSearch';
 import HospitalResultCard from '@/components/HospitalResultCard';
+import MobileHeader from '@/components/MobileHeader';
 
 const NEED_TYPES = [
   { id: 'emergency', label: 'Emergency', icon: AlertTriangle, color: 'red', description: 'Urgent medical attention needed' },
