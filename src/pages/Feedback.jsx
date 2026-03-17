@@ -44,22 +44,25 @@ export default function Feedback() {
       <>
         <MobileHeader title="Feedback" />
         <div className="min-h-screen bg-gradient-to-b from-slate-50 to-white flex items-center justify-center px-6">
-        <div className="text-center max-w-md">
-          <div className="inline-flex items-center justify-center w-20 h-20 bg-green-100 rounded-full mb-6">
-            <CheckCircle className="w-10 h-10 text-green-600" />
+          <div className="text-center max-w-md">
+            <div className="inline-flex items-center justify-center w-20 h-20 bg-green-100 rounded-full mb-6">
+              <CheckCircle className="w-10 h-10 text-green-600" />
+            </div>
+            <h1 className="text-3xl font-bold text-gray-900 mb-4">Thank You!</h1>
+            <p className="text-gray-600 text-lg">
+              Your feedback helps us improve this app for our community. 
+              We truly appreciate you taking the time to share your thoughts.
+            </p>
           </div>
-          <h1 className="text-3xl font-bold text-gray-900 mb-4">Thank You!</h1>
-          <p className="text-gray-600 text-lg">
-            Your feedback helps us improve this app for our community. 
-            We truly appreciate you taking the time to share your thoughts.
-          </p>
         </div>
-      </div>
+      </>
     );
   }
 
   return (
-    <div className="min-h-screen bg-gradient-to-b from-slate-50 to-white">
+    <>
+      <MobileHeader title="Feedback" />
+      <div className="min-h-screen bg-gradient-to-b from-slate-50 to-white">
       <div className="max-w-2xl mx-auto px-6 py-16">
         {/* Header */}
         <div className="text-center mb-12">

@@ -180,5 +180,6 @@ export default function Safety() {
         </section>
       </div>
     </div>
+    </>
   );
 }
