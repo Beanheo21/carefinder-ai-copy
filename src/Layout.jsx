@@ -46,15 +46,10 @@ export default function Layout({ children, currentPageName }) {
     };
   }, []);
 
+  // Sync direction from the nav-history tracker on every route change
   useEffect(() => {
-    const currentIndex = TAB_ITEMS.findIndex(item => item.name === currentPageName);
-    const prevIndex = TAB_ITEMS.findIndex(item => prevPath.includes(item.name.toLowerCase()));
-
-    if (currentIndex !== -1 && prevIndex !== -1) {
-      setDirection(currentIndex > prevIndex ? 1 : -1);
-    }
-    setPrevPath(location.pathname);
-  }, [location.pathname, currentPageName, prevPath]);
+    setDirection(getNavDirection());
+  }, [location.key]);
 
   // Restore scroll position carried in Router location state
   useEffect(() => {
