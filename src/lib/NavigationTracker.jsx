@@ -1,9 +1,9 @@
 import { useEffect, useRef } from 'react';
-import { useLocation } from 'react-router-dom';
+import { useLocation, useNavigationType } from 'react-router-dom';
 import { useAuth } from './AuthContext';
 import { base44 } from '@/api/base44Client';
 import { pagesConfig } from '@/pages.config';
-import { pushNav, resetNav } from './navHistory';
+import { pushNav, popNav, resetNav } from './navHistory';
 import { queryClientInstance } from './query-client';
 
 export default function NavigationTracker() {
