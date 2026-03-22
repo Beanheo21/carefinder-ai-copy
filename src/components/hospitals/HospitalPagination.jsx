@@ -31,10 +31,10 @@ export default function HospitalPagination({ currentPage, totalPages, onPageChan
     <div className="flex items-center justify-center gap-1.5 mt-8 flex-wrap">
       <Button
         variant="outline"
-        size="sm"
         disabled={currentPage === 1}
         onClick={() => onPageChange(currentPage - 1)}
-        className="gap-1"
+        className="gap-1 h-11 px-4"
+        aria-label="Previous page"
       >
         <ChevronLeft className="w-4 h-4" />
         Prev
@@ -47,9 +47,10 @@ export default function HospitalPagination({ currentPage, totalPages, onPageChan
           <Button
             key={item}
             variant={currentPage === item ? 'default' : 'outline'}
-            size="sm"
             onClick={() => onPageChange(item)}
-            className={`w-9 ${currentPage === item ? 'bg-blue-600 hover:bg-blue-700 border-blue-600 text-white' : ''}`}
+            aria-label={`Page ${item}`}
+            aria-current={currentPage === item ? 'page' : undefined}
+            className={`w-11 h-11 ${currentPage === item ? 'bg-blue-600 hover:bg-blue-700 border-blue-600 text-white' : ''}`}
           >
             {item}
           </Button>
@@ -58,10 +59,10 @@ export default function HospitalPagination({ currentPage, totalPages, onPageChan
 
       <Button
         variant="outline"
-        size="sm"
         disabled={currentPage === totalPages}
         onClick={() => onPageChange(currentPage + 1)}
-        className="gap-1"
+        className="gap-1 h-11 px-4"
+        aria-label="Next page"
       >
         Next
         <ChevronRight className="w-4 h-4" />

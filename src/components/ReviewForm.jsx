@@ -74,7 +74,7 @@ export default function ReviewForm({ hospitalId, onSuccess }) {
               onClick={() => setRating(star)}
               onMouseEnter={() => setHoveredRating(star)}
               onMouseLeave={() => setHoveredRating(0)}
-              className="w-11 h-11 flex items-center justify-center transition-transform hover:scale-110 rounded-lg"
+              className="w-11 h-11 flex items-center justify-center transition-transform active:scale-110 rounded-lg"
               aria-label={`Rate ${star} star${star > 1 ? 's' : ''}`}
             >
               <Star
@@ -99,10 +99,10 @@ export default function ReviewForm({ hospitalId, onSuccess }) {
           <button
             type="button"
             onClick={() => setWouldRecommend(true)}
-            className={`flex-1 flex items-center justify-center gap-2 py-3 px-4 rounded-xl border-2 transition-all select-none ${
+            className={`flex-1 flex items-center justify-center gap-2 py-3 px-4 min-h-[44px] rounded-xl border-2 transition-all select-none ${
               wouldRecommend === true
                 ? 'border-green-500 bg-green-50 dark:bg-green-900/20 text-green-700 dark:text-green-400'
-                : 'border-gray-200 dark:border-gray-600 hover:border-gray-300 dark:hover:border-gray-500'
+                : 'border-gray-200 dark:border-gray-600 active:border-gray-400 dark:active:border-gray-400'
             }`}
           >
             <ThumbsUp className="w-5 h-5" />
@@ -111,10 +111,10 @@ export default function ReviewForm({ hospitalId, onSuccess }) {
           <button
             type="button"
             onClick={() => setWouldRecommend(false)}
-            className={`flex-1 flex items-center justify-center gap-2 py-3 px-4 rounded-xl border-2 transition-all select-none ${
+            className={`flex-1 flex items-center justify-center gap-2 py-3 px-4 min-h-[44px] rounded-xl border-2 transition-all select-none ${
               wouldRecommend === false
                 ? 'border-red-500 bg-red-50 dark:bg-red-900/20 text-red-700 dark:text-red-400'
-                : 'border-gray-200 dark:border-gray-600 hover:border-gray-300 dark:hover:border-gray-500'
+                : 'border-gray-200 dark:border-gray-600 active:border-gray-400 dark:active:border-gray-400'
             }`}
           >
             <ThumbsDown className="w-5 h-5" />
