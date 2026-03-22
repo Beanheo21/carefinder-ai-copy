@@ -74,28 +74,20 @@ export default function Layout({ children, currentPageName }) {
   }
 
   const pageVariants = {
-    initial: (direction) => ({
-      x: direction > 0 ? '100%' : '-100%',
-      opacity: 0
+    initial: (dir) => ({
+      x: dir === 0 ? 0 : dir > 0 ? '100%' : '-100%',
+      opacity: dir === 0 ? 0 : 1,
     }),
     animate: {
       x: 0,
       opacity: 1,
-      transition: {
-        type: 'tween',
-        duration: 0.3,
-        ease: 'easeOut'
-      }
+      transition: { type: 'tween', duration: 0.28, ease: [0.25, 0.46, 0.45, 0.94] },
     },
-    exit: (direction) => ({
-      x: direction > 0 ? '-100%' : '100%',
-      opacity: 0,
-      transition: {
-        type: 'tween',
-        duration: 0.3,
-        ease: 'easeIn'
-      }
-    })
+    exit: (dir) => ({
+      x: dir === 0 ? 0 : dir > 0 ? '-30%' : '30%',
+      opacity: dir === 0 ? 0 : 0.5,
+      transition: { type: 'tween', duration: 0.28, ease: [0.25, 0.46, 0.45, 0.94] },
+    }),
   };
 
   return (
