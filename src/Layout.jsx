@@ -21,9 +21,8 @@ export default function Layout({ children, currentPageName }) {
   const [termsAccepted, setTermsAccepted] = useState(() => {
     return localStorage.getItem('termsAccepted') === 'true';
   });
-  // Persist scroll position AND location state per tab
+  // Track scroll position per tab in a ref (not state — no re-render needed)
   const tabScrollPositions = useRef({});
-  const tabLocationState = useRef({});
 
   // Sync dark class with system preference
   useEffect(() => {
