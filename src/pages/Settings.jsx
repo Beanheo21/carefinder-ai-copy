@@ -38,7 +38,7 @@ export default function Settings() {
 
         {/* Account Section */}
         <section className="mb-6">
-          <h2 className="text-xs font-semibold uppercase tracking-widest text-gray-400 dark:text-gray-500 mb-3 px-1">Account</h2>
+          <h2 className="text-xs font-semibold uppercase tracking-widest text-gray-500 dark:text-gray-400 mb-3 px-1">Account</h2>
           <div className="bg-white dark:bg-gray-800 rounded-2xl border border-gray-100 dark:border-gray-700 overflow-hidden">
             <button
               onClick={handleLogout}
@@ -72,7 +72,7 @@ export default function Settings() {
 
         {/* About Section */}
         <section className="mb-6">
-          <h2 className="text-xs font-semibold uppercase tracking-widest text-gray-400 dark:text-gray-500 mb-3 px-1">About</h2>
+          <h2 className="text-xs font-semibold uppercase tracking-widest text-gray-500 dark:text-gray-400 mb-3 px-1">About</h2>
           <div className="bg-white dark:bg-gray-800 rounded-2xl border border-gray-100 dark:border-gray-700 overflow-hidden">
             <div className="flex items-center justify-between px-5 py-4">
               <div className="flex items-center gap-3">
@@ -86,7 +86,7 @@ export default function Settings() {
           </div>
         </section>
 
-        <p className="text-center text-xs text-gray-400 dark:text-gray-600 mt-8">
+        <p className="text-center text-xs text-gray-500 dark:text-gray-500 mt-8">
           CareGuide — Student-Built Healthcare Guide
         </p>
       </div>

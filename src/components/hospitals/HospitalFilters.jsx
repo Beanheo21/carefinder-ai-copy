@@ -44,7 +44,7 @@ export default function HospitalFilters({
       <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
         {/* Hospital Type */}
         <div>
-          <label className="text-xs font-semibold text-gray-500 dark:text-gray-400 uppercase tracking-wide mb-1.5 block">
+          <label className="text-xs font-semibold text-gray-600 dark:text-gray-300 uppercase tracking-wide mb-1.5 block">
             Hospital Type
           </label>
           <Select value={hospitalType} onValueChange={setHospitalType}>
@@ -61,7 +61,7 @@ export default function HospitalFilters({
 
         {/* Insurance */}
         <div>
-          <label className="text-xs font-semibold text-gray-500 dark:text-gray-400 uppercase tracking-wide mb-1.5 block">
+          <label className="text-xs font-semibold text-gray-600 dark:text-gray-300 uppercase tracking-wide mb-1.5 block">
             Insurance Accepted
           </label>
           <Select value={selectedInsurance} onValueChange={setSelectedInsurance}>
@@ -79,7 +79,7 @@ export default function HospitalFilters({
 
         {/* Sort */}
         <div>
-          <label className="text-xs font-semibold text-gray-500 dark:text-gray-400 uppercase tracking-wide mb-1.5 block">
+          <label className="text-xs font-semibold text-gray-600 dark:text-gray-300 uppercase tracking-wide mb-1.5 block">
             Sort By
           </label>
           <Select value={sortBy} onValueChange={setSortBy}>
@@ -100,7 +100,7 @@ export default function HospitalFilters({
 
       {/* Row 2: Quick filter chips + clear */}
       <div className="flex flex-wrap items-center gap-2">
-        <span className="flex items-center gap-1.5 text-xs font-semibold text-gray-400 uppercase tracking-wide select-none">
+        <span className="flex items-center gap-1.5 text-xs font-semibold text-gray-500 dark:text-gray-400 uppercase tracking-wide select-none">
           <SlidersHorizontal className="w-3.5 h-3.5" /> Quick:
         </span>
         {QUICK_FILTERS.map(filter => {

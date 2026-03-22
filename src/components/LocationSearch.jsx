@@ -84,7 +84,7 @@ export default function LocationSearch({ onLocationFound }) {
           </div>
           <div>
             <h2 className="text-2xl font-bold text-gray-900">Find Care Near You</h2>
-            <p className="text-sm text-gray-600">We'll show the closest hospitals to your location</p>
+            <p className="text-sm text-gray-700">We'll show the closest hospitals to your location</p>
           </div>
         </div>
 
@@ -118,7 +118,7 @@ export default function LocationSearch({ onLocationFound }) {
               <div className="w-full border-t border-gray-200"></div>
             </div>
             <div className="relative flex justify-center text-sm">
-              <span className="px-4 bg-white text-gray-500 font-medium">or enter an address</span>
+              <span className="px-4 bg-white text-gray-600 font-medium">or enter an address</span>
             </div>
           </div>
 
