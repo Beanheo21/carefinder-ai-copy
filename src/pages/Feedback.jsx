@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { useMutation } from '@tanstack/react-query';
+import { useMutation, useQueryClient } from '@tanstack/react-query';
 import { base44 } from '@/api/base44Client';
 import { Button } from '@/components/ui/button';
 import { Textarea } from '@/components/ui/textarea';
@@ -24,9 +24,21 @@ export default function Feedback() {
   const [anonymous, setAnonymous] = useState(false);
   const [submitted, setSubmitted] = useState(false);
 
+  const queryClient = useQueryClient();
+
   const submitMutation = useMutation({
     mutationFn: (data) => base44.entities.Feedback.create(data),
-    onSuccess: () => setSubmitted(true),
+    onMutate: () => {
+      // Optimistically mark as submitted
+      setSubmitted(true);
+    },
+    onError: () => {
+      // Roll back on error
+      setSubmitted(false);
+    },
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ['feedback'] });
+    },
   });
 
   const handleSubmit = (e) => {
