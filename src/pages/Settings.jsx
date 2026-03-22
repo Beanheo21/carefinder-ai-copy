@@ -43,6 +43,7 @@ export default function Settings() {
           <div className="bg-white dark:bg-gray-800 rounded-2xl border border-gray-100 dark:border-gray-700 overflow-hidden">
             <button
               onClick={handleLogout}
+              aria-label="Sign out of your account"
               className="w-full flex items-center justify-between px-5 py-4 min-h-[56px] hover:bg-gray-50 dark:hover:bg-gray-700/50 transition-colors select-none"
             >
               <div className="flex items-center gap-3">
