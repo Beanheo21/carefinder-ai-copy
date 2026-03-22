@@ -36,7 +36,7 @@ export default function Home() {
               </span>
             </h1>
             
-            <p className="text-xl text-gray-600 leading-relaxed mb-10 max-w-2xl mx-auto">
+            <p className="text-xl text-gray-700 leading-relaxed mb-10 max-w-2xl mx-auto">
               Discover the closest hospitals to your location with verified data and real-time directions.
             </p>
 
@@ -87,7 +87,7 @@ export default function Home() {
               <Heart className="w-8 h-8 text-white" />
             </div>
             <h3 className="text-xl font-semibold text-gray-900 mb-3">Get Recommendations</h3>
-            <p className="text-gray-600 leading-relaxed">
+            <p className="text-gray-700 leading-relaxed">
               Tell us what you need and we'll match you with the right hospitals and clinics for your situation.
             </p>
             <span className="inline-flex items-center gap-2 text-blue-600 font-medium mt-4 group-hover:gap-3 transition-all">
@@ -103,7 +103,7 @@ export default function Home() {
               <AlertCircle className="w-8 h-8 text-white" />
             </div>
             <h3 className="text-xl font-semibold text-gray-900 mb-3">Emergency Guidance</h3>
-            <p className="text-gray-600 leading-relaxed">
+            <p className="text-gray-700 leading-relaxed">
               Learn what to do while waiting for help — immediate safety steps and when to call 911.
             </p>
             <span className="inline-flex items-center gap-2 text-red-600 font-medium mt-4 group-hover:gap-3 transition-all">
@@ -119,7 +119,7 @@ export default function Home() {
               <MapPin className="w-8 h-8 text-white" />
             </div>
             <h3 className="text-xl font-semibold text-gray-900 mb-3">Browse All Facilities</h3>
-            <p className="text-gray-600 leading-relaxed">
+            <p className="text-gray-700 leading-relaxed">
               Search our verified list of hospitals, urgent cares, and clinics in your community.
             </p>
             <span className="inline-flex items-center gap-2 text-teal-600 font-medium mt-4 group-hover:gap-3 transition-all">
@@ -143,17 +143,17 @@ export default function Home() {
           <div className="flex flex-wrap items-center justify-center gap-6">
             <div className="text-center">
               <div className="text-2xl font-bold text-white">100%</div>
-              <div className="text-sm text-slate-400">Student-Built</div>
+              <div className="text-sm text-slate-300">Student-Built</div>
             </div>
             <div className="w-px h-10 bg-slate-700 hidden sm:block" />
             <div className="text-center">
               <div className="text-2xl font-bold text-white">Free</div>
-              <div className="text-sm text-slate-400">Always</div>
+              <div className="text-sm text-slate-300">Always</div>
             </div>
             <div className="w-px h-10 bg-slate-700 hidden sm:block" />
             <div className="text-center">
               <div className="text-2xl font-bold text-white">Verified</div>
-              <div className="text-sm text-slate-400">Data</div>
+              <div className="text-sm text-slate-300">Data</div>
             </div>
           </div>
         </div>
@@ -164,7 +164,7 @@ export default function Home() {
         <div className="bg-gradient-to-r from-blue-600 to-teal-600 rounded-3xl p-10 sm:p-14 flex flex-col sm:flex-row items-center justify-between gap-8">
           <div className="text-white text-center sm:text-left">
             <h2 className="text-3xl font-bold mb-2">Need help right now?</h2>
-            <p className="text-blue-100">Get matched with the right care in under a minute.</p>
+            <p className="text-blue-50">Get matched with the right care in under a minute.</p>
           </div>
           <Link to={createPageUrl('FindCare')}>
             <Button size="lg" className="h-14 px-8 bg-white text-blue-600 hover:bg-blue-50 font-semibold gap-2">
