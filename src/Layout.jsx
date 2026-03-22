@@ -143,16 +143,34 @@ export default function Layout({ children, currentPageName }) {
               const isActive = currentPageName === item.name;
 
               const handleTabPress = (e) => {
+                const main = document.querySelector('main');
                 if (isActive) {
                   e.preventDefault();
-                  // Reset scroll to top for this tab
-                  const main = document.querySelector('main');
+                  // Reset scroll to top and clear saved state for this tab
                   if (main) main.scrollTop = 0;
+                  tabScrollPositions.current[item.name] = 0;
+                  tabLocationState.current[item.name] = null;
                   navigate(createPageUrl(item.name), { replace: true });
                 } else {
-                  // Save current scroll position before leaving
-                  const main = document.querySelector('main');
+                  // Save current scroll position and location state before leaving
                   if (main) tabScrollPositions.current[currentPageName] = main.scrollTop;
+                  tabLocationState.current[currentPageName] = {
+                    pathname: location.pathname,
+                    search: location.search,
+                  };
+                  // Restore saved location state for the target tab if it exists
+                  const saved = tabLocationState.current[item.name];
+                  if (saved) {
+                    e.preventDefault();
+                    navigate(saved.pathname + saved.search, { replace: false });
+                    // Restore scroll after navigation paint
+                    requestAnimationFrame(() => {
+                      requestAnimationFrame(() => {
+                        const m = document.querySelector('main');
+                        if (m) m.scrollTop = tabScrollPositions.current[item.name] ?? 0;
+                      });
+                    });
+                  }
                 }
               };
 
