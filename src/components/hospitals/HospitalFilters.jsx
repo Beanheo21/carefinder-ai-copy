@@ -48,7 +48,7 @@ export default function HospitalFilters({
             Hospital Type
           </label>
           <Select value={hospitalType} onValueChange={setHospitalType}>
-            <SelectTrigger className="dark:bg-gray-900 dark:border-gray-600">
+            <SelectTrigger className="h-11 dark:bg-gray-900 dark:border-gray-600">
               <SelectValue placeholder="All Types" />
             </SelectTrigger>
             <SelectContent>
@@ -65,7 +65,7 @@ export default function HospitalFilters({
             Insurance Accepted
           </label>
           <Select value={selectedInsurance} onValueChange={setSelectedInsurance}>
-            <SelectTrigger className="dark:bg-gray-900 dark:border-gray-600">
+            <SelectTrigger className="h-11 dark:bg-gray-900 dark:border-gray-600">
               <SelectValue placeholder="Any Insurance" />
             </SelectTrigger>
             <SelectContent>
@@ -83,7 +83,7 @@ export default function HospitalFilters({
             Sort By
           </label>
           <Select value={sortBy} onValueChange={setSortBy}>
-            <SelectTrigger className="dark:bg-gray-900 dark:border-gray-600">
+            <SelectTrigger className="h-11 dark:bg-gray-900 dark:border-gray-600">
               <SelectValue placeholder="Sort by..." />
             </SelectTrigger>
             <SelectContent>
