@@ -4,6 +4,7 @@ import { useState, useEffect, useRef } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Home, Search, AlertTriangle, Building2, Settings } from 'lucide-react';
 import TermsAgreement from '@/components/TermsAgreement';
+import { getNavDirection } from '@/lib/navHistory';
 
 const TAB_ITEMS = [
   { name: 'Home', icon: Home, label: 'Home' },
