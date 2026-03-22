@@ -293,9 +293,10 @@ export default function Emergency() {
     return (
       <div className="min-h-screen bg-gradient-to-b from-red-50 to-white">
         <div className="max-w-4xl mx-auto px-6 py-8">
-          <Button 
-            variant="ghost" 
+          <Button
+            variant="ghost"
             onClick={() => setSelectedInjury(null)}
+            aria-label="Back to injury types"
             className="mb-6 gap-2 h-11 min-w-[44px]"
           >
             <ArrowLeft className="w-4 h-4" /> Back to injury types
