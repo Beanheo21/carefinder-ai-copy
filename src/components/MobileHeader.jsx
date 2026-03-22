@@ -1,7 +1,7 @@
 import { ArrowLeft } from 'lucide-react';
 import { useNavigate } from 'react-router-dom';
 import { Button } from '@/components/ui/button';
-import { hasInAppHistory, popNav } from '@/lib/navHistory';
+import { hasInAppHistory } from '@/lib/navHistory';
 
 export default function MobileHeader({ title, showBack = true, rightButton }) {
   const navigate = useNavigate();
@@ -9,8 +9,8 @@ export default function MobileHeader({ title, showBack = true, rightButton }) {
   const handleBack = () => {
     // Use in-app depth counter — reliable in WebView where
     // window.history.state.idx can be reset to 0 by the container.
+    // NavigationTracker handles decrementing depth on the resulting POP event.
     if (hasInAppHistory()) {
-      popNav();
       navigate(-1);
     } else {
       navigate('/', { replace: true });
