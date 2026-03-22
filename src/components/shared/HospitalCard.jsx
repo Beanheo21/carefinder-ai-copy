@@ -74,9 +74,9 @@ export default function HospitalCard({ hospital, showReason = false, reason = ''
                 <Star className="w-4 h-4 fill-current" />
                 <span className="font-semibold text-gray-900 dark:text-white">{averageRating}</span>
               </div>
-              <span className="text-sm text-gray-500 dark:text-gray-400">({reviews.length} reviews)</span>
+              <span className="text-sm text-gray-600 dark:text-gray-400">({reviews.length} reviews)</span>
               {recommendCount > 0 && (
-                <span className="text-sm text-gray-500 flex items-center gap-1">
+                <span className="text-sm text-gray-600 flex items-center gap-1">
                   <ThumbsUp className="w-3 h-3" />
                   {recommendCount} recommend
                 </span>
@@ -87,13 +87,13 @@ export default function HospitalCard({ hospital, showReason = false, reason = ''
       </div>
 
       <div className="space-y-3 mb-5">
-        <div className="flex items-start gap-3 text-gray-600 dark:text-gray-300">
+      <div className="flex items-start gap-3 text-gray-700 dark:text-gray-300">
           <MapPin className="w-5 h-5 text-gray-400 dark:text-gray-500 flex-shrink-0 mt-0.5" />
           <span className="text-sm">{hospital.address}</span>
         </div>
         
         {hospital.phone && (
-          <div className="flex items-center gap-3 text-gray-600 dark:text-gray-300">
+          <div className="flex items-center gap-3 text-gray-700 dark:text-gray-300">
             <Phone className="w-5 h-5 text-gray-400 dark:text-gray-500 flex-shrink-0" />
             <a href={`tel:${hospital.phone}`} className="text-sm hover:text-blue-600 dark:hover:text-blue-400">
               {hospital.phone}
@@ -102,7 +102,7 @@ export default function HospitalCard({ hospital, showReason = false, reason = ''
         )}
         
         {hospital.hours && (
-          <div className="flex items-center gap-3 text-gray-600 dark:text-gray-300">
+          <div className="flex items-center gap-3 text-gray-700 dark:text-gray-300">
             <Clock className="w-5 h-5 text-gray-400 dark:text-gray-500 flex-shrink-0" />
             <span className="text-sm">{hospital.hours}</span>
           </div>
@@ -119,7 +119,7 @@ export default function HospitalCard({ hospital, showReason = false, reason = ''
                 </span>
               ))}
               {hospital.specialties_offered.length > 3 && (
-                <span className="text-xs text-gray-500 px-2 py-1">
+                <span className="text-xs text-gray-600 px-2 py-1">
                   +{hospital.specialties_offered.length - 3} more
                 </span>
               )}
@@ -140,7 +140,7 @@ export default function HospitalCard({ hospital, showReason = false, reason = ''
                   </span>
                 ))}
                 {hospital.insurances_accepted.length > 3 && (
-                  <span className="text-xs text-gray-500 px-2 py-1">
+                  <span className="text-xs text-gray-600 px-2 py-1">
                     +{hospital.insurances_accepted.length - 3} more
                   </span>
                 )}
