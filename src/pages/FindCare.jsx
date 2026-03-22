@@ -261,10 +261,11 @@ export default function FindCare() {
                     <button
                       key={need.id}
                       onClick={() => handleSelect('needType', need.id)}
+                      aria-pressed={isSelected}
                       className={`p-6 rounded-2xl border-2 text-left transition-all ${
                         isSelected 
                           ? `${colorStyles[need.color]} ring-4` 
-                          : 'border-gray-200 bg-white hover:border-gray-300'
+                          : 'border-gray-200 bg-white active:border-gray-400'
                       }`}
                     >
                       <div className={`w-12 h-12 ${iconColors[need.color]} rounded-xl flex items-center justify-center mb-4`}>
@@ -301,10 +302,11 @@ export default function FindCare() {
                     <button
                       key={level.id}
                       onClick={() => handleSelect('urgency', level.id)}
+                      aria-pressed={isSelected}
                       className={`w-full p-6 rounded-2xl border-2 text-left transition-all ${
                         isSelected 
                           ? `${colorStyles[level.color]} ring-4` 
-                          : 'border-gray-200 bg-white hover:border-gray-300'
+                          : 'border-gray-200 bg-white active:border-gray-400'
                       }`}
                     >
                       <div className="flex items-center gap-4">

@@ -114,10 +114,11 @@ export default function Feedback() {
                     key={option.id}
                     type="button"
                     onClick={() => setHelpful(option.id)}
+                    aria-pressed={isSelected}
                     className={`p-5 rounded-xl border-2 text-center transition-all ${
                       isSelected 
                         ? `${colorStyles[option.color]} ring-4` 
-                        : 'border-gray-200 hover:border-gray-300'
+                        : 'border-gray-200 active:border-gray-400'
                     }`}
                   >
                     <Icon className={`w-8 h-8 mx-auto mb-3 ${isSelected ? iconColors[option.color] : 'text-gray-400'}`} />
@@ -135,7 +136,7 @@ export default function Feedback() {
             <h2 className="text-xl font-semibold text-gray-900 mb-2">
               How can we improve?
             </h2>
-            <p className="text-gray-500 mb-4">
+            <p className="text-gray-600 mb-4">
               Any suggestions, issues, or features you'd like to see?
             </p>
             <Textarea
@@ -151,7 +152,7 @@ export default function Feedback() {
             <h2 className="text-xl font-semibold text-gray-900 mb-2">
               Your Email (Optional)
             </h2>
-            <p className="text-gray-500 mb-4">
+            <p className="text-gray-600 mb-4">
               Leave your email if you'd like us to follow up
             </p>
             <Input

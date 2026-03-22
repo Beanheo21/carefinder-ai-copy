@@ -179,6 +179,8 @@ export default function Layout({ children, currentPageName }) {
                   key={item.name}
                   to={createPageUrl(item.name)}
                   onClick={handleTabPress}
+                  aria-label={item.label}
+                  aria-current={isActive ? 'page' : undefined}
                   className={`flex flex-col items-center justify-center flex-1 h-full gap-1 transition-colors select-none ${
                     isActive
                       ? 'text-blue-600 dark:text-blue-400'

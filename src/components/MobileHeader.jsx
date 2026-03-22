@@ -26,6 +26,7 @@ export default function MobileHeader({ title, showBack = true, rightButton }) {
               variant="ghost"
               size="icon"
               onClick={handleBack}
+              aria-label="Go back"
               className="dark:text-gray-200 dark:hover:bg-gray-800"
             >
               <ArrowLeft className="w-5 h-5" />
