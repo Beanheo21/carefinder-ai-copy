@@ -157,10 +157,10 @@ export default function FindCare() {
             <h1 className="text-3xl font-bold text-gray-900 mb-2">
               Your Recommendations
             </h1>
-            <p className="text-gray-600">
-              Based on your needs: {NEED_TYPES.find(n => n.id === selections.needType)?.label} • 
-              {URGENCY_LEVELS.find(u => u.id === selections.urgency)?.label}
-              {selections.location && ' • Near your location'}
+            <p className="text-gray-700">
+            Based on your needs: {NEED_TYPES.find(n => n.id === selections.needType)?.label} • 
+            {URGENCY_LEVELS.find(u => u.id === selections.urgency)?.label}
+            {selections.location && ' • Near your location'}
             </p>
           </div>
 
@@ -236,7 +236,7 @@ export default function FindCare() {
               <h1 className="text-3xl font-bold text-gray-900 mb-3 text-center">
                 What type of care do you need?
               </h1>
-              <p className="text-gray-600 text-center mb-10">
+              <p className="text-gray-700 text-center mb-10">
                 Select the option that best describes your situation
               </p>
 
@@ -284,7 +284,7 @@ export default function FindCare() {
               <h1 className="text-3xl font-bold text-gray-900 mb-3 text-center">
                 How urgent is your need?
               </h1>
-              <p className="text-gray-600 text-center mb-10">
+              <p className="text-gray-700 text-center mb-10">
                 This helps us prioritize the right facilities
               </p>
 
@@ -329,7 +329,7 @@ export default function FindCare() {
               <h1 className="text-3xl font-bold text-gray-900 mb-3 text-center">
                 Where are you located?
               </h1>
-              <p className="text-gray-600 text-center mb-10">
+              <p className="text-gray-700 text-center mb-10">
                 We'll find the closest facilities to you
               </p>
 

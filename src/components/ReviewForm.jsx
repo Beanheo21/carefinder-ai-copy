@@ -156,7 +156,7 @@ export default function ReviewForm({ hospitalId, onSuccess }) {
       <Button
         type="submit"
         disabled={createReview.isPending || rating === 0 || wouldRecommend === null}
-        className="w-full bg-blue-600 hover:bg-blue-700 gap-2"
+        className="w-full h-12 bg-blue-600 hover:bg-blue-700 gap-2"
       >
         {createReview.isPending ? (
           <>
