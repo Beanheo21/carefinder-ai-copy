@@ -349,6 +349,7 @@ export default function FindCare() {
               variant="ghost"
               onClick={handleBack}
               disabled={step === 1}
+              aria-label="Go back to previous step"
               className="gap-2"
             >
               <ArrowLeft className="w-4 h-4" /> Back
@@ -357,6 +358,7 @@ export default function FindCare() {
             <Button
               onClick={handleNext}
               disabled={!canProceed()}
+              aria-label={step === 3 ? 'See recommendations' : 'Continue to next step'}
               className="bg-blue-600 hover:bg-blue-700 gap-2"
             >
               {step === 3 ? 'See Recommendations' : 'Continue'} <ArrowRight className="w-4 h-4" />
