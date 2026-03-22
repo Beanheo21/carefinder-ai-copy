@@ -11,7 +11,23 @@ export default function ReviewsList({ hospitalId }) {
   });
 
   if (isLoading) {
-    return <div className="text-center py-8 text-gray-500 dark:text-gray-400">Loading reviews...</div>;
+    return (
+      <div className="space-y-4 animate-pulse">
+        {[1, 2].map(i => (
+          <div key={i} className="bg-white dark:bg-gray-900 rounded-xl border border-gray-100 dark:border-gray-700 p-6">
+            <div className="flex items-center gap-3 mb-3">
+              <div className="w-10 h-10 bg-gray-200 dark:bg-gray-700 rounded-full" />
+              <div className="space-y-1.5">
+                <div className="h-4 w-24 bg-gray-200 dark:bg-gray-700 rounded-md" />
+                <div className="h-3 w-32 bg-gray-100 dark:bg-gray-700 rounded-md" />
+              </div>
+            </div>
+            <div className="h-4 w-full bg-gray-100 dark:bg-gray-700 rounded-md mb-2" />
+            <div className="h-4 w-3/4 bg-gray-100 dark:bg-gray-700 rounded-md" />
+          </div>
+        ))}
+      </div>
+    );
   }
 
   if (reviews.length === 0) {

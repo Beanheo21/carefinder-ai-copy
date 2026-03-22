@@ -11,6 +11,7 @@ import ReviewForm from '@/components/ReviewForm';
 import ReviewsList from '@/components/ReviewsList';
 import DisclaimerBanner from '@/components/shared/DisclaimerBanner';
 import MobileHeader from '@/components/MobileHeader';
+import HospitalDetailSkeleton from '@/components/hospitals/HospitalDetailSkeleton';
 
 export default function HospitalDetail() {
   const [showReviewForm, setShowReviewForm] = useState(false);
@@ -45,8 +46,8 @@ export default function HospitalDetail() {
     return (
       <>
         <MobileHeader title="Hospital Details" />
-        <div className="min-h-screen bg-gradient-to-b from-slate-50 to-white dark:from-gray-950 dark:to-gray-900 flex items-center justify-center">
-          <Loader2 className="w-8 h-8 animate-spin text-blue-600 dark:text-blue-400" />
+        <div className="min-h-screen bg-gradient-to-b from-slate-50 to-white dark:from-gray-950 dark:to-gray-900">
+          <HospitalDetailSkeleton />
         </div>
       </>
     );

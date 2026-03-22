@@ -12,6 +12,7 @@ import DisclaimerBanner from '@/components/shared/DisclaimerBanner';
 import HospitalFilters from '@/components/hospitals/HospitalFilters';
 import HospitalPagination from '@/components/hospitals/HospitalPagination';
 import PullToRefresh from '@/components/hospitals/PullToRefresh';
+import HospitalCardSkeleton from '@/components/hospitals/HospitalCardSkeleton';
 
 const PAGE_SIZE = 12;
 
@@ -228,8 +229,10 @@ export default function Hospitals() {
 
         {/* Results */}
         {isLoading ? (
-          <div className="flex items-center justify-center py-20">
-            <Loader2 className="w-8 h-8 animate-spin text-blue-600" />
+          <div className="grid lg:grid-cols-2 gap-5">
+            {Array.from({ length: 6 }).map((_, i) => (
+              <HospitalCardSkeleton key={i} />
+            ))}
           </div>
         ) : paginatedHospitals.length === 0 ? (
           <div className="text-center py-20 bg-white dark:bg-gray-800 rounded-2xl border border-gray-100 dark:border-gray-700">
@@ -255,6 +258,7 @@ export default function Hospitals() {
             ))}
           </div>
         )}
+
 
         <HospitalPagination
           currentPage={currentPage}
