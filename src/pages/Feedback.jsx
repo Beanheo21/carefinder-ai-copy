@@ -115,6 +115,7 @@ export default function Feedback() {
                     type="button"
                     onClick={() => setHelpful(option.id)}
                     aria-pressed={isSelected}
+                    aria-label={option.label}
                     className={`p-5 rounded-xl border-2 text-center transition-all ${
                       isSelected 
                         ? `${colorStyles[option.color]} ring-4` 
