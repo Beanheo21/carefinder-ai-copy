@@ -33,13 +33,21 @@ export default function NavigationTracker() {
         if (location.pathname === '/' && navType === 'REPLACE') resetNav();
     }, [location.key, navType]);
 
-    // Pre-fetch hospitals data — the most expensive and most-visited query
+    // Pre-fetch hospitals data — the most expensive and most-visited query.
+    // Also pre-warm the Reviews query so HospitalDetail opens instantly.
     useEffect(() => {
         if (!isAuthenticated) return;
         queryClientInstance.prefetchQuery({
             queryKey: ['hospitals'],
             queryFn: () => base44.entities.Hospital.list(),
-            staleTime: 5 * 60 * 1000, // treat as fresh for 5 min
+            staleTime: 5 * 60 * 1000,
+        });
+        // Prefetch the reviews list (no hospital_id filter) so the cache is warm;
+        // per-hospital review queries will still refine once on the detail page.
+        queryClientInstance.prefetchQuery({
+            queryKey: ['reviews'],
+            queryFn: () => base44.entities.Review.list(),
+            staleTime: 3 * 60 * 1000,
         });
     }, [isAuthenticated]);
 
