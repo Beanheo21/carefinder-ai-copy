@@ -244,7 +244,7 @@ export default function AdminImport() {
               Import Another File
             </Button>
             <Button
-              onClick={() => window.location.href = '/Hospitals'}
+              onClick={() => navigate('/Hospitals')}
               className="bg-blue-600 hover:bg-blue-700"
             >
               View Hospitals
