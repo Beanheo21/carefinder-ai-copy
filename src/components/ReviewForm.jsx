@@ -66,7 +66,7 @@ export default function ReviewForm({ hospitalId, onSuccess }) {
       {/* Star Rating */}
       <div className="mb-6">
         <Label className="text-sm font-medium text-gray-700 dark:text-gray-300 mb-2 block">Your Rating *</Label>
-        <div className="flex gap-2">
+        <div className="flex gap-1">
           {[1, 2, 3, 4, 5].map((star) => (
             <button
               key={star}
@@ -74,13 +74,14 @@ export default function ReviewForm({ hospitalId, onSuccess }) {
               onClick={() => setRating(star)}
               onMouseEnter={() => setHoveredRating(star)}
               onMouseLeave={() => setHoveredRating(0)}
-              className="transition-transform hover:scale-110"
+              className="w-11 h-11 flex items-center justify-center transition-transform hover:scale-110 rounded-lg"
+              aria-label={`Rate ${star} star${star > 1 ? 's' : ''}`}
             >
               <Star
                 className={`w-8 h-8 ${
                   star <= (hoveredRating || rating)
                     ? 'fill-amber-400 text-amber-400'
-                    : 'text-gray-300'
+                    : 'text-gray-300 dark:text-gray-600'
                 }`}
               />
             </button>

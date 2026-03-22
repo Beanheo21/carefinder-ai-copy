@@ -296,7 +296,7 @@ export default function Emergency() {
           <Button 
             variant="ghost" 
             onClick={() => setSelectedInjury(null)}
-            className="mb-6 gap-2"
+            className="mb-6 gap-2 h-11 min-w-[44px]"
           >
             <ArrowLeft className="w-4 h-4" /> Back to injury types
           </Button>
@@ -425,7 +425,7 @@ export default function Emergency() {
                 <button
                   key={type.id}
                   onClick={() => setSelectedInjury(type.id)}
-                  className="bg-white rounded-2xl border border-gray-200 p-6 text-left hover:border-gray-300 hover:shadow-lg transition-all group"
+                  className="bg-white rounded-2xl border border-gray-200 p-6 text-left hover:border-gray-300 hover:shadow-lg transition-all group min-h-[44px]"
                 >
                   <div className={`w-12 h-12 ${bgColors[type.color]} rounded-xl flex items-center justify-center mb-4 group-hover:scale-110 transition-transform`}>
                     <Icon className="w-6 h-6 text-white" />

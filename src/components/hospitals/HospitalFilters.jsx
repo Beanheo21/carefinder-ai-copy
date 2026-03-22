@@ -110,13 +110,13 @@ export default function HospitalFilters({
             <button
               key={filter.id}
               onClick={() => toggleQuickFilter(filter.id)}
-              className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-medium transition-all select-none ${
+              className={`inline-flex items-center gap-1.5 px-4 py-2.5 min-h-[44px] rounded-full text-sm font-medium transition-all select-none ${
                 isActive
                   ? 'bg-blue-600 dark:bg-blue-500 text-white'
-                  : 'bg-gray-100 dark:bg-gray-700 text-gray-600 dark:text-gray-300 hover:bg-gray-200 dark:hover:bg-gray-600'
+                  : 'bg-gray-100 dark:bg-gray-700 text-gray-700 dark:text-gray-200 hover:bg-gray-200 dark:hover:bg-gray-600'
               }`}
             >
-              <Icon className="w-3.5 h-3.5" />
+              <Icon className="w-4 h-4" />
               {filter.label}
             </button>
           );
@@ -124,9 +124,9 @@ export default function HospitalFilters({
         {activeCount > 0 && (
           <button
             onClick={onClear}
-            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-medium text-red-600 dark:text-red-400 bg-red-50 dark:bg-red-900/30 hover:bg-red-100 dark:hover:bg-red-900/50 transition-all ml-auto"
+            className="inline-flex items-center gap-1.5 px-4 py-2.5 min-h-[44px] rounded-full text-sm font-medium text-red-700 dark:text-red-300 bg-red-50 dark:bg-red-900/30 hover:bg-red-100 dark:hover:bg-red-900/50 transition-all ml-auto"
           >
-            <X className="w-3.5 h-3.5" /> Clear filters ({activeCount})
+            <X className="w-4 h-4" /> Clear filters ({activeCount})
           </button>
         )}
       </div>
