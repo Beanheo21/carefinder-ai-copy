@@ -4,8 +4,8 @@ import { base44 } from '@/api/base44Client';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
 import { 
-  MapPin, Phone, Star, Building2, Shield, 
-  Stethoscope, CheckCircle, Loader2, MessageSquare
+  MapPin, Phone, Star, Building2, Shield,
+  Stethoscope, CheckCircle, MessageSquare
 } from 'lucide-react';
 import ReviewForm from '@/components/ReviewForm';
 import ReviewsList from '@/components/ReviewsList';
