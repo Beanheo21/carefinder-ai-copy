@@ -59,6 +59,7 @@ export default function Settings() {
 
             <button
               onClick={() => setShowDeleteConfirm(true)}
+              aria-label="Delete your account permanently"
               className="w-full flex items-center justify-between px-5 py-4 min-h-[56px] hover:bg-red-50 dark:hover:bg-red-900/10 transition-colors select-none"
             >
               <div className="flex items-center gap-3">
