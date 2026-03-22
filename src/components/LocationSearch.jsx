@@ -128,12 +128,14 @@ export default function LocationSearch({ onLocationFound }) {
               value={address}
               onChange={(e) => setAddress(e.target.value)}
               onKeyPress={(e) => e.key === 'Enter' && handleAddressSearch()}
-              className="h-12 text-base rounded-xl"
+              aria-label="Enter address to search"
+              className="h-12 text-base rounded-xl flex-1 min-w-0"
             />
             <Button
               onClick={handleAddressSearch}
               disabled={loading}
-              className="h-12 px-6 bg-gray-900 hover:bg-gray-800 rounded-xl"
+              aria-label="Search for address"
+              className="h-12 w-12 shrink-0 bg-gray-900 hover:bg-gray-800 rounded-xl"
             >
               <Search className="w-5 h-5" />
             </Button>

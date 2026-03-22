@@ -47,19 +47,20 @@
  *
  * The mainPage value must match a key in the PAGES object exactly.
  */
-import About from './pages/About';
-import AdminImport from './pages/AdminImport';
-import Emergency from './pages/Emergency';
-import Feedback from './pages/Feedback';
-import FindCare from './pages/FindCare';
-import Home from './pages/Home';
-import HospitalDetail from './pages/HospitalDetail';
-import Hospitals from './pages/Hospitals';
-import Results from './pages/Results';
-import Safety from './pages/Safety';
-import Settings from './pages/Settings';
+import { lazy } from 'react';
 import __Layout from './Layout.jsx';
 
+const About        = lazy(() => import('./pages/About'));
+const AdminImport  = lazy(() => import('./pages/AdminImport'));
+const Emergency    = lazy(() => import('./pages/Emergency'));
+const Feedback     = lazy(() => import('./pages/Feedback'));
+const FindCare     = lazy(() => import('./pages/FindCare'));
+const Home         = lazy(() => import('./pages/Home'));
+const HospitalDetail = lazy(() => import('./pages/HospitalDetail'));
+const Hospitals    = lazy(() => import('./pages/Hospitals'));
+const Results      = lazy(() => import('./pages/Results'));
+const Safety       = lazy(() => import('./pages/Safety'));
+const Settings     = lazy(() => import('./pages/Settings'));
 
 export const PAGES = {
     "About": About,

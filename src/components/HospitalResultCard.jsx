@@ -18,12 +18,12 @@ export default function HospitalResultCard({ hospital, distance, userLocation })
   };
 
   return (
-    <Card className="hover:shadow-xl transition-all duration-300 border-gray-100 overflow-hidden">
+    <Card className="hover:shadow-xl transition-all duration-300 border-gray-100 overflow-hidden w-full">
       <CardHeader className="bg-gradient-to-r from-blue-50 to-teal-50 pb-4">
         <div className="flex items-start justify-between gap-4">
           <div className="flex-1">
-            <CardTitle className="text-xl mb-2">{hospital.facility_name}</CardTitle>
-            <div className="flex items-center gap-2 text-blue-600 font-semibold text-lg">
+            <CardTitle className="text-base sm:text-xl mb-2 leading-snug">{hospital.facility_name}</CardTitle>
+            <div className="flex items-center gap-2 text-blue-600 font-semibold text-base sm:text-lg">
               <Navigation className="w-5 h-5" />
               {distance.toFixed(1)} miles away
             </div>
@@ -77,6 +77,7 @@ export default function HospitalResultCard({ hospital, distance, userLocation })
 
         <Button
           onClick={() => window.open(getDirectionsUrl(), '_blank')}
+          aria-label={`Get directions to ${hospital.facility_name}`}
           className="w-full bg-gradient-to-r from-blue-600 to-teal-600 hover:from-blue-700 hover:to-teal-700 gap-2"
         >
           <Navigation className="w-4 h-4" />

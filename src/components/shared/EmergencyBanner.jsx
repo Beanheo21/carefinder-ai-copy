@@ -14,10 +14,10 @@ export default function EmergencyBanner() {
             Difficulty breathing, chest pain, severe bleeding, or loss of consciousness
           </p>
         </div>
-        <a href="tel:911">
+        <a href="tel:911" aria-label="Call 911 emergency services" className="w-full sm:w-auto">
           <Button 
             size="lg"
-            className="bg-white text-red-600 hover:bg-red-50 font-bold shadow-lg gap-2"
+            className="w-full sm:w-auto bg-white text-red-600 hover:bg-red-50 font-bold shadow-lg gap-2"
           >
             <Phone className="w-5 h-5" />
             Call 911

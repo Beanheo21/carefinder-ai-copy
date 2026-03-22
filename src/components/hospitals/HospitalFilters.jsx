@@ -110,6 +110,8 @@ export default function HospitalFilters({
             <button
               key={filter.id}
               onClick={() => toggleQuickFilter(filter.id)}
+              aria-pressed={isActive}
+              aria-label={`${isActive ? 'Remove' : 'Apply'} filter: ${filter.label}`}
               className={`inline-flex items-center gap-1.5 px-4 py-2.5 min-h-[44px] rounded-full text-sm font-medium transition-all select-none ${
                 isActive
                   ? 'bg-blue-600 dark:bg-blue-500 text-white'
@@ -124,6 +126,7 @@ export default function HospitalFilters({
         {activeCount > 0 && (
           <button
             onClick={onClear}
+            aria-label={`Clear all ${activeCount} active filters`}
             className="inline-flex items-center gap-1.5 px-4 py-2.5 min-h-[44px] rounded-full text-sm font-medium text-red-700 dark:text-red-300 bg-red-50 dark:bg-red-900/30 hover:bg-red-100 dark:hover:bg-red-900/50 transition-all ml-auto"
           >
             <X className="w-4 h-4" /> Clear filters ({activeCount})
