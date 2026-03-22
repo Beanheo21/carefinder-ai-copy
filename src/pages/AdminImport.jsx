@@ -12,6 +12,7 @@ import {
 import MobileHeader from '@/components/MobileHeader';
 
 export default function AdminImport() {
+  const navigate = useNavigate();
   const [file, setFile] = useState(null);
   const [uploading, setUploading] = useState(false);
   const [extracting, setExtracting] = useState(false);
