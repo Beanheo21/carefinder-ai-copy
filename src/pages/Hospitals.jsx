@@ -178,6 +178,7 @@ export default function Hospitals() {
               placeholder="Search by name, address, or city..."
               value={searchQuery}
               onChange={handleSearchChange}
+              aria-label="Search hospitals by name, address, or city"
               className="pl-12 h-12 text-base border-gray-200 dark:border-gray-600 dark:bg-gray-800 dark:text-white"
             />
           </div>
