@@ -240,7 +240,7 @@ export default function Hospitals() {
             <Building2 className="w-16 h-16 text-gray-300 dark:text-gray-600 mx-auto mb-4" />
             <h3 className="text-xl font-semibold text-gray-900 dark:text-white mb-2">No facilities found</h3>
             <p className="text-gray-600 dark:text-gray-400 mb-6">Try adjusting your search or filters</p>
-            <Button variant="outline" onClick={clearFilters} className="gap-2">
+            <Button variant="outline" onClick={clearFilters} aria-label="Clear all filters and search" className="gap-2">
               <X className="w-4 h-4" /> Clear Filters
             </Button>
           </div>
