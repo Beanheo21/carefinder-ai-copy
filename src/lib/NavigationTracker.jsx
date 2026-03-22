@@ -1,40 +1,64 @@
-import { useEffect } from 'react';
+import { useEffect, useRef } from 'react';
 import { useLocation } from 'react-router-dom';
 import { useAuth } from './AuthContext';
 import { base44 } from '@/api/base44Client';
 import { pagesConfig } from '@/pages.config';
+import { pushNav, resetNav } from './navHistory';
+import { queryClientInstance } from './query-client';
 
 export default function NavigationTracker() {
     const location = useLocation();
     const { isAuthenticated } = useAuth();
     const { Pages, mainPage } = pagesConfig;
     const mainPageKey = mainPage ?? Object.keys(Pages)[0];
+    const prevPathRef = useRef(location.pathname);
+
+    // Track in-app navigation depth for reliable WebView back-stack
+    useEffect(() => {
+        const prev = prevPathRef.current;
+        const next = location.pathname;
+        if (prev !== next) {
+            // Navigating back via navigate(-1) sets action to POP — but we can't
+            // easily detect that here, so we push on every new path visit.
+            // MobileHeader's handleBack calls popNav() before navigate(-1).
+            pushNav();
+            prevPathRef.current = next;
+        }
+    }, [location.pathname]);
+
+    // Reset depth when landing on root (tab-bar navigation to Home)
+    useEffect(() => {
+        if (location.pathname === '/') resetNav();
+    }, [location.pathname]);
+
+    // Pre-fetch hospitals data — the most expensive and most-visited query
+    useEffect(() => {
+        if (!isAuthenticated) return;
+        queryClientInstance.prefetchQuery({
+            queryKey: ['hospitals'],
+            queryFn: () => base44.entities.Hospital.list(),
+            staleTime: 5 * 60 * 1000, // treat as fresh for 5 min
+        });
+    }, [isAuthenticated]);
 
     // Log user activity when navigating to a page
     useEffect(() => {
-        // Extract page name from pathname
         const pathname = location.pathname;
         let pageName;
 
         if (pathname === '/' || pathname === '') {
             pageName = mainPageKey;
         } else {
-            // Remove leading slash and get the first segment
             const pathSegment = pathname.replace(/^\//, '').split('/')[0];
-
-            // Try case-insensitive lookup in Pages config
             const pageKeys = Object.keys(Pages);
             const matchedKey = pageKeys.find(
                 key => key.toLowerCase() === pathSegment.toLowerCase()
             );
-
             pageName = matchedKey || null;
         }
 
         if (isAuthenticated && pageName) {
-            base44.appLogs.logUserInApp(pageName).catch(() => {
-                // Silently fail - logging shouldn't break the app
-            });
+            base44.appLogs.logUserInApp(pageName).catch(() => {});
         }
     }, [location, isAuthenticated, Pages, mainPageKey]);
 

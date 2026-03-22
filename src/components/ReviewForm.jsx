@@ -99,6 +99,8 @@ export default function ReviewForm({ hospitalId, onSuccess }) {
           <button
             type="button"
             onClick={() => setWouldRecommend(true)}
+            aria-pressed={wouldRecommend === true}
+            aria-label="Yes, I would recommend this facility"
             className={`flex-1 flex items-center justify-center gap-2 py-3 px-4 min-h-[44px] rounded-xl border-2 transition-all select-none ${
               wouldRecommend === true
                 ? 'border-green-500 bg-green-50 dark:bg-green-900/20 text-green-700 dark:text-green-400'
@@ -111,6 +113,8 @@ export default function ReviewForm({ hospitalId, onSuccess }) {
           <button
             type="button"
             onClick={() => setWouldRecommend(false)}
+            aria-pressed={wouldRecommend === false}
+            aria-label="No, I would not recommend this facility"
             className={`flex-1 flex items-center justify-center gap-2 py-3 px-4 min-h-[44px] rounded-xl border-2 transition-all select-none ${
               wouldRecommend === false
                 ? 'border-red-500 bg-red-50 dark:bg-red-900/20 text-red-700 dark:text-red-400'

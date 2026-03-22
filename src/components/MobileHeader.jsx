@@ -1,16 +1,19 @@
 import { ArrowLeft } from 'lucide-react';
 import { useNavigate } from 'react-router-dom';
 import { Button } from '@/components/ui/button';
+import { hasInAppHistory, popNav } from '@/lib/navHistory';
 
 export default function MobileHeader({ title, showBack = true, rightButton }) {
   const navigate = useNavigate();
 
   const handleBack = () => {
-    // If there's no history to go back to, fall back to home
-    if (window.history.state?.idx === 0 || window.history.length <= 1) {
-      navigate('/', { replace: true });
-    } else {
+    // Use in-app depth counter — reliable in WebView where
+    // window.history.state.idx can be reset to 0 by the container.
+    if (hasInAppHistory()) {
+      popNav();
       navigate(-1);
+    } else {
+      navigate('/', { replace: true });
     }
   };
 
