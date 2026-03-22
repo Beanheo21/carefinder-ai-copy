@@ -142,34 +142,24 @@ export default function Layout({ children, currentPageName }) {
               const isActive = currentPageName === item.name;
 
               const handleTabPress = (e) => {
+                e.preventDefault();
                 const main = document.querySelector('main');
+
                 if (isActive) {
-                  e.preventDefault();
-                  // Reset scroll to top and clear saved state for this tab
+                  // Double-tap active tab → scroll to top and reset to tab root
                   if (main) main.scrollTop = 0;
                   tabScrollPositions.current[item.name] = 0;
-                  tabLocationState.current[item.name] = null;
-                  navigate(createPageUrl(item.name), { replace: true });
+                  navigate(createPageUrl(item.name), { replace: true, state: { scrollY: 0 } });
                 } else {
-                  // Save current scroll position and location state before leaving
+                  // Save current scroll before leaving
                   if (main) tabScrollPositions.current[currentPageName] = main.scrollTop;
-                  tabLocationState.current[currentPageName] = {
-                    pathname: location.pathname,
-                    search: location.search,
-                  };
-                  // Restore saved location state for the target tab if it exists
-                  const saved = tabLocationState.current[item.name];
-                  if (saved) {
-                    e.preventDefault();
-                    navigate(saved.pathname + saved.search, { replace: false });
-                    // Restore scroll after navigation paint
-                    requestAnimationFrame(() => {
-                      requestAnimationFrame(() => {
-                        const m = document.querySelector('main');
-                        if (m) m.scrollTop = tabScrollPositions.current[item.name] ?? 0;
-                      });
-                    });
-                  }
+
+                  // Navigate to the tab root — always a fresh push so the browser
+                  // back button / WebView back gesture returns to the previous tab.
+                  // Deep links work because each tab root is a real history entry.
+                  navigate(createPageUrl(item.name), {
+                    state: { scrollY: tabScrollPositions.current[item.name] ?? 0 },
+                  });
                 }
               };
 
