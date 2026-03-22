@@ -9,27 +9,29 @@ import { queryClientInstance } from './query-client';
 export default function NavigationTracker() {
     const location = useLocation();
     const { isAuthenticated } = useAuth();
+    const navType = useNavigationType();
     const { Pages, mainPage } = pagesConfig;
     const mainPageKey = mainPage ?? Object.keys(Pages)[0];
-    const prevPathRef = useRef(location.pathname);
 
-    // Track in-app navigation depth for reliable WebView back-stack
+    // Accurately track in-app navigation depth using React Router's action type.
+    // PUSH = user navigated forward → increment depth.
+    // POP  = browser/WebView back gesture or navigate(-1) → decrement depth.
+    // REPLACE = same-level swap (tab double-tap, redirects) → depth unchanged.
+    // This is the only reliable approach in a WebView where window.history.state
+    // can be reset by the container shell.
     useEffect(() => {
-        const prev = prevPathRef.current;
-        const next = location.pathname;
-        if (prev !== next) {
-            // Navigating back via navigate(-1) sets action to POP — but we can't
-            // easily detect that here, so we push on every new path visit.
-            // MobileHeader's handleBack calls popNav() before navigate(-1).
+        if (navType === 'PUSH') {
             pushNav();
-            prevPathRef.current = next;
+        } else if (navType === 'POP') {
+            popNav();
         }
-    }, [location.pathname]);
+        // REPLACE: no depth change
+    }, [location.key, navType]);
 
-    // Reset depth when landing on root (tab-bar navigation to Home)
+    // Hard-reset when arriving at root via REPLACE (tab double-tap to Home)
     useEffect(() => {
-        if (location.pathname === '/') resetNav();
-    }, [location.pathname]);
+        if (location.pathname === '/' && navType === 'REPLACE') resetNav();
+    }, [location.key, navType]);
 
     // Pre-fetch hospitals data — the most expensive and most-visited query
     useEffect(() => {
