@@ -49,12 +49,23 @@ export default function Layout({ children, currentPageName }) {
   useEffect(() => {
     const currentIndex = TAB_ITEMS.findIndex(item => item.name === currentPageName);
     const prevIndex = TAB_ITEMS.findIndex(item => prevPath.includes(item.name.toLowerCase()));
-    
+
     if (currentIndex !== -1 && prevIndex !== -1) {
       setDirection(currentIndex > prevIndex ? 1 : -1);
     }
     setPrevPath(location.pathname);
   }, [location.pathname, currentPageName, prevPath]);
+
+  // Restore scroll position carried in Router location state
+  useEffect(() => {
+    const savedScrollY = location.state?.scrollY;
+    if (savedScrollY != null) {
+      requestAnimationFrame(() => {
+        const main = document.querySelector('main');
+        if (main) main.scrollTop = savedScrollY;
+      });
+    }
+  }, [location.key]);
 
   const handleAcceptTerms = () => {
     localStorage.setItem('termsAccepted', 'true');
