@@ -5,6 +5,15 @@ import { Button } from '@/components/ui/button';
 export default function MobileHeader({ title, showBack = true, rightButton }) {
   const navigate = useNavigate();
 
+  const handleBack = () => {
+    // If there's no history to go back to, fall back to home
+    if (window.history.state?.idx === 0 || window.history.length <= 1) {
+      navigate('/', { replace: true });
+    } else {
+      navigate(-1);
+    }
+  };
+
   return (
     <header 
       className="sticky top-0 z-40 bg-white dark:bg-gray-900 border-b border-gray-200 dark:border-gray-800 select-none"
@@ -16,7 +25,7 @@ export default function MobileHeader({ title, showBack = true, rightButton }) {
             <Button
               variant="ghost"
               size="icon"
-              onClick={() => navigate(-1)}
+              onClick={handleBack}
               className="dark:text-gray-200 dark:hover:bg-gray-800"
             >
               <ArrowLeft className="w-5 h-5" />
