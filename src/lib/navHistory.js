@@ -5,7 +5,11 @@
  */
 let _depth = 0;
 
-export function pushNav() { _depth++; }
-export function popNav()  { _depth = Math.max(0, _depth - 1); }
-export function resetNav(){ _depth = 0; }
+// 1 = forward, -1 = back, 0 = replace (no slide)
+let _direction = 1;
+
+export function pushNav()  { _depth++; _direction = 1; }
+export function popNav()   { _depth = Math.max(0, _depth - 1); _direction = -1; }
+export function resetNav() { _depth = 0; _direction = 0; }
 export function hasInAppHistory() { return _depth > 0; }
+export function getNavDirection()  { return _direction; }
