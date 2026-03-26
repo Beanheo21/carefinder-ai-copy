@@ -1,10 +1,16 @@
+import { useState } from 'react';
 import { useQuery } from '@tanstack/react-query';
 import { base44 } from '@/api/base44Client';
-import { Star, ThumbsUp, ThumbsDown, User } from 'lucide-react';
+import { Star, ThumbsUp, ThumbsDown, User, ChevronDown } from 'lucide-react';
 import { Badge } from '@/components/ui/badge';
+import { Button } from '@/components/ui/button';
 import { format } from 'date-fns';
 
+const PAGE_SIZE = 5;
+
 export default function ReviewsList({ hospitalId }) {
+  const [visibleCount, setVisibleCount] = useState(PAGE_SIZE);
+
   const { data: reviews = [], isLoading } = useQuery({
     queryKey: ['reviews', hospitalId],
     queryFn: () => base44.entities.Review.filter({ hospital_id: hospitalId }, '-created_date'),
@@ -38,9 +44,12 @@ export default function ReviewsList({ hospitalId }) {
     );
   }
 
+  const visibleReviews = reviews.slice(0, visibleCount);
+  const hasMore = visibleCount < reviews.length;
+
   return (
     <div className="space-y-4">
-      {reviews.map((review) => (
+      {visibleReviews.map((review) => (
         <div key={review.id} className="bg-white dark:bg-gray-900 rounded-xl border border-gray-100 dark:border-gray-700 p-6">
           <div className="flex items-start justify-between mb-3">
             <div className="flex items-center gap-3">
@@ -93,6 +102,17 @@ export default function ReviewsList({ hospitalId }) {
           )}
         </div>
       ))}
+      {hasMore && (
+        <Button
+          variant="outline"
+          onClick={() => setVisibleCount(c => c + PAGE_SIZE)}
+          aria-label={`Load more reviews (${reviews.length - visibleCount} remaining)`}
+          className="w-full gap-2 min-h-[44px]"
+        >
+          <ChevronDown className="w-4 h-4" />
+          Load More Reviews ({reviews.length - visibleCount} remaining)
+        </Button>
+      )}
     </div>
   );
 }
