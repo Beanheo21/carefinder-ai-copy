@@ -162,6 +162,7 @@ export default function AdminImport() {
                 type="file"
                 accept=".csv"
                 onChange={handleFileChange}
+                aria-label="Select a CSV file to import"
                 className="cursor-pointer"
               />
               {file && (
@@ -182,6 +183,8 @@ export default function AdminImport() {
             <Button
               onClick={handleImport}
               disabled={!file || uploading || extracting || importing}
+              aria-label="Start importing hospital data from selected CSV"
+              aria-busy={uploading || extracting || importing}
               className="w-full h-14 text-lg bg-blue-600 hover:bg-blue-700 gap-2"
             >
               {uploading || extracting || importing ? (
@@ -239,12 +242,14 @@ export default function AdminImport() {
                 setProgress(0);
               }}
               variant="outline"
+              aria-label="Import another CSV file"
               className="mr-3"
             >
               Import Another File
             </Button>
             <Button
               onClick={() => navigate('/Hospitals')}
+              aria-label="Go to the Hospitals list"
               className="bg-blue-600 hover:bg-blue-700"
             >
               View Hospitals

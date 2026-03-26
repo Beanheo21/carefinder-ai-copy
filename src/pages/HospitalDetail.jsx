@@ -128,7 +128,11 @@ export default function HospitalDetail() {
               {hospital.phone && (
                 <div className="flex items-center gap-3">
                   <Phone className="w-5 h-5 text-gray-400 dark:text-gray-500" />
-                  <a href={`tel:${hospital.phone}`} className="text-sm text-blue-600 dark:text-blue-400 hover:underline">
+                  <a
+                    href={`tel:${hospital.phone}`}
+                    aria-label={`Call ${hospital.facility_name} at ${hospital.phone}`}
+                    className="text-sm text-blue-600 dark:text-blue-400 hover:underline"
+                  >
                     {hospital.phone}
                   </a>
                 </div>
@@ -137,7 +141,7 @@ export default function HospitalDetail() {
 
             <div className="flex gap-3">
               {hospital.phone && (
-                <a href={`tel:${hospital.phone}`} className="flex-1">
+                <a href={`tel:${hospital.phone}`} className="flex-1" aria-label={`Call ${hospital.facility_name} at ${hospital.phone}`}>
                   <Button variant="outline" className="w-full gap-2">
                     <Phone className="w-4 h-4" />
                     Call
@@ -149,6 +153,7 @@ export default function HospitalDetail() {
                 target="_blank"
                 rel="noopener noreferrer"
                 className="flex-1"
+                aria-label={`Get directions to ${hospital.facility_name}`}
               >
                 <Button className="w-full bg-blue-600 hover:bg-blue-700 gap-2">
                   <MapPin className="w-4 h-4" />
@@ -222,6 +227,8 @@ export default function HospitalDetail() {
             </div>
             <Button
               onClick={() => setShowReviewForm(!showReviewForm)}
+              aria-label={showReviewForm ? 'Cancel writing a review' : 'Write a review for this hospital'}
+              aria-expanded={showReviewForm}
               className="bg-blue-600 hover:bg-blue-700"
             >
               {showReviewForm ? 'Cancel' : 'Write a Review'}

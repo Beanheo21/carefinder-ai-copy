@@ -23,18 +23,21 @@ export default function Feedback() {
   const [email, setEmail] = useState('');
   const [anonymous, setAnonymous] = useState(false);
   const [submitted, setSubmitted] = useState(false);
+  const [submitError, setSubmitError] = useState('');
 
   const queryClient = useQueryClient();
 
   const submitMutation = useMutation({
     mutationFn: (data) => base44.entities.Feedback.create(data),
     onMutate: () => {
-      // Optimistically mark as submitted
+      // Optimistically show success immediately
+      setSubmitError('');
       setSubmitted(true);
     },
     onError: () => {
-      // Roll back on error
+      // Roll back on error and show message
       setSubmitted(false);
+      setSubmitError('Something went wrong. Please try again.');
     },
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ['feedback'] });
@@ -43,6 +46,7 @@ export default function Feedback() {
 
   const handleSubmit = (e) => {
     e.preventDefault();
+    setSubmitError('');
     submitMutation.mutate({
       helpful,
       improvement,
@@ -94,7 +98,7 @@ export default function Feedback() {
               Was this app helpful to you?
             </h2>
             
-            <div className="grid sm:grid-cols-3 gap-4">
+            <div className="grid sm:grid-cols-3 gap-4" role="group" aria-label="Was this app helpful?">
               {HELPFUL_OPTIONS.map(option => {
                 const Icon = option.icon;
                 const isSelected = helpful === option.id;
@@ -141,9 +145,11 @@ export default function Feedback() {
               Any suggestions, issues, or features you'd like to see?
             </p>
             <Textarea
+              id="improvement"
               value={improvement}
               onChange={(e) => setImprovement(e.target.value)}
               placeholder="Share your thoughts..."
+              aria-label="Suggestions for improvement"
               className="min-h-32 text-lg"
             />
           </div>
@@ -157,10 +163,12 @@ export default function Feedback() {
               Leave your email if you'd like us to follow up
             </p>
             <Input
+              id="feedbackEmail"
               type="email"
               value={email}
               onChange={(e) => setEmail(e.target.value)}
               placeholder="your.email@example.com"
+              aria-label="Your email address (optional)"
               className="h-12 text-lg mb-4"
               disabled={anonymous}
             />
@@ -179,14 +187,22 @@ export default function Feedback() {
             </div>
           </div>
 
+          {submitError && (
+            <div role="alert" className="bg-red-50 border border-red-200 rounded-xl p-4 text-red-700 text-sm">
+              {submitError}
+            </div>
+          )}
+
           {/* Submit */}
           <Button
             type="submit"
             disabled={!helpful || submitMutation.isPending}
+            aria-label="Submit your feedback"
+            aria-busy={submitMutation.isPending}
             className="w-full h-14 text-lg bg-blue-600 hover:bg-blue-700 gap-2"
           >
             {submitMutation.isPending ? (
-              <Loader2 className="w-5 h-5 animate-spin" />
+              <><Loader2 className="w-5 h-5 animate-spin" /> Submitting...</>
             ) : (
               <>
                 <Send className="w-5 h-5" />
