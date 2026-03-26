@@ -95,7 +95,11 @@ export default function HospitalCard({ hospital, showReason = false, reason = ''
         {hospital.phone && (
           <div className="flex items-center gap-3 text-gray-700 dark:text-gray-300">
             <Phone className="w-5 h-5 text-gray-400 dark:text-gray-500 flex-shrink-0" />
-            <a href={`tel:${hospital.phone}`} className="text-sm hover:text-blue-600 dark:hover:text-blue-400">
+            <a
+              href={`tel:${hospital.phone}`}
+              aria-label={`Call ${hospital.facility_name} at ${hospital.phone}`}
+              className="text-sm hover:text-blue-600 dark:hover:text-blue-400"
+            >
               {hospital.phone}
             </a>
           </div>
@@ -197,8 +201,12 @@ export default function HospitalCard({ hospital, showReason = false, reason = ''
 
       <div className="flex gap-3">
         {hospital.phone && (
-          <a href={`tel:${hospital.phone}`} className="flex-1">
-            <Button variant="outline" className="w-full gap-2">
+          <a
+            href={`tel:${hospital.phone}`}
+            className="flex-1"
+            aria-label={`Call ${hospital.facility_name} at ${hospital.phone}`}
+          >
+            <Button variant="outline" className="w-full gap-2 min-h-[44px]">
               <Phone className="w-4 h-4" />
               Call
             </Button>
@@ -209,8 +217,9 @@ export default function HospitalCard({ hospital, showReason = false, reason = ''
           target="_blank"
           rel="noopener noreferrer"
           className="flex-1"
+          aria-label={`Get directions to ${hospital.facility_name}`}
         >
-          <Button className="w-full bg-blue-600 hover:bg-blue-700 gap-2">
+          <Button className="w-full bg-blue-600 hover:bg-blue-700 gap-2 min-h-[44px]">
             <MapPin className="w-4 h-4" />
             Get Directions
           </Button>

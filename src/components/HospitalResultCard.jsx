@@ -50,7 +50,11 @@ export default function HospitalResultCard({ hospital, distance, userLocation })
           {hospital.phone && (
             <div className="flex items-center gap-2 text-gray-700">
               <Phone className="w-4 h-4 text-gray-400" />
-              <a href={`tel:${hospital.phone}`} className="text-sm hover:text-blue-600 transition-colors">
+              <a
+                href={`tel:${hospital.phone}`}
+                aria-label={`Call ${hospital.facility_name} at ${hospital.phone}`}
+                className="text-sm hover:text-blue-600 transition-colors"
+              >
                 {hospital.phone}
               </a>
             </div>
@@ -78,7 +82,7 @@ export default function HospitalResultCard({ hospital, distance, userLocation })
         <Button
           onClick={() => window.open(getDirectionsUrl(), '_blank')}
           aria-label={`Get directions to ${hospital.facility_name}`}
-          className="w-full bg-gradient-to-r from-blue-600 to-teal-600 hover:from-blue-700 hover:to-teal-700 gap-2"
+          className="w-full bg-gradient-to-r from-blue-600 to-teal-600 hover:from-blue-700 hover:to-teal-700 gap-2 min-h-[44px]"
         >
           <Navigation className="w-4 h-4" />
           Get Directions

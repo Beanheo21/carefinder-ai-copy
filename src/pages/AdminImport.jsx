@@ -243,14 +243,14 @@ export default function AdminImport() {
               }}
               variant="outline"
               aria-label="Import another CSV file"
-              className="mr-3"
+              className="mr-3 min-h-[44px]"
             >
               Import Another File
             </Button>
             <Button
               onClick={() => navigate('/Hospitals')}
               aria-label="Go to the Hospitals list"
-              className="bg-blue-600 hover:bg-blue-700"
+              className="bg-blue-600 hover:bg-blue-700 min-h-[44px]"
             >
               View Hospitals
             </Button>

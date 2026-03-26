@@ -118,7 +118,7 @@ export default function Settings() {
               <Button
                 variant="outline"
                 onClick={() => { setShowDeleteConfirm(false); setConfirmText(''); }}
-                className="flex-1 select-none"
+                className="flex-1 min-h-[44px] select-none"
                 disabled={deleting}
               >
                 Cancel
@@ -126,7 +126,7 @@ export default function Settings() {
               <Button
                 onClick={handleDeleteAccount}
                 disabled={confirmText.toLowerCase() !== 'delete' || deleting}
-                className="flex-1 bg-red-600 hover:bg-red-700 text-white select-none"
+                className="flex-1 min-h-[44px] bg-red-600 hover:bg-red-700 text-white select-none"
               >
                 {deleting ? <><Loader2 className="w-4 h-4 animate-spin" /> Deleting...</> : 'Delete Account'}
               </Button>
