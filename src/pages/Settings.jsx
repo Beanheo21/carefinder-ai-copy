@@ -14,12 +14,7 @@ export default function Settings() {
     if (confirmText.toLowerCase() !== 'delete') return;
     setDeleting(true);
     try {
-      const user = await base44.auth.me();
-      await base44.integrations.Core.SendEmail({
-        to: user.email,
-        subject: 'Account Deletion Request — CareGuide',
-        body: `We received a request to delete your CareGuide account (${user.email}).\n\nYour account and all associated data will be permanently deleted within 30 days.\n\nIf you did not request this, please contact our support team immediately.\n\nThank you,\nThe CareGuide Team`
-      });
+      await base44.functions.invoke('deleteAccount', {});
       base44.auth.logout();
     } catch (e) {
       setDeleting(false);

@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useState, useMemo } from 'react';
 import { useQuery } from '@tanstack/react-query';
 import { base44 } from '@/api/base44Client';
 import { Button } from '@/components/ui/button';
@@ -55,46 +55,36 @@ export default function FindCare() {
     queryFn: () => base44.entities.Hospital.list(),
   });
 
-  const getFilteredHospitals = () => {
-    let filtered = [...hospitals].filter(h => h.latitude && h.longitude);
-    
-    // Filter by need type
-    if (selections.needType === 'emergency') {
+  const filteredHospitals = useMemo(() => {
+    let filtered = hospitals.filter(h => h.latitude && h.longitude);
+
+    if (selections.needType === 'emergency' || selections.needType === 'injury') {
       filtered = filtered.filter(h => h.emergency_services === 'Yes');
     } else if (selections.needType === 'mental_health') {
       filtered = filtered.filter(h => h.hospital_type?.includes('Psychiatric'));
-    } else if (selections.needType === 'injury') {
-      filtered = filtered.filter(h => h.emergency_services === 'Yes');
     }
 
-    // Add distance if location is available
     if (selections.location) {
-      filtered = filtered.map(hospital => ({
-        ...hospital,
-        distance: calculateDistance(
-          selections.location.latitude,
-          selections.location.longitude,
-          hospital.latitude,
-          hospital.longitude
-        )
-      }));
-
-      // Sort by distance
-      filtered.sort((a, b) => a.distance - b.distance);
-      
-      // Limit to 20 closest
-      filtered = filtered.slice(0, 20);
+      filtered = filtered
+        .map(h => ({
+          ...h,
+          distance: calculateDistance(
+            selections.location.latitude,
+            selections.location.longitude,
+            h.latitude,
+            h.longitude
+          ),
+        }))
+        .sort((a, b) => a.distance - b.distance)
+        .slice(0, 20);
     } else {
-      // If no location, sort by rating
-      filtered.sort((a, b) => {
-        const ratingA = parseInt(a.overall_rating) || 0;
-        const ratingB = parseInt(b.overall_rating) || 0;
-        return ratingB - ratingA;
-      });
+      filtered = [...filtered].sort(
+        (a, b) => (parseInt(b.overall_rating) || 0) - (parseInt(a.overall_rating) || 0)
+      );
     }
 
     return filtered;
-  };
+  }, [hospitals, selections.needType, selections.location]);
 
   const getRecommendationReason = (hospital) => {
     const reasons = [];
@@ -143,7 +133,7 @@ export default function FindCare() {
   };
 
   if (showResults) {
-    const filtered = getFilteredHospitals();
+    const filtered = filteredHospitals;
     
     return (
       <>
