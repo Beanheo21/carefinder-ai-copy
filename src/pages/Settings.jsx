@@ -118,6 +118,7 @@ export default function Settings() {
               <Button
                 variant="outline"
                 onClick={() => { setShowDeleteConfirm(false); setConfirmText(''); }}
+                aria-label="Cancel account deletion"
                 className="flex-1 min-h-[44px] select-none"
                 disabled={deleting}
               >
@@ -126,6 +127,7 @@ export default function Settings() {
               <Button
                 onClick={handleDeleteAccount}
                 disabled={confirmText.toLowerCase() !== 'delete' || deleting}
+                aria-label="Confirm permanent account deletion"
                 className="flex-1 min-h-[44px] bg-red-600 hover:bg-red-700 text-white select-none"
               >
                 {deleting ? <><Loader2 className="w-4 h-4 animate-spin" /> Deleting...</> : 'Delete Account'}

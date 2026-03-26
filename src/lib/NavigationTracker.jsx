@@ -34,21 +34,25 @@ export default function NavigationTracker() {
     }, [location.key, navType]);
 
     // Pre-fetch hospitals data — the most expensive and most-visited query.
-    // Also pre-warm the Reviews query so HospitalDetail opens instantly.
+    // Skip on cellular/metered connections to avoid burning mobile data.
     useEffect(() => {
         if (!isAuthenticated) return;
+
+        // Network Information API: skip prefetch on cellular or save-data mode.
+        const conn = navigator.connection || navigator.mozConnection || navigator.webkitConnection;
+        const isCellular = conn && (
+            conn.saveData ||
+            ['cellular', 'slow-2g', '2g', '3g'].includes(conn.effectiveType)
+        );
+        if (isCellular) return;
+
         queryClientInstance.prefetchQuery({
             queryKey: ['hospitals'],
             queryFn: () => base44.entities.Hospital.list(),
             staleTime: 5 * 60 * 1000,
         });
-        // Prefetch the reviews list (no hospital_id filter) so the cache is warm;
-        // per-hospital review queries will still refine once on the detail page.
-        queryClientInstance.prefetchQuery({
-            queryKey: ['reviews'],
-            queryFn: () => base44.entities.Review.list(),
-            staleTime: 3 * 60 * 1000,
-        });
+        // Reviews are unbounded — skip aggressive prefetch; let per-hospital
+        // queries load on demand when the user opens a detail page.
     }, [isAuthenticated]);
 
     // Log user activity when navigating to a page

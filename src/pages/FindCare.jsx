@@ -252,6 +252,7 @@ export default function FindCare() {
                       key={need.id}
                       onClick={() => handleSelect('needType', need.id)}
                       aria-pressed={isSelected}
+                      aria-label={`Select ${need.label}: ${need.description}`}
                       className={`p-6 rounded-2xl border-2 text-left transition-all ${
                         isSelected 
                           ? `${colorStyles[need.color]} ring-4` 
@@ -293,6 +294,7 @@ export default function FindCare() {
                       key={level.id}
                       onClick={() => handleSelect('urgency', level.id)}
                       aria-pressed={isSelected}
+                      aria-label={`Select urgency: ${level.label} — ${level.description}`}
                       className={`w-full p-6 rounded-2xl border-2 text-left transition-all ${
                         isSelected 
                           ? `${colorStyles[level.color]} ring-4` 
