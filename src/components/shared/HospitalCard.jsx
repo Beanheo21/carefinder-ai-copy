@@ -62,7 +62,7 @@ export default function HospitalCard({ hospital, showReason = false, reason = ''
           </div>
           <Link 
             to={`${createPageUrl('HospitalDetail')}?id=${hospital.id}`}
-            className="hover:text-blue-600 dark:hover:text-blue-400 transition-colors"
+            className="hover:text-blue-600 dark:hover:text-blue-400 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-1 rounded-sm"
           >
             <h3 className="text-xl font-semibold text-gray-900 dark:text-white hover:underline">{hospital.facility_name}</h3>
           </Link>
@@ -98,7 +98,7 @@ export default function HospitalCard({ hospital, showReason = false, reason = ''
             <a
               href={`tel:${hospital.phone}`}
               aria-label={`Call ${hospital.facility_name} at ${hospital.phone}`}
-              className="text-sm hover:text-blue-600 dark:hover:text-blue-400"
+              className="text-sm hover:text-blue-600 dark:hover:text-blue-400 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-1 rounded-sm"
             >
               {hospital.phone}
             </a>

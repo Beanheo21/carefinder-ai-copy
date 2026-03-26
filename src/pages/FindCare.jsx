@@ -253,7 +253,7 @@ export default function FindCare() {
                       onClick={() => handleSelect('needType', need.id)}
                       aria-pressed={isSelected}
                       aria-label={`Select ${need.label}: ${need.description}`}
-                      className={`p-6 rounded-2xl border-2 text-left transition-all ${
+                      className={`p-6 rounded-2xl border-2 text-left transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-2 ${
                         isSelected 
                           ? `${colorStyles[need.color]} ring-4` 
                           : 'border-gray-200 bg-white active:border-gray-400'
@@ -295,7 +295,7 @@ export default function FindCare() {
                       onClick={() => handleSelect('urgency', level.id)}
                       aria-pressed={isSelected}
                       aria-label={`Select urgency: ${level.label} — ${level.description}`}
-                      className={`w-full p-6 rounded-2xl border-2 text-left transition-all ${
+                      className={`w-full p-6 rounded-2xl border-2 text-left transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-2 ${
                         isSelected 
                           ? `${colorStyles[level.color]} ring-4` 
                           : 'border-gray-200 bg-white active:border-gray-400'

@@ -74,7 +74,7 @@ export default function ReviewForm({ hospitalId, onSuccess }) {
               onClick={() => setRating(star)}
               onMouseEnter={() => setHoveredRating(star)}
               onMouseLeave={() => setHoveredRating(0)}
-              className="w-11 h-11 flex items-center justify-center transition-transform active:scale-110 rounded-lg"
+              className="w-11 h-11 flex items-center justify-center transition-transform active:scale-110 rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-500 focus-visible:ring-offset-2"
               aria-label={`Rate ${star} star${star > 1 ? 's' : ''}`}
             >
               <Star

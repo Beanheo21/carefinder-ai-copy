@@ -427,7 +427,7 @@ export default function Emergency() {
                   key={type.id}
                   onClick={() => setSelectedInjury(type.id)}
                   aria-label={`View first aid guidance for ${type.label}`}
-                  className="bg-white rounded-2xl border border-gray-200 p-6 text-left active:border-gray-400 active:shadow-md transition-all group"
+                  className="bg-white rounded-2xl border border-gray-200 p-6 text-left active:border-gray-400 active:shadow-md transition-all group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-2"
                 >
                   <div className={`w-12 h-12 ${bgColors[type.color]} rounded-xl flex items-center justify-center mb-4 transition-transform`}>
                     <Icon className="w-6 h-6 text-white" />

@@ -112,7 +112,7 @@ export default function HospitalFilters({
               onClick={() => toggleQuickFilter(filter.id)}
               aria-pressed={isActive}
               aria-label={`${isActive ? 'Remove' : 'Apply'} filter: ${filter.label}`}
-              className={`inline-flex items-center gap-1.5 px-4 py-2.5 min-h-[44px] rounded-full text-sm font-medium transition-all select-none ${
+              className={`inline-flex items-center gap-1.5 px-4 py-2.5 min-h-[44px] rounded-full text-sm font-medium transition-all select-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-2 ${
                 isActive
                   ? 'bg-blue-600 dark:bg-blue-500 text-white'
                   : 'bg-gray-100 dark:bg-gray-700 text-gray-700 dark:text-gray-200 hover:bg-gray-200 dark:hover:bg-gray-600'
@@ -127,7 +127,7 @@ export default function HospitalFilters({
           <button
             onClick={onClear}
             aria-label={`Clear all ${activeCount} active filters`}
-            className="inline-flex items-center gap-1.5 px-4 py-2.5 min-h-[44px] rounded-full text-sm font-medium text-red-700 dark:text-red-300 bg-red-50 dark:bg-red-900/30 hover:bg-red-100 dark:hover:bg-red-900/50 transition-all ml-auto"
+            className="inline-flex items-center gap-1.5 px-4 py-2.5 min-h-[44px] rounded-full text-sm font-medium text-red-700 dark:text-red-300 bg-red-50 dark:bg-red-900/30 hover:bg-red-100 dark:hover:bg-red-900/50 transition-all ml-auto focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-red-500 focus-visible:ring-offset-2"
           >
             <X className="w-4 h-4" /> Clear filters ({activeCount})
           </button>
