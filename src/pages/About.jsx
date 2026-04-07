@@ -1,13 +1,26 @@
+import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { createPageUrl } from '@/utils';
 import { Button } from '@/components/ui/button';
+import { Input } from '@/components/ui/input';
 import { 
-  Heart, Users, Shield, Target, CheckCircle, 
-  XCircle, ArrowRight, GraduationCap, Lightbulb
+  Heart, Shield, Target, CheckCircle, 
+  XCircle, ArrowRight, GraduationCap, Lightbulb, Mail, Send
 } from 'lucide-react';
 import MobileHeader from '@/components/MobileHeader';
 
 export default function About() {
+  const [name, setName] = useState('');
+  const [email, setEmail] = useState('');
+  const [message, setMessage] = useState('');
+
+  const handleSubmit = (e) => {
+    e.preventDefault();
+    const subject = encodeURIComponent(`CareGuide Contact: Message from ${name || 'a user'}`);
+    const body = encodeURIComponent(`Name: ${name}\nEmail: ${email}\n\nMessage:\n${message}`);
+    window.location.href = `mailto:Vita.Guide1@gmail.com?subject=${subject}&body=${body}`;
+  };
+
   return (
     <>
       <MobileHeader title="About" />
@@ -159,7 +172,7 @@ export default function About() {
         </section>
 
         {/* CTA */}
-        <section className="text-center">
+        <section className="text-center mb-16">
           <div className="inline-flex items-center justify-center w-14 h-14 bg-blue-100 rounded-2xl mb-6">
             <Lightbulb className="w-7 h-7 text-blue-600" />
           </div>
@@ -172,6 +185,66 @@ export default function About() {
               Share Feedback <ArrowRight className="w-4 h-4" />
             </Button>
           </Link>
+        </section>
+
+        {/* Contact Us */}
+        <section className="mb-8">
+          <div className="bg-white rounded-3xl border border-gray-200 p-8 sm:p-10 shadow-sm">
+            <div className="flex items-center gap-4 mb-6">
+              <div className="w-12 h-12 bg-teal-100 rounded-xl flex items-center justify-center">
+                <Mail className="w-6 h-6 text-teal-600" />
+              </div>
+              <div>
+                <h2 className="text-2xl font-bold text-gray-900">Contact Us</h2>
+                <p className="text-gray-500 text-sm">We'd love to hear from you</p>
+              </div>
+            </div>
+
+            <form onSubmit={handleSubmit} className="space-y-4">
+              <div className="grid sm:grid-cols-2 gap-4">
+                <div>
+                  <label className="block text-sm font-medium text-gray-700 mb-1.5">Your Name</label>
+                  <Input
+                    value={name}
+                    onChange={(e) => setName(e.target.value)}
+                    placeholder="Jane Doe"
+                    className="h-11"
+                  />
+                </div>
+                <div>
+                  <label className="block text-sm font-medium text-gray-700 mb-1.5">Your Email</label>
+                  <Input
+                    type="email"
+                    value={email}
+                    onChange={(e) => setEmail(e.target.value)}
+                    placeholder="jane@example.com"
+                    className="h-11"
+                  />
+                </div>
+              </div>
+
+              <div>
+                <label className="block text-sm font-medium text-gray-700 mb-1.5">Message <span className="text-red-500">*</span></label>
+                <textarea
+                  value={message}
+                  onChange={(e) => setMessage(e.target.value)}
+                  placeholder="What's on your mind?"
+                  required
+                  rows={4}
+                  className="w-full rounded-md border border-input bg-transparent px-3 py-2 text-base shadow-sm placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring resize-none"
+                />
+              </div>
+
+              <div className="flex items-center justify-between gap-4 pt-1">
+                <p className="text-xs text-gray-400">
+                  Sends to <span className="font-medium text-gray-600">Vita.Guide1@gmail.com</span>
+                </p>
+                <Button type="submit" disabled={!message.trim()} className="bg-teal-600 hover:bg-teal-700 gap-2 min-w-[130px]">
+                  <Send className="w-4 h-4" /> Send Message
+                </Button>
+              </div>
+            </form>
+          </div>
         </section>
       </div>
       </div>
