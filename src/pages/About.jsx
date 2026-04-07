@@ -24,7 +24,7 @@ export default function About() {
   return (
     <>
       <MobileHeader title="About" />
-      <div className="min-h-screen bg-gradient-to-b from-slate-50 to-white">
+      <div className="bg-gradient-to-b from-slate-50 to-white">
       <div className="max-w-4xl mx-auto px-6 py-16">
         {/* Header */}
         <div className="text-center mb-16">
