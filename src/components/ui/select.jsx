@@ -65,7 +65,23 @@ const Select = ({ children, value, onValueChange, defaultValue, open, onOpenChan
 };
 
 const SelectGroup = SelectPrimitive.Group;
-const SelectValue = SelectPrimitive.Value;
+
+const SelectValue = React.forwardRef(({ className, placeholder, ...props }, ref) => {
+  const isMobile = useIsMobile();
+  const ctx = React.useContext(NativeSelectContext);
+
+  if (isMobile && ctx) {
+    const displayValue = ctx.value || '';
+    return (
+      <span ref={ref} className={cn("block truncate", !displayValue && "text-muted-foreground", className)}>
+        {displayValue || placeholder || ''}
+      </span>
+    );
+  }
+
+  return <SelectPrimitive.Value ref={ref} placeholder={placeholder} className={className} {...props} />;
+});
+SelectValue.displayName = "SelectValue";
 
 const SelectTrigger = React.forwardRef(({ className, children, ...props }, ref) => {
   const isMobile = useIsMobile();
