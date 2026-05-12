@@ -87,11 +87,11 @@ export default function HospitalFilters({
               <SelectValue placeholder="Sort by..." />
             </SelectTrigger>
             <SelectContent>
-              {SORT_OPTIONS.filter(o => o.value !== 'distance' || hasDistanceData).map(o => (
+              {SORT_OPTIONS.filter(o => o.value !== 'distance').map(o => (
                 <SelectItem key={o.value} value={o.value}>{o.label}</SelectItem>
               ))}
-              {!hasDistanceData && (
-                <SelectItem value="distance" disabled>Nearest First (use Find Nearby)</SelectItem>
+              {hasDistanceData && (
+                <SelectItem value="distance">Nearest First</SelectItem>
               )}
             </SelectContent>
           </Select>
