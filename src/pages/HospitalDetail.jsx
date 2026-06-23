@@ -5,16 +5,18 @@ import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
 import { 
   MapPin, Phone, Star, Building2, Shield,
-  Stethoscope, CheckCircle, MessageSquare
+  Stethoscope, CheckCircle, MessageSquare, Bookmark, Share2
 } from 'lucide-react';
 import ReviewForm from '@/components/ReviewForm';
 import ReviewsList from '@/components/ReviewsList';
 import DisclaimerBanner from '@/components/shared/DisclaimerBanner';
 import MobileHeader from '@/components/MobileHeader';
 import HospitalDetailSkeleton from '@/components/hospitals/HospitalDetailSkeleton';
+import { useSavedHospitals } from '@/hooks/useSavedHospitals';
 
 export default function HospitalDetail() {
   const [showReviewForm, setShowReviewForm] = useState(false);
+  const { isSaved, toggleSave } = useSavedHospitals();
   const params = new URLSearchParams(window.location.search);
   const hospitalId = params.get('id');
 
@@ -139,9 +141,9 @@ export default function HospitalDetail() {
               )}
             </div>
 
-            <div className="flex gap-3">
+            <div className="flex gap-3 flex-wrap">
               {hospital.phone && (
-                <a href={`tel:${hospital.phone}`} className="flex-1" aria-label={`Call ${hospital.facility_name} at ${hospital.phone}`}>
+                <a href={`tel:${hospital.phone}`} className="flex-1 min-w-[80px]" aria-label={`Call ${hospital.facility_name} at ${hospital.phone}`}>
                   <Button variant="outline" className="w-full gap-2">
                     <Phone className="w-4 h-4" />
                     Call
@@ -149,17 +151,43 @@ export default function HospitalDetail() {
                 </a>
               )}
               <a 
-                href={`https://maps.google.com/?q=${encodeURIComponent(hospital.address)}`}
+                href={`https://maps.apple.com/?q=${encodeURIComponent(hospital.facility_name + ' ' + hospital.address + ' ' + hospital.city)}`}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex-1"
+                className="flex-1 min-w-[80px]"
                 aria-label={`Get directions to ${hospital.facility_name}`}
               >
                 <Button className="w-full bg-blue-600 hover:bg-blue-700 gap-2">
                   <MapPin className="w-4 h-4" />
-                  Get Directions
+                  Directions
                 </Button>
               </a>
+              <Button
+                variant="outline"
+                className={`gap-2 ${isSaved(hospital.id) ? 'border-blue-500 text-blue-600' : ''}`}
+                onClick={() => toggleSave(hospital)}
+                aria-label={isSaved(hospital.id) ? 'Remove from saved' : 'Save this hospital'}
+              >
+                <Bookmark className={`w-4 h-4 ${isSaved(hospital.id) ? 'fill-blue-600' : ''}`} />
+                {isSaved(hospital.id) ? 'Saved' : 'Save'}
+              </Button>
+              <Button
+                variant="outline"
+                className="gap-2"
+                onClick={() => {
+                  if (navigator.share) {
+                    navigator.share({
+                      title: hospital.facility_name,
+                      text: `${hospital.facility_name} — ${hospital.address}, ${hospital.city}, ${hospital.state}`,
+                      url: window.location.href,
+                    });
+                  }
+                }}
+                aria-label="Share this hospital"
+              >
+                <Share2 className="w-4 h-4" />
+                Share
+              </Button>
             </div>
           </div>
         </div>

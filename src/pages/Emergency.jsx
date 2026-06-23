@@ -283,8 +283,8 @@ export default function Emergency() {
   const [selectedInjury, setSelectedInjury] = useState(null);
 
   const { data: hospitals = [], isLoading } = useQuery({
-    queryKey: ['hospitals-er'],
-    queryFn: () => base44.entities.Hospital.filter({ has_er: true }),
+    queryKey: ['hospitals-emergency'],
+    queryFn: () => base44.entities.Hospital.filter({ emergency_services: 'Yes' }),
   });
 
   const injury = INJURY_TYPES.find(i => i.id === selectedInjury);
@@ -302,7 +302,18 @@ export default function Emergency() {
             <ArrowLeft className="w-4 h-4" /> Back to injury types
           </Button>
 
-          <EmergencyBanner />
+          {/* One-tap 911 */}
+          <a href="tel:911" className="block mt-6">
+            <div className="bg-red-600 hover:bg-red-700 active:bg-red-800 text-white rounded-2xl p-5 flex items-center justify-center gap-4 shadow-lg shadow-red-200 transition-colors">
+              <div className="w-12 h-12 bg-white/20 rounded-full flex items-center justify-center flex-shrink-0">
+                <Phone className="w-6 h-6 text-white" />
+              </div>
+              <div>
+                <div className="text-xl font-bold">Call 911 Now</div>
+                <div className="text-red-100 text-sm">Tap to dial emergency services</div>
+              </div>
+            </div>
+          </a>
 
           <div className="mt-8 mb-8">
             <div className="flex items-center gap-4 mb-4">
@@ -406,7 +417,18 @@ export default function Emergency() {
           </p>
         </div>
 
-        <EmergencyBanner />
+        {/* One-tap 911 — main screen */}
+        <a href="tel:911" className="block mt-6">
+          <div className="bg-red-600 hover:bg-red-700 active:bg-red-800 text-white rounded-2xl p-5 flex items-center justify-center gap-4 shadow-lg shadow-red-200 transition-colors">
+            <div className="w-12 h-12 bg-white/20 rounded-full flex items-center justify-center flex-shrink-0">
+              <Phone className="w-6 h-6 text-white" />
+            </div>
+            <div>
+              <div className="text-xl font-bold">Call 911 Now</div>
+              <div className="text-red-100 text-sm">Tap to dial emergency services</div>
+            </div>
+          </div>
+        </a>
 
         <div className="mt-10 mb-8">
           <h2 className="text-xl font-semibold text-gray-900 mb-6">Select type of injury or emergency:</h2>

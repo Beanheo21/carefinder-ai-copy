@@ -61,7 +61,9 @@ const Hospitals    = lazy(() => import('./pages/Hospitals'));
 const Results      = lazy(() => import('./pages/Results'));
 const Privacy      = lazy(() => import('./pages/PrivacyPolicy'));
 const Safety       = lazy(() => import('./pages/Safety'));
-const Settings     = lazy(() => import('./pages/Settings'));
+const Settings        = lazy(() => import('./pages/Settings'));
+const SavedHospitals  = lazy(() => import('./pages/SavedHospitals'));
+const InsuranceVault  = lazy(() => import('./pages/InsuranceVault'));
 
 export const PAGES = {
     "About": About,
@@ -76,6 +78,8 @@ export const PAGES = {
     "Results": Results,
     "Safety": Safety,
     "Settings": Settings,
+    "SavedHospitals": SavedHospitals,
+    "InsuranceVault": InsuranceVault,
 }
 
 export const pagesConfig = {

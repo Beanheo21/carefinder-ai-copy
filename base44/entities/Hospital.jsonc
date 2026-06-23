@@ -1,0 +1,92 @@
+{
+  "name": "Hospital",
+  "type": "object",
+  "properties": {
+    "facility_id": {
+      "type": "string",
+      "description": "Unique facility identifier"
+    },
+    "facility_name": {
+      "type": "string",
+      "description": "Name of the hospital"
+    },
+    "address": {
+      "type": "string",
+      "description": "Street address"
+    },
+    "city": {
+      "type": "string",
+      "description": "City or town"
+    },
+    "state": {
+      "type": "string",
+      "description": "State abbreviation"
+    },
+    "zip_code": {
+      "type": "string",
+      "description": "ZIP code"
+    },
+    "county": {
+      "type": "string",
+      "description": "County or parish"
+    },
+    "phone": {
+      "type": "string",
+      "description": "Telephone number"
+    },
+    "hospital_type": {
+      "type": "string",
+      "description": "Type of hospital"
+    },
+    "ownership": {
+      "type": "string",
+      "description": "Hospital ownership type"
+    },
+    "emergency_services": {
+      "type": "string",
+      "description": "Whether emergency services are available"
+    },
+    "birthing_friendly": {
+      "type": "string",
+      "description": "Meets birthing friendly criteria"
+    },
+    "overall_rating": {
+      "type": "string",
+      "description": "Hospital overall rating"
+    },
+    "latitude": {
+      "type": "number",
+      "description": "Latitude coordinate"
+    },
+    "longitude": {
+      "type": "number",
+      "description": "Longitude coordinate"
+    },
+    "insurances_accepted": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "List of insurance providers accepted"
+    },
+    "specialties_offered": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "Medical specialties available at the facility"
+    },
+    "amenities": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "Available amenities like parking, cafeteria, Wi-Fi"
+    }
+  },
+  "required": [
+    "facility_name",
+    "latitude",
+    "longitude"
+  ]
+}

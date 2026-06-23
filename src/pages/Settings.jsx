@@ -4,7 +4,7 @@ import { Input } from '@/components/ui/input';
 import { base44 } from '@/api/base44Client';
 import { Link } from 'react-router-dom';
 import { createPageUrl } from '@/utils';
-import { Trash2, LogOut, AlertTriangle, ChevronRight, Info, Shield, Loader2 } from 'lucide-react';
+import { Trash2, LogOut, AlertTriangle, ChevronRight, Info, Shield, Loader2, Bookmark, ShieldCheck } from 'lucide-react';
 
 export default function Settings() {
   const [showDeleteConfirm, setShowDeleteConfirm] = useState(false);
@@ -33,6 +33,40 @@ export default function Settings() {
       <div className="max-w-2xl mx-auto px-6 py-12">
         {/* Header */}
         <h1 className="text-3xl font-bold text-gray-900 dark:text-white mb-8">Settings</h1>
+
+        {/* Quick Access */}
+        <section className="mb-6">
+          <h2 className="text-xs font-semibold uppercase tracking-widest text-gray-500 dark:text-gray-400 mb-3 px-1">My Health Tools</h2>
+          <div className="bg-white dark:bg-gray-800 rounded-2xl border border-gray-100 dark:border-gray-700 overflow-hidden">
+            <Link
+              to={createPageUrl('SavedHospitals')}
+              className="w-full flex items-center justify-between px-5 py-4 min-h-[56px] hover:bg-gray-50 dark:hover:bg-gray-700/50 transition-colors"
+            >
+              <div className="flex items-center gap-3">
+                <div className="p-2 bg-blue-100 dark:bg-blue-900/30 rounded-xl">
+                  <Bookmark className="w-5 h-5 text-blue-600 dark:text-blue-400" />
+                </div>
+                <span className="font-medium text-gray-900 dark:text-white">Saved Facilities</span>
+              </div>
+              <ChevronRight className="w-5 h-5 text-gray-400" />
+            </Link>
+
+            <div className="border-t border-gray-100 dark:border-gray-700" />
+
+            <Link
+              to={createPageUrl('InsuranceVault')}
+              className="w-full flex items-center justify-between px-5 py-4 min-h-[56px] hover:bg-gray-50 dark:hover:bg-gray-700/50 transition-colors"
+            >
+              <div className="flex items-center gap-3">
+                <div className="p-2 bg-green-100 dark:bg-green-900/30 rounded-xl">
+                  <ShieldCheck className="w-5 h-5 text-green-600 dark:text-green-400" />
+                </div>
+                <span className="font-medium text-gray-900 dark:text-white">Insurance Vault</span>
+              </div>
+              <ChevronRight className="w-5 h-5 text-gray-400" />
+            </Link>
+          </div>
+        </section>
 
         {/* Account Section */}
         <section className="mb-6">

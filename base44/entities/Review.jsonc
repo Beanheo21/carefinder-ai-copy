@@ -1,0 +1,34 @@
+{
+  "name": "Review",
+  "type": "object",
+  "properties": {
+    "hospital_id": {
+      "type": "string",
+      "description": "ID of the hospital being reviewed"
+    },
+    "rating": {
+      "type": "number",
+      "minimum": 1,
+      "maximum": 5,
+      "description": "Star rating from 1 to 5"
+    },
+    "review_text": {
+      "type": "string",
+      "description": "Written review of the hospital"
+    },
+    "would_recommend": {
+      "type": "boolean",
+      "description": "Whether the user would recommend this facility"
+    },
+    "visit_date": {
+      "type": "string",
+      "format": "date",
+      "description": "Date of the hospital visit"
+    }
+  },
+  "required": [
+    "hospital_id",
+    "rating",
+    "would_recommend"
+  ]
+}

@@ -1,0 +1,30 @@
+{
+  "name": "Feedback",
+  "type": "object",
+  "properties": {
+    "helpful": {
+      "type": "string",
+      "enum": [
+        "yes",
+        "somewhat",
+        "no"
+      ],
+      "description": "Was the app helpful"
+    },
+    "improvement": {
+      "type": "string",
+      "description": "Suggestions for improvement"
+    },
+    "email": {
+      "type": "string",
+      "description": "Optional contact email"
+    },
+    "anonymous": {
+      "type": "boolean",
+      "description": "Submit anonymously"
+    }
+  },
+  "required": [
+    "helpful"
+  ]
+}
