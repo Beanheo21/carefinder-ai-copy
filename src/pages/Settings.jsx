@@ -4,7 +4,7 @@ import { Input } from '@/components/ui/input';
 import { base44 } from '@/api/base44Client';
 import { Link } from 'react-router-dom';
 import { createPageUrl } from '@/utils';
-import { Trash2, LogOut, AlertTriangle, ChevronRight, Info, Shield, Loader2, Bookmark, ShieldCheck } from 'lucide-react';
+import { Trash2, LogOut, AlertTriangle, ChevronRight, Info, Shield, Loader2, Bookmark, ShieldCheck, HeartPulse } from 'lucide-react';
 
 export default function Settings() {
   const [showDeleteConfirm, setShowDeleteConfirm] = useState(false);
@@ -38,6 +38,21 @@ export default function Settings() {
         <section className="mb-6">
           <h2 className="text-xs font-semibold uppercase tracking-widest text-gray-500 dark:text-gray-400 mb-3 px-1">My Health Tools</h2>
           <div className="bg-white dark:bg-gray-800 rounded-2xl border border-gray-100 dark:border-gray-700 overflow-hidden">
+            <Link
+              to={createPageUrl('EmergencyProfile')}
+              className="w-full flex items-center justify-between px-5 py-4 min-h-[56px] hover:bg-gray-50 dark:hover:bg-gray-700/50 transition-colors"
+            >
+              <div className="flex items-center gap-3">
+                <div className="p-2 bg-red-100 dark:bg-red-900/30 rounded-xl">
+                  <HeartPulse className="w-5 h-5 text-red-600 dark:text-red-400" />
+                </div>
+                <span className="font-medium text-gray-900 dark:text-white">Emergency Profile</span>
+              </div>
+              <ChevronRight className="w-5 h-5 text-gray-400" />
+            </Link>
+
+            <div className="border-t border-gray-100 dark:border-gray-700" />
+
             <Link
               to={createPageUrl('SavedHospitals')}
               className="w-full flex items-center justify-between px-5 py-4 min-h-[56px] hover:bg-gray-50 dark:hover:bg-gray-700/50 transition-colors"

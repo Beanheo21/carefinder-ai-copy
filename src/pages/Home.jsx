@@ -2,7 +2,7 @@ import React, { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { createPageUrl } from '@/utils';
 import { Button } from '@/components/ui/button';
-import { Heart, MapPin, AlertCircle, Shield, ArrowRight, Sparkles } from 'lucide-react';
+import { Heart, MapPin, AlertCircle, Shield, ArrowRight, Sparkles, HeartPulse } from 'lucide-react';
 import DisclaimerBanner from '@/components/shared/DisclaimerBanner';
 import LocationSearch from '@/components/LocationSearch';
 
@@ -74,6 +74,27 @@ export default function Home() {
             <DisclaimerBanner compact />
           </div>
         </div>
+      </section>
+
+      {/* Emergency Profile Banner */}
+      <section className="max-w-6xl mx-auto px-6 pb-4">
+        <Link
+          to={createPageUrl('EmergencyProfile')}
+          className="block bg-gradient-to-r from-red-600 to-red-700 hover:from-red-700 hover:to-red-800 rounded-3xl p-8 flex flex-col sm:flex-row items-center gap-6 transition-all duration-300 hover:shadow-xl hover:shadow-red-200"
+        >
+          <div className="w-16 h-16 bg-white/15 rounded-2xl flex items-center justify-center flex-shrink-0">
+            <HeartPulse className="w-8 h-8 text-white" />
+          </div>
+          <div className="flex-1 text-center sm:text-left">
+            <h3 className="text-xl font-bold text-white mb-1">Set Up Your Emergency Profile</h3>
+            <p className="text-red-100">
+              Store blood type, allergies, medications & contacts on-device. Works offline — ready when you need it most.
+            </p>
+          </div>
+          <div className="flex items-center gap-2 text-white font-medium">
+            Get Started <ArrowRight className="w-5 h-5" />
+          </div>
+        </Link>
       </section>
 
       {/* Features Section */}
