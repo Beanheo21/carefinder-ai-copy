@@ -157,15 +157,15 @@ export default function Hospitals() {
 
   return (
     <PullToRefresh onRefresh={handleRefresh}>
-      <div className="min-h-screen bg-gradient-to-b from-slate-50 to-white dark:from-gray-950 dark:to-gray-900">
+      <div className="min-h-screen bg-background">
       <div className="max-w-6xl mx-auto px-4 sm:px-6 py-8 sm:py-12">
         {/* Header */}
         <div className="text-center mb-8">
           <div className="inline-flex items-center justify-center w-14 h-14 bg-teal-100 dark:bg-teal-900 rounded-2xl mb-4">
             <Building2 className="w-7 h-7 text-teal-600 dark:text-teal-400" />
           </div>
-          <h1 className="text-3xl sm:text-4xl font-bold text-gray-900 dark:text-white mb-3">Hospitals & Clinics</h1>
-          <p className="text-lg text-gray-600 dark:text-gray-400 max-w-2xl mx-auto">
+          <h1 className="text-3xl sm:text-4xl font-bold text-foreground mb-3">Hospitals & Clinics</h1>
+          <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
             Browse our verified list of healthcare facilities in your community
           </p>
         </div>
@@ -173,7 +173,7 @@ export default function Hospitals() {
         {/* Search bar */}
         <div className="flex flex-col sm:flex-row gap-3 mb-4">
           <div className="relative flex-1">
-            <Search className="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-gray-400 dark:text-gray-500" />
+            <Search className="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-muted-foreground" />
             <Input
               placeholder="Search by name, address, or city..."
               value={searchQuery}
@@ -185,7 +185,7 @@ export default function Hospitals() {
           <Button
             onClick={getUserLocation}
             disabled={locationLoading}
-            className="bg-blue-600 hover:bg-blue-700 gap-2 whitespace-nowrap h-12"
+            className="bg-primary hover:bg-primary/90 gap-2 whitespace-nowrap h-12"
           >
             {locationLoading ? (
               <><Loader2 className="w-4 h-4 animate-spin" /> Getting Location...</>
@@ -213,10 +213,10 @@ export default function Hospitals() {
 
         {/* Results meta */}
         <div className="flex items-center justify-between mb-5">
-          <p className="text-sm text-gray-600 dark:text-gray-400">
+          <p className="text-sm text-muted-foreground">
             {isLoading ? 'Loading...' : (
               <>
-                <span className="font-semibold text-gray-900 dark:text-white">{processedHospitals.length}</span> facilities found
+                <span className="font-semibold text-foreground">{processedHospitals.length}</span> facilities found
                 {totalPages > 1 && <span className="text-gray-400"> · page {currentPage} of {totalPages}</span>}
                 {sortBy === 'distance' && userLocation && ' · sorted by distance'}
               </>
@@ -236,10 +236,10 @@ export default function Hospitals() {
             ))}
           </div>
         ) : paginatedHospitals.length === 0 ? (
-          <div className="text-center py-20 bg-white dark:bg-gray-800 rounded-2xl border border-gray-100 dark:border-gray-700">
-            <Building2 className="w-16 h-16 text-gray-300 dark:text-gray-600 mx-auto mb-4" />
-            <h3 className="text-xl font-semibold text-gray-900 dark:text-white mb-2">No facilities found</h3>
-            <p className="text-gray-600 dark:text-gray-400 mb-6">Try adjusting your search or filters</p>
+          <div className="text-center py-20 bg-card rounded-2xl border border-border">
+            <Building2 className="w-16 h-16 text-muted-foreground mx-auto mb-4" />
+            <h3 className="text-xl font-semibold text-foreground mb-2">No facilities found</h3>
+            <p className="text-muted-foreground mb-6">Try adjusting your search or filters</p>
             <Button variant="outline" onClick={clearFilters} aria-label="Clear all filters and search" className="gap-2">
               <X className="w-4 h-4" /> Clear Filters
             </Button>
@@ -250,7 +250,7 @@ export default function Hospitals() {
               <div key={hospital.id}>
                 <HospitalCard hospital={hospital} />
                 {hospital.distance != null && (
-                  <div className="mt-1.5 text-sm text-blue-600 dark:text-blue-400 font-medium flex items-center gap-1.5 px-1">
+                  <div className="mt-1.5 text-sm text-primary font-medium flex items-center gap-1.5 px-1">
                     <MapPin className="w-3.5 h-3.5" />
                     {hospital.distance.toFixed(1)} miles away
                   </div>

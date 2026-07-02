@@ -15,7 +15,7 @@ export default function Home() {
   };
 
   return (
-    <div className="min-h-screen bg-gradient-to-b from-slate-50 via-white to-blue-50">
+    <div className="min-h-screen bg-background">
       {/* Hero Section */}
       <section className="relative overflow-hidden">
         <div className="absolute inset-0 bg-gradient-to-br from-blue-600/5 via-transparent to-teal-600/5" />
@@ -29,14 +29,14 @@ export default function Home() {
               Student-Built Healthcare Guide
             </div>
             
-            <h1 className="text-5xl sm:text-6xl lg:text-7xl font-bold text-gray-900 tracking-tight leading-tight mb-6">
+            <h1 className="text-5xl sm:text-6xl lg:text-7xl font-bold text-foreground tracking-tight leading-tight mb-6">
               Find the right care
               <span className="block text-transparent bg-clip-text bg-gradient-to-r from-blue-600 to-teal-600">
                 faster, safer
               </span>
             </h1>
             
-            <p className="text-xl text-gray-700 leading-relaxed mb-10 max-w-2xl mx-auto">
+            <p className="text-xl text-muted-foreground leading-relaxed mb-10 max-w-2xl mx-auto">
               Discover the closest hospitals to your location with verified data and real-time directions.
             </p>
 
@@ -102,13 +102,13 @@ export default function Home() {
         <div className="grid md:grid-cols-3 gap-8">
           <Link 
             to={createPageUrl('FindCare')} 
-            className="group bg-white rounded-3xl p-8 border border-gray-100 hover:border-blue-200 hover:shadow-xl hover:shadow-blue-100/50 transition-all duration-300"
+            className="group bg-card rounded-3xl p-8 border border-border hover:border-blue-200 hover:shadow-xl hover:shadow-blue-100/50 transition-all duration-300"
           >
             <div className="w-16 h-16 bg-gradient-to-br from-blue-500 to-blue-600 rounded-2xl flex items-center justify-center mb-6 group-hover:scale-110 transition-transform">
               <Heart className="w-8 h-8 text-white" />
             </div>
-            <h3 className="text-xl font-semibold text-gray-900 mb-3">Get Recommendations</h3>
-            <p className="text-gray-700 leading-relaxed">
+            <h3 className="text-xl font-semibold text-foreground mb-3">Get Recommendations</h3>
+            <p className="text-muted-foreground leading-relaxed">
               Tell us what you need and we'll match you with the right hospitals and clinics for your situation.
             </p>
             <span className="inline-flex items-center gap-2 text-blue-600 font-medium mt-4 group-hover:gap-3 transition-all">
@@ -118,13 +118,13 @@ export default function Home() {
 
           <Link 
             to={createPageUrl('Emergency')} 
-            className="group bg-white rounded-3xl p-8 border border-gray-100 hover:border-red-200 hover:shadow-xl hover:shadow-red-100/50 transition-all duration-300"
+            className="group bg-card rounded-3xl p-8 border border-border hover:border-red-200 hover:shadow-xl hover:shadow-red-100/50 transition-all duration-300"
           >
             <div className="w-16 h-16 bg-gradient-to-br from-red-500 to-red-600 rounded-2xl flex items-center justify-center mb-6 group-hover:scale-110 transition-transform">
               <AlertCircle className="w-8 h-8 text-white" />
             </div>
-            <h3 className="text-xl font-semibold text-gray-900 mb-3">Emergency Guidance</h3>
-            <p className="text-gray-700 leading-relaxed">
+            <h3 className="text-xl font-semibold text-foreground mb-3">Emergency Guidance</h3>
+            <p className="text-muted-foreground leading-relaxed">
               Learn what to do while waiting for help — immediate safety steps and when to call 911.
             </p>
             <span className="inline-flex items-center gap-2 text-red-600 font-medium mt-4 group-hover:gap-3 transition-all">
@@ -134,13 +134,13 @@ export default function Home() {
 
           <Link 
             to={createPageUrl('Hospitals')} 
-            className="group bg-white rounded-3xl p-8 border border-gray-100 hover:border-teal-200 hover:shadow-xl hover:shadow-teal-100/50 transition-all duration-300"
+            className="group bg-card rounded-3xl p-8 border border-border hover:border-teal-200 hover:shadow-xl hover:shadow-teal-100/50 transition-all duration-300"
           >
             <div className="w-16 h-16 bg-gradient-to-br from-teal-500 to-teal-600 rounded-2xl flex items-center justify-center mb-6 group-hover:scale-110 transition-transform">
               <MapPin className="w-8 h-8 text-white" />
             </div>
-            <h3 className="text-xl font-semibold text-gray-900 mb-3">Browse All Facilities</h3>
-            <p className="text-gray-700 leading-relaxed">
+            <h3 className="text-xl font-semibold text-foreground mb-3">Browse All Facilities</h3>
+            <p className="text-muted-foreground leading-relaxed">
               Search our verified list of hospitals, urgent cares, and clinics in your community.
             </p>
             <span className="inline-flex items-center gap-2 text-teal-600 font-medium mt-4 group-hover:gap-3 transition-all">

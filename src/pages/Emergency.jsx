@@ -42,7 +42,7 @@ export default function Emergency() {
   if (injury) {
     const Icon = ICON_MAP[injury.icon] || AlertTriangle;
     return (
-      <div className="min-h-screen bg-gradient-to-b from-red-50 to-white">
+      <div className="min-h-screen bg-background">
         <div className="max-w-4xl mx-auto px-6 py-8">
           <div className="flex items-center justify-between mb-6">
             <Button
@@ -87,7 +87,7 @@ export default function Emergency() {
               }`}>
                 <Icon className="w-7 h-7 text-white" />
               </div>
-              <h1 className="text-3xl font-bold text-gray-900">{injury.label} Guidance</h1>
+              <h1 className="text-3xl font-bold text-foreground">{injury.label} Guidance</h1>
             </div>
           </div>
 
@@ -119,12 +119,12 @@ export default function Emergency() {
 
           <div className="grid md:grid-cols-2 gap-6 mb-8">
             {/* Do This */}
-            <div className="bg-white rounded-2xl border border-green-200 p-6">
+            <div className="bg-card rounded-2xl border border-green-200 p-6">
               <div className="flex items-center gap-3 mb-4">
                 <div className="w-10 h-10 bg-green-100 rounded-xl flex items-center justify-center">
                   <CheckCircle className="w-5 h-5 text-green-600" />
                 </div>
-                <h3 className="text-xl font-semibold text-gray-900">Do This</h3>
+                <h3 className="text-xl font-semibold text-foreground">Do This</h3>
               </div>
               <ul className="space-y-3">
                 {injury.doThis.map((step, idx) => (
@@ -132,25 +132,25 @@ export default function Emergency() {
                     <span className="w-6 h-6 bg-green-100 text-green-700 rounded-full flex items-center justify-center text-sm font-medium flex-shrink-0">
                       {idx + 1}
                     </span>
-                    <span className="text-gray-700">{step}</span>
+                    <span className="text-muted-foreground">{step}</span>
                   </li>
                 ))}
               </ul>
             </div>
 
             {/* Don't Do */}
-            <div className="bg-white rounded-2xl border border-red-200 p-6">
+            <div className="bg-card rounded-2xl border border-red-200 p-6">
               <div className="flex items-center gap-3 mb-4">
                 <div className="w-10 h-10 bg-red-100 rounded-xl flex items-center justify-center">
                   <XCircle className="w-5 h-5 text-red-600" />
                 </div>
-                <h3 className="text-xl font-semibold text-gray-900">Don't Do</h3>
+                <h3 className="text-xl font-semibold text-foreground">Don't Do</h3>
               </div>
               <ul className="space-y-3">
                 {injury.dontDo.map((step, idx) => (
                   <li key={idx} className="flex items-start gap-3">
                     <XCircle className="w-5 h-5 text-red-400 flex-shrink-0 mt-0.5" />
-                    <span className="text-gray-700">{step}</span>
+                    <span className="text-muted-foreground">{step}</span>
                   </li>
                 ))}
               </ul>
@@ -159,13 +159,13 @@ export default function Emergency() {
 
           {/* Nearest ER */}
           <div className="mb-8">
-            <h2 className="text-xl font-semibold text-gray-900 mb-4">Nearest Emergency Rooms</h2>
+            <h2 className="text-xl font-semibold text-foreground mb-4">Nearest Emergency Rooms</h2>
             {isLoading ? (
               <div className="flex items-center justify-center py-10">
-                <Loader2 className="w-6 h-6 animate-spin text-blue-600" />
+                <Loader2 className="w-6 h-6 animate-spin text-primary" />
               </div>
             ) : hospitals.length === 0 ? (
-              <p className="text-gray-600 text-center py-6">No emergency rooms in our database yet.</p>
+              <p className="text-muted-foreground text-center py-6">No emergency rooms in our database yet.</p>
             ) : (
               <div className="space-y-4">
                 {hospitals.slice(0, 2).map(hospital => (
@@ -182,14 +182,14 @@ export default function Emergency() {
   }
 
   return (
-    <div className="min-h-screen bg-gradient-to-b from-slate-50 to-white">
+    <div className="min-h-screen bg-background">
       <div className="max-w-4xl mx-auto px-6 py-12">
         <div className="text-center mb-10">
           <div className="inline-flex items-center justify-center w-16 h-16 bg-red-100 rounded-2xl mb-6">
             <AlertTriangle className="w-8 h-8 text-red-600" />
           </div>
-          <h1 className="text-4xl font-bold text-gray-900 mb-4">Emergency Guidance</h1>
-          <p className="text-xl text-gray-600 max-w-2xl mx-auto">
+          <h1 className="text-4xl font-bold text-foreground mb-4">Emergency Guidance</h1>
+          <p className="text-xl text-muted-foreground max-w-2xl mx-auto">
             What to do while waiting for help. Select your situation below.
           </p>
           {/* Offline status indicator */}
@@ -232,7 +232,7 @@ export default function Emergency() {
         </a>
 
         <div className="mt-10 mb-8">
-          <h2 className="text-xl font-semibold text-gray-900 mb-6">Select type of injury or emergency:</h2>
+          <h2 className="text-xl font-semibold text-foreground mb-6">Select type of injury or emergency:</h2>
           
           <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
             {FIRST_AID_GUIDES.map(type => {
@@ -250,12 +250,12 @@ export default function Emergency() {
                   key={type.id}
                   onClick={() => setSelectedInjury(type.id)}
                   aria-label={`View first aid guidance for ${type.label}`}
-                  className="bg-white rounded-2xl border border-gray-200 p-6 text-left active:border-gray-400 active:shadow-md transition-all group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-2"
+                  className="bg-card rounded-2xl border border-border p-6 text-left active:border-gray-400 active:shadow-md transition-all group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-2"
                 >
                   <div className={`w-12 h-12 ${bgColors[type.color]} rounded-xl flex items-center justify-center mb-4 transition-transform`}>
                     <Icon className="w-6 h-6 text-white" />
                   </div>
-                  <h3 className="text-lg font-semibold text-gray-900">{type.label}</h3>
+                  <h3 className="text-lg font-semibold text-foreground">{type.label}</h3>
                 </button>
               );
             })}

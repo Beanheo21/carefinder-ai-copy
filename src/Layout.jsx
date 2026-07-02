@@ -91,7 +91,7 @@ export default function Layout({ children, currentPageName }) {
   };
 
   return (
-    <div className="min-h-screen flex flex-col bg-gradient-to-b from-slate-50 to-white dark:from-gray-950 dark:to-gray-900 overflow-x-hidden">
+    <div className="min-h-screen flex flex-col bg-background overflow-x-hidden">
       <style>{`
         body { overscroll-behavior-y: none; overflow: hidden; }
         button, a, nav, [role="button"] {
@@ -131,7 +131,7 @@ export default function Layout({ children, currentPageName }) {
       {/* Bottom Tab Bar - only show on main tab pages */}
       {isTabPage && (
         <nav 
-          className="fixed bottom-0 left-0 right-0 bg-white dark:bg-gray-900 border-t border-gray-200 dark:border-gray-800 select-none z-50"
+          className="fixed bottom-0 left-0 right-0 bg-card border-t border-border select-none z-50"
           style={{ paddingBottom: 'env(safe-area-inset-bottom)' }}
         >
           <div className="flex items-center justify-around h-16 px-2">
@@ -170,8 +170,8 @@ export default function Layout({ children, currentPageName }) {
                   aria-current={isActive ? 'page' : undefined}
                   className={`flex flex-col items-center justify-center flex-1 h-full gap-1 transition-colors select-none ${
                     isActive
-                      ? 'text-blue-600 dark:text-blue-400'
-                      : 'text-gray-500 dark:text-gray-400'
+                      ? 'text-primary'
+                      : 'text-muted-foreground'
                   }`}
                 >
                   <Icon className={`w-6 h-6 ${isActive ? 'stroke-[2.5]' : ''}`} />

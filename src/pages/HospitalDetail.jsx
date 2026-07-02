@@ -48,7 +48,7 @@ export default function HospitalDetail() {
     return (
       <>
         <MobileHeader title="Hospital Details" />
-        <div className="min-h-screen bg-gradient-to-b from-slate-50 to-white dark:from-gray-950 dark:to-gray-900">
+        <div className="min-h-screen bg-background">
           <HospitalDetailSkeleton />
         </div>
       </>
@@ -59,10 +59,10 @@ export default function HospitalDetail() {
     return (
       <>
         <MobileHeader title="Hospital Not Found" />
-        <div className="min-h-screen bg-gradient-to-b from-slate-50 to-white dark:from-gray-950 dark:to-gray-900 flex items-center justify-center">
+        <div className="min-h-screen bg-background flex items-center justify-center">
           <div className="text-center px-6">
-            <Building2 className="w-16 h-16 text-gray-300 dark:text-gray-600 mx-auto mb-4" />
-            <h2 className="text-2xl font-bold text-gray-900 dark:text-white mb-2">Hospital Not Found</h2>
+            <Building2 className="w-16 h-16 text-muted-foreground mx-auto mb-4" />
+            <h2 className="text-2xl font-bold text-foreground mb-2">Hospital Not Found</h2>
           </div>
         </div>
       </>
@@ -72,11 +72,11 @@ export default function HospitalDetail() {
   return (
     <>
       <MobileHeader title={hospital.facility_name} />
-      <div className="min-h-screen bg-gradient-to-b from-slate-50 to-white dark:from-gray-950 dark:to-gray-900">
+      <div className="min-h-screen bg-background">
         <div className="max-w-5xl mx-auto px-6 py-6">
 
         {/* Header */}
-        <div className="bg-white dark:bg-gray-800 rounded-3xl border border-gray-100 dark:border-gray-700 p-8 mb-6 shadow-sm">
+        <div className="bg-card rounded-3xl border border-border p-8 mb-6 shadow-sm">
           <div className="flex items-start justify-between gap-6 mb-6">
             <div className="flex-1">
               <div className="flex flex-wrap items-center gap-2 mb-3">
@@ -87,7 +87,7 @@ export default function HospitalDetail() {
                   <Badge variant="outline">{hospital.hospital_type}</Badge>
                 )}
               </div>
-              <h1 className="text-3xl font-bold text-gray-900 dark:text-white mb-4">{hospital.facility_name}</h1>
+              <h1 className="text-3xl font-bold text-foreground mb-4">{hospital.facility_name}</h1>
               
               {averageRating && (
                 <div className="flex items-center gap-4 mb-4">
@@ -104,8 +104,8 @@ export default function HospitalDetail() {
                         />
                       ))}
                     </div>
-                    <span className="text-xl font-bold text-gray-900 dark:text-white">{averageRating}</span>
-                    <span className="text-gray-500 dark:text-gray-400">({reviews.length} reviews)</span>
+                    <span className="text-xl font-bold text-foreground">{averageRating}</span>
+                    <span className="text-muted-foreground">({reviews.length} reviews)</span>
                   </div>
                   {recommendPercent > 0 && (
                     <Badge className="bg-green-100 text-green-700">
@@ -120,8 +120,8 @@ export default function HospitalDetail() {
           <div className="grid sm:grid-cols-2 gap-6">
             <div className="space-y-3">
               <div className="flex items-start gap-3">
-                <MapPin className="w-5 h-5 text-gray-400 dark:text-gray-500 flex-shrink-0 mt-0.5" />
-                <div className="text-sm text-gray-700 dark:text-gray-300">
+                <MapPin className="w-5 h-5 text-muted-foreground flex-shrink-0 mt-0.5" />
+                <div className="text-sm text-muted-foreground">
                   <div>{hospital.address}</div>
                   <div>{hospital.city}, {hospital.state} {hospital.zip_code}</div>
                 </div>
@@ -129,11 +129,11 @@ export default function HospitalDetail() {
               
               {hospital.phone && (
                 <div className="flex items-center gap-3">
-                  <Phone className="w-5 h-5 text-gray-400 dark:text-gray-500" />
+                  <Phone className="w-5 h-5 text-muted-foreground" />
                   <a
                     href={`tel:${hospital.phone}`}
                     aria-label={`Call ${hospital.facility_name} at ${hospital.phone}`}
-                    className="text-sm text-blue-600 dark:text-blue-400 hover:underline"
+                    className="text-sm text-primary hover:underline"
                   >
                     {hospital.phone}
                   </a>
@@ -157,18 +157,18 @@ export default function HospitalDetail() {
                 className="flex-1 min-w-[80px]"
                 aria-label={`Get directions to ${hospital.facility_name}`}
               >
-                <Button className="w-full bg-blue-600 hover:bg-blue-700 gap-2">
+                <Button className="w-full bg-primary hover:bg-primary/90 gap-2">
                   <MapPin className="w-4 h-4" />
                   Directions
                 </Button>
               </a>
               <Button
                 variant="outline"
-                className={`gap-2 ${isSaved(hospital.id) ? 'border-blue-500 text-blue-600' : ''}`}
+                className={`gap-2 ${isSaved(hospital.id) ? 'border-primary text-primary' : ''}`}
                 onClick={() => toggleSave(hospital)}
                 aria-label={isSaved(hospital.id) ? 'Remove from saved' : 'Save this hospital'}
               >
-                <Bookmark className={`w-4 h-4 ${isSaved(hospital.id) ? 'fill-blue-600' : ''}`} />
+                <Bookmark className={`w-4 h-4 ${isSaved(hospital.id) ? 'fill-primary' : ''}`} />
                 {isSaved(hospital.id) ? 'Saved' : 'Save'}
               </Button>
               <Button
@@ -196,10 +196,10 @@ export default function HospitalDetail() {
         <div className="grid lg:grid-cols-3 gap-6 mb-6">
           {/* Insurances */}
           {hospital.insurances_accepted?.length > 0 && (
-            <div className="bg-white dark:bg-gray-800 rounded-2xl border border-gray-100 dark:border-gray-700 p-6">
+            <div className="bg-card rounded-2xl border border-border p-6">
               <div className="flex items-center gap-2 mb-4">
-                <Shield className="w-5 h-5 text-blue-600 dark:text-blue-400" />
-                <h3 className="font-semibold text-gray-900 dark:text-white">Insurances Accepted</h3>
+                <Shield className="w-5 h-5 text-primary" />
+                <h3 className="font-semibold text-foreground">Insurances Accepted</h3>
               </div>
               <div className="flex flex-wrap gap-2">
                 {hospital.insurances_accepted.map((insurance, idx) => (
@@ -213,10 +213,10 @@ export default function HospitalDetail() {
 
           {/* Specialties */}
           {hospital.specialties_offered?.length > 0 && (
-            <div className="bg-white dark:bg-gray-800 rounded-2xl border border-gray-100 dark:border-gray-700 p-6">
+            <div className="bg-card rounded-2xl border border-border p-6">
               <div className="flex items-center gap-2 mb-4">
                 <Stethoscope className="w-5 h-5 text-teal-600 dark:text-teal-400" />
-                <h3 className="font-semibold text-gray-900 dark:text-white">Specialties Offered</h3>
+                <h3 className="font-semibold text-foreground">Specialties Offered</h3>
               </div>
               <div className="flex flex-wrap gap-2">
                 {hospital.specialties_offered.map((specialty, idx) => (
@@ -230,10 +230,10 @@ export default function HospitalDetail() {
 
           {/* Amenities */}
           {hospital.amenities?.length > 0 && (
-            <div className="bg-white dark:bg-gray-800 rounded-2xl border border-gray-100 dark:border-gray-700 p-6">
+            <div className="bg-card rounded-2xl border border-border p-6">
               <div className="flex items-center gap-2 mb-4">
                 <CheckCircle className="w-5 h-5 text-green-600 dark:text-green-400" />
-                <h3 className="font-semibold text-gray-900 dark:text-white">Amenities</h3>
+                <h3 className="font-semibold text-foreground">Amenities</h3>
               </div>
               <div className="flex flex-wrap gap-2">
                 {hospital.amenities.map((amenity, idx) => (
@@ -247,17 +247,17 @@ export default function HospitalDetail() {
         </div>
 
         {/* Reviews Section */}
-        <div className="bg-white dark:bg-gray-800 rounded-3xl border border-gray-100 dark:border-gray-700 p-8 mb-6">
+        <div className="bg-card rounded-3xl border border-border p-8 mb-6">
           <div className="flex items-center justify-between mb-6">
             <div className="flex items-center gap-3">
-              <MessageSquare className="w-6 h-6 text-blue-600 dark:text-blue-400" />
-              <h2 className="text-2xl font-bold text-gray-900 dark:text-white">Reviews & Ratings</h2>
+              <MessageSquare className="w-6 h-6 text-primary" />
+              <h2 className="text-2xl font-bold text-foreground">Reviews & Ratings</h2>
             </div>
             <Button
               onClick={() => setShowReviewForm(!showReviewForm)}
               aria-label={showReviewForm ? 'Cancel writing a review' : 'Write a review for this hospital'}
               aria-expanded={showReviewForm}
-              className="bg-blue-600 hover:bg-blue-700"
+              className="bg-primary hover:bg-primary/90"
             >
               {showReviewForm ? 'Cancel' : 'Write a Review'}
             </Button>

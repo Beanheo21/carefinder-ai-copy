@@ -29,79 +29,79 @@ export default function Settings() {
   };
 
   return (
-    <div className="min-h-screen bg-gradient-to-b from-slate-50 to-white dark:from-gray-950 dark:to-gray-900">
+    <div className="min-h-screen bg-background">
       <div className="max-w-2xl mx-auto px-6 py-12">
         {/* Header */}
-        <h1 className="text-3xl font-bold text-gray-900 dark:text-white mb-8">Settings</h1>
+        <h1 className="text-3xl font-bold text-foreground mb-8">Settings</h1>
 
         {/* Quick Access */}
         <section className="mb-6">
-          <h2 className="text-xs font-semibold uppercase tracking-widest text-gray-500 dark:text-gray-400 mb-3 px-1">My Health Tools</h2>
-          <div className="bg-white dark:bg-gray-800 rounded-2xl border border-gray-100 dark:border-gray-700 overflow-hidden">
+          <h2 className="text-xs font-semibold uppercase tracking-widest text-muted-foreground mb-3 px-1">My Health Tools</h2>
+          <div className="bg-card rounded-2xl border border-border overflow-hidden">
             <Link
               to={createPageUrl('EmergencyProfile')}
-              className="w-full flex items-center justify-between px-5 py-4 min-h-[56px] hover:bg-gray-50 dark:hover:bg-gray-700/50 transition-colors"
+              className="w-full flex items-center justify-between px-5 py-4 min-h-[56px] hover:bg-accent transition-colors"
             >
               <div className="flex items-center gap-3">
                 <div className="p-2 bg-red-100 dark:bg-red-900/30 rounded-xl">
                   <HeartPulse className="w-5 h-5 text-red-600 dark:text-red-400" />
                 </div>
-                <span className="font-medium text-gray-900 dark:text-white">Emergency Profile</span>
+                <span className="font-medium text-foreground">Emergency Profile</span>
               </div>
-              <ChevronRight className="w-5 h-5 text-gray-400" />
+              <ChevronRight className="w-5 h-5 text-muted-foreground" />
             </Link>
 
-            <div className="border-t border-gray-100 dark:border-gray-700" />
+            <div className="border-t border-border" />
 
             <Link
               to={createPageUrl('SavedHospitals')}
-              className="w-full flex items-center justify-between px-5 py-4 min-h-[56px] hover:bg-gray-50 dark:hover:bg-gray-700/50 transition-colors"
+              className="w-full flex items-center justify-between px-5 py-4 min-h-[56px] hover:bg-accent transition-colors"
             >
               <div className="flex items-center gap-3">
                 <div className="p-2 bg-blue-100 dark:bg-blue-900/30 rounded-xl">
                   <Bookmark className="w-5 h-5 text-blue-600 dark:text-blue-400" />
                 </div>
-                <span className="font-medium text-gray-900 dark:text-white">Saved Facilities</span>
+                <span className="font-medium text-foreground">Saved Facilities</span>
               </div>
-              <ChevronRight className="w-5 h-5 text-gray-400" />
+              <ChevronRight className="w-5 h-5 text-muted-foreground" />
             </Link>
 
-            <div className="border-t border-gray-100 dark:border-gray-700" />
+            <div className="border-t border-border" />
 
             <Link
               to={createPageUrl('InsuranceVault')}
-              className="w-full flex items-center justify-between px-5 py-4 min-h-[56px] hover:bg-gray-50 dark:hover:bg-gray-700/50 transition-colors"
+              className="w-full flex items-center justify-between px-5 py-4 min-h-[56px] hover:bg-accent transition-colors"
             >
               <div className="flex items-center gap-3">
                 <div className="p-2 bg-green-100 dark:bg-green-900/30 rounded-xl">
                   <ShieldCheck className="w-5 h-5 text-green-600 dark:text-green-400" />
                 </div>
-                <span className="font-medium text-gray-900 dark:text-white">Insurance Vault</span>
+                <span className="font-medium text-foreground">Insurance Vault</span>
               </div>
-              <ChevronRight className="w-5 h-5 text-gray-400" />
+              <ChevronRight className="w-5 h-5 text-muted-foreground" />
             </Link>
           </div>
         </section>
 
         {/* Account Section */}
         <section className="mb-6">
-          <h2 className="text-xs font-semibold uppercase tracking-widest text-gray-500 dark:text-gray-400 mb-3 px-1">Account</h2>
-          <div className="bg-white dark:bg-gray-800 rounded-2xl border border-gray-100 dark:border-gray-700 overflow-hidden">
+          <h2 className="text-xs font-semibold uppercase tracking-widest text-muted-foreground mb-3 px-1">Account</h2>
+          <div className="bg-card rounded-2xl border border-border overflow-hidden">
             <button
               onClick={handleLogout}
               aria-label="Sign out of your account"
-              className="w-full flex items-center justify-between px-5 py-4 min-h-[56px] hover:bg-gray-50 dark:hover:bg-gray-700/50 transition-colors select-none"
+              className="w-full flex items-center justify-between px-5 py-4 min-h-[56px] hover:bg-accent transition-colors select-none"
             >
               <div className="flex items-center gap-3">
-                <div className="p-2 bg-gray-100 dark:bg-gray-700 rounded-xl">
-                  <LogOut className="w-5 h-5 text-gray-600 dark:text-gray-300" />
+                <div className="p-2 bg-muted rounded-xl">
+                  <LogOut className="w-5 h-5 text-muted-foreground" />
                 </div>
-                <span className="font-medium text-gray-900 dark:text-white">Sign Out</span>
+                <span className="font-medium text-foreground">Sign Out</span>
               </div>
-              <ChevronRight className="w-5 h-5 text-gray-400" />
+              <ChevronRight className="w-5 h-5 text-muted-foreground" />
             </button>
 
-            <div className="border-t border-gray-100 dark:border-gray-700" />
+            <div className="border-t border-border" />
 
             <button
               onClick={() => setShowDeleteConfirm(true)}
@@ -121,37 +121,37 @@ export default function Settings() {
 
         {/* About Section */}
         <section className="mb-6">
-          <h2 className="text-xs font-semibold uppercase tracking-widest text-gray-500 dark:text-gray-400 mb-3 px-1">About</h2>
-          <div className="bg-white dark:bg-gray-800 rounded-2xl border border-gray-100 dark:border-gray-700 overflow-hidden">
+          <h2 className="text-xs font-semibold uppercase tracking-widest text-muted-foreground mb-3 px-1">About</h2>
+          <div className="bg-card rounded-2xl border border-border overflow-hidden">
             <Link
               to={createPageUrl('Privacy')}
               aria-label="View Privacy Policy"
-              className="w-full flex items-center justify-between px-5 py-4 min-h-[56px] hover:bg-gray-50 dark:hover:bg-gray-700/50 transition-colors select-none"
+              className="w-full flex items-center justify-between px-5 py-4 min-h-[56px] hover:bg-accent transition-colors select-none"
             >
               <div className="flex items-center gap-3">
                 <div className="p-2 bg-purple-100 dark:bg-purple-900/30 rounded-xl">
                   <Shield className="w-5 h-5 text-purple-600 dark:text-purple-400" />
                 </div>
-                <span className="font-medium text-gray-900 dark:text-white">Privacy Policy</span>
+                <span className="font-medium text-foreground">Privacy Policy</span>
               </div>
-              <ChevronRight className="w-5 h-5 text-gray-400" />
+              <ChevronRight className="w-5 h-5 text-muted-foreground" />
             </Link>
 
-            <div className="border-t border-gray-100 dark:border-gray-700" />
+            <div className="border-t border-border" />
 
             <div className="flex items-center justify-between px-5 py-4">
               <div className="flex items-center gap-3">
                 <div className="p-2 bg-blue-100 dark:bg-blue-900/30 rounded-xl">
                   <Info className="w-5 h-5 text-blue-600 dark:text-blue-400" />
                 </div>
-                <span className="font-medium text-gray-900 dark:text-white">App Version</span>
+                <span className="font-medium text-foreground">App Version</span>
               </div>
-              <span className="text-sm text-gray-500 dark:text-gray-400">1.0.0</span>
+              <span className="text-sm text-muted-foreground">1.0.0</span>
             </div>
           </div>
         </section>
 
-        <p className="text-center text-xs text-gray-500 dark:text-gray-500 mt-8">
+        <p className="text-center text-xs text-muted-foreground mt-8">
           CareGuide — Student-Built Healthcare Guide
         </p>
       </div>
@@ -159,17 +159,17 @@ export default function Settings() {
       {/* Delete Account Modal */}
       {showDeleteConfirm && (
         <div className="fixed inset-0 bg-black/60 backdrop-blur-sm z-50 flex items-end sm:items-center justify-center p-4">
-          <div className="bg-white dark:bg-gray-800 rounded-3xl w-full max-w-md p-6 shadow-2xl">
+          <div className="bg-card rounded-3xl w-full max-w-md p-6 shadow-2xl">
             <div className="flex items-center justify-center w-16 h-16 bg-red-100 dark:bg-red-900/30 rounded-2xl mx-auto mb-5">
               <AlertTriangle className="w-8 h-8 text-red-600 dark:text-red-400" />
             </div>
-            <h2 className="text-xl font-bold text-gray-900 dark:text-white text-center mb-2">Delete Account</h2>
-            <p className="text-sm text-gray-600 dark:text-gray-400 text-center mb-6">
+            <h2 className="text-xl font-bold text-foreground text-center mb-2">Delete Account</h2>
+            <p className="text-sm text-muted-foreground text-center mb-6">
               This will permanently delete your account and all your reviews. This action <strong>cannot be undone</strong>.
             </p>
 
             <div className="mb-5">
-              <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
+              <label className="block text-sm font-medium text-muted-foreground mb-2">
                 Type <strong>delete</strong> to confirm:
               </label>
               <Input
