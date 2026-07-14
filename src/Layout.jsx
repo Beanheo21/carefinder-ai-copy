@@ -91,7 +91,7 @@ export default function Layout({ children, currentPageName }) {
   };
 
   return (
-    <div className="min-h-screen flex flex-col bg-background overflow-x-hidden">
+    <div className="h-screen flex flex-col bg-background overflow-x-hidden">
       <style>{`
         body { overscroll-behavior-y: none; overflow: hidden; }
         button, a, nav, [role="button"] {
@@ -121,7 +121,7 @@ export default function Layout({ children, currentPageName }) {
             initial="initial"
             animate="animate"
             exit="exit"
-            className="h-full"
+            className="min-h-full"
           >
             {children}
           </motion.div>
