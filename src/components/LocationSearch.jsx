@@ -30,7 +30,24 @@ export default function LocationSearch({ onLocationFound }) {
       },
       (err) => {
         setLoading(false);
-        setError('Unable to get your location. Please enter an address instead.');
+        // Give a specific, actionable message per error type instead of one
+        // vague catch-all. PERMISSION_DENIED (code 1) is the most common
+        // case in practice: once a user denies (or a browser silently
+        // treats a stale/blocked state as denied), the browser will NOT
+        // show the permission prompt again on future attempts — it just
+        // fails immediately with no popup at all, which otherwise looks
+        // exactly like the button "doing nothing."
+        if (err.code === 1) {
+          setError(
+            'Location access is blocked for this site. Tap the lock/site-info icon in your browser\'s address bar, allow Location, then try again — or enter an address below instead.'
+          );
+        } else if (err.code === 2) {
+          setError('Your location is currently unavailable. Please try again or enter an address instead.');
+        } else if (err.code === 3) {
+          setError('Getting your location took too long. Please try again or enter an address instead.');
+        } else {
+          setError('Unable to get your location. Please enter an address instead.');
+        }
       }
     );
   };
