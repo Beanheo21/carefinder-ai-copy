@@ -3,7 +3,7 @@ import { useLocation, useNavigationType } from 'react-router-dom';
 import { useAuth } from './AuthContext';
 import { base44 } from '@/api/base44Client';
 import { pagesConfig } from '@/pages.config';
-import { pushNav, popNav, resetNav } from './navHistory';
+import { pushPath, popPath, resetPath } from './navHistory';
 import { queryClientInstance } from './query-client';
 
 export default function NavigationTracker() {
@@ -13,24 +13,25 @@ export default function NavigationTracker() {
     const { Pages, mainPage } = pagesConfig;
     const mainPageKey = mainPage ?? Object.keys(Pages)[0];
 
-    // Accurately track in-app navigation depth using React Router's action type.
-    // PUSH = user navigated forward → increment depth.
-    // POP  = browser/WebView back gesture or navigate(-1) → decrement depth.
-    // REPLACE = same-level swap (tab double-tap, redirects) → depth unchanged.
-    // This is the only reliable approach in a WebView where window.history.state
-    // can be reset by the container shell.
+    // Track the actual visited path stack using React Router's action type.
+    // PUSH = user navigated forward → record this path so the back button
+    //        can return here directly (not via browser navigate(-1), which
+    //        the WebView's history-state resets make unreliable).
+    // POP  = browser/WebView back gesture happened outside our own back
+    //        button → keep our stack in sync by popping too.
+    // REPLACE = same-level swap (tab double-tap, redirects) → stack unchanged.
     useEffect(() => {
         if (navType === 'PUSH') {
-            pushNav();
+            pushPath(location.pathname + location.search);
         } else if (navType === 'POP') {
-            popNav();
+            popPath();
         }
-        // REPLACE: no depth change
+        // REPLACE: stack unchanged
     }, [location.key, navType]);
 
     // Hard-reset when arriving at root via REPLACE (tab double-tap to Home)
     useEffect(() => {
-        if (location.pathname === '/' && navType === 'REPLACE') resetNav();
+        if (location.pathname === '/' && navType === 'REPLACE') resetPath('/');
     }, [location.key, navType]);
 
     // Pre-fetch hospitals data — the most expensive and most-visited query.

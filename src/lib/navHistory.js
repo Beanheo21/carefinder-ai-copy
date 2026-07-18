@@ -1,15 +1,56 @@
 /**
- * In-app navigation depth tracker.
- * Kept outside React so it survives re-renders and is reliable in WebView
- * where window.history.state.idx can be reset to 0 by the container.
+ * In-app navigation path tracker.
+ * Kept outside React so it survives re-renders and is reliable in WebView.
+ *
+ * IMPORTANT: this does NOT rely on navigate(-1) / window.history at all.
+ * The iOS WebView wrapper can reset or desync the real browser history stack
+ * (window.history.state.idx) independent of our app's navigation, which
+ * previously caused the back button to silently do nothing — the old depth
+ * counter would say "yes, go back" but the browser had nowhere left to go.
+ *
+ * Instead we keep our own explicit stack of visited paths and navigate
+ * directly to the recorded previous path — fully self-contained, immune to
+ * whatever the WebView does to the underlying history.
  */
-let _depth = 0;
+let _pathStack = ['/'];
+let _direction = 1; // 1 = forward, -1 = back, 0 = replace (no slide)
 
-// 1 = forward, -1 = back, 0 = replace (no slide)
-let _direction = 1;
+export function pushPath(path) {
+  _pathStack.push(path);
+  _direction = 1;
+}
 
-export function pushNav()  { _depth++; _direction = 1; }
-export function popNav()   { _depth = Math.max(0, _depth - 1); _direction = -1; }
-export function resetNav() { _depth = 0; _direction = 0; }
-export function hasInAppHistory() { return _depth > 0; }
-export function getNavDirection()  { return _direction; }
+// Pops the current path and returns the path to navigate back to.
+export function popPath() {
+  if (_pathStack.length > 1) {
+    _pathStack.pop();
+  }
+  _direction = -1;
+  return _pathStack[_pathStack.length - 1];
+}
+
+export function resetPath(path = '/') {
+  _pathStack = [path];
+  _direction = 0;
+}
+
+export function hasInAppHistory() {
+  return _pathStack.length > 1;
+}
+
+export function getNavDirection() {
+  return _direction;
+}
+
+// --- Backward-compatible aliases (old depth-based API) ---
+// Kept so any other code still calling these doesn't break; they now
+// delegate to the path-stack implementation above.
+export function pushNav(path) {
+  pushPath(path ?? (typeof window !== 'undefined' ? window.location.pathname + window.location.search : '/'));
+}
+export function popNav() {
+  return popPath();
+}
+export function resetNav() {
+  resetPath('/');
+}

@@ -7,7 +7,6 @@ import {
   CheckCircle, ArrowLeft, Loader2, Play, WifiOff, Wifi,
   Shield, ChevronRight,
 } from 'lucide-react';
-import EmergencyBanner from '@/components/shared/EmergencyBanner';
 import DisclaimerBanner from '@/components/shared/DisclaimerBanner';
 import HospitalCard from '@/components/shared/HospitalCard';
 import { FIRST_AID_GUIDES, ICON_MAP } from '@/data/firstAidGuides';

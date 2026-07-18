@@ -63,7 +63,7 @@ export default function Results() {
       <div className="min-h-screen bg-gradient-to-b from-slate-50 via-white to-blue-50">
       <div className="max-w-6xl mx-auto px-6 py-12">
 
-        <div className="bg-white/80 backdrop-blur-lg rounded-3xl shadow-xl shadow-blue-200/20 p-8 mb-8 border border-white/20">
+        <div className="bg-white/95 rounded-3xl shadow-xl shadow-blue-200/20 p-8 mb-8 border border-white/20">
           <div className="flex items-center gap-4">
             <div className="w-16 h-16 bg-gradient-to-br from-blue-500 to-teal-500 rounded-2xl flex items-center justify-center flex-shrink-0">
               <Navigation className="w-8 h-8 text-white" />

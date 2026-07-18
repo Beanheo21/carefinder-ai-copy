@@ -4,8 +4,7 @@ import { base44 } from '@/api/base44Client';
 import { Button } from '@/components/ui/button';
 import { 
   Heart, Stethoscope, Brain, AlertTriangle, 
-  ArrowRight, ArrowLeft, Loader2, Search,
-  DollarSign, Clock, CheckCircle, MapPin
+  ArrowRight, ArrowLeft, Loader2, Search, Clock, CheckCircle
 } from 'lucide-react';
 import EmergencyBanner from '@/components/shared/EmergencyBanner';
 import DisclaimerBanner from '@/components/shared/DisclaimerBanner';

@@ -1,8 +1,7 @@
-import { useState, useEffect } from 'react';
+import { useState } from 'react';
 import MobileHeader from '@/components/MobileHeader';
-import { Button } from '@/components/ui/button';
 import { base44 } from '@/api/base44Client';
-import { ShieldCheck, Upload, Trash2, Loader2, Lock, Plus } from 'lucide-react';
+import { ShieldCheck, Trash2, Loader2, Lock, Plus } from 'lucide-react';
 
 const STORAGE_KEY = 'careguide_insurance_cards';
 

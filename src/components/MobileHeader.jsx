@@ -1,17 +1,22 @@
 import { ArrowLeft } from 'lucide-react';
 import { useNavigate } from 'react-router-dom';
 import { Button } from '@/components/ui/button';
-import { hasInAppHistory } from '@/lib/navHistory';
+import { hasInAppHistory, popPath } from '@/lib/navHistory';
 
 export default function MobileHeader({ title, showBack = true, rightButton }) {
   const navigate = useNavigate();
 
   const handleBack = () => {
-    // Use in-app depth counter — reliable in WebView where
-    // window.history.state.idx can be reset to 0 by the container.
-    // NavigationTracker handles decrementing depth on the resulting POP event.
+    // Navigate directly to our own recorded previous path instead of
+    // navigate(-1) / real browser history — the iOS WebView container can
+    // reset window.history.state independent of in-app navigation, which
+    // previously made navigate(-1) silently do nothing (the back arrow
+    // looked completely dead even though the app "knew" it was deep in
+    // navigation). Going to a specific remembered path sidesteps that
+    // entirely.
     if (hasInAppHistory()) {
-      navigate(-1);
+      const target = popPath();
+      navigate(target, { replace: true });
     } else {
       navigate('/', { replace: true });
     }

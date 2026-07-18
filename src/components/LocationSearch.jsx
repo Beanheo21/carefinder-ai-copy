@@ -77,7 +77,7 @@ export default function LocationSearch({ onLocationFound }) {
 
   return (
     <div className="w-full max-w-2xl mx-auto space-y-6">
-      <div className="bg-white/80 backdrop-blur-lg rounded-3xl shadow-2xl shadow-blue-200/20 p-8 border border-white/20">
+      <div className="bg-white/95 rounded-3xl shadow-2xl shadow-blue-200/20 p-8 border border-white/20">
         <div className="flex items-center gap-3 mb-6">
           <div className="w-12 h-12 bg-gradient-to-br from-blue-500 to-teal-500 rounded-2xl flex items-center justify-center">
             <MapPin className="w-6 h-6 text-white" />

@@ -4,8 +4,7 @@
  * Can be shared via the native share sheet (AirDrop, Messages, etc.)
  */
 
-import { useRef } from 'react';
-import { Phone, Droplet, Pill, AlertTriangle, User, Cake, Heart, Share2 } from 'lucide-react';
+import { Phone, Droplet, Pill, AlertTriangle, User, Heart, Share2 } from 'lucide-react';
 import { useHaptics } from '@/hooks/useHaptics';
 
 export default function ProfileShareCard({ profile }) {
