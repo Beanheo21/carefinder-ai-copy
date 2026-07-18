@@ -25,10 +25,19 @@ export default function Results() {
   const userLat = parseFloat(urlParams.get('lat'));
   const userLng = parseFloat(urlParams.get('lng'));
 
-  const { data: hospitals, isLoading, error } = useQuery({
+  // IMPORTANT: previously this used `initialData: []`, which tells React
+  // Query to treat an empty array as genuinely fresh data. Combined with
+  // this app's 3-minute global staleTime, that meant if this was the first
+  // page in a session to request hospital data (e.g. tapping "Find Care
+  // Near Me" before ever visiting Hospitals/FindCare), React Query believed
+  // it already had "fresh" (empty) data and skipped the real fetch entirely
+  // for up to 3 minutes — showing "No hospitals found" even though real
+  // data existed on the server. Defaulting via destructuring instead (like
+  // Hospitals.jsx and FindCare.jsx already do correctly) doesn't fool the
+  // staleness tracking, so the real fetch always actually runs.
+  const { data: hospitals = [], isLoading, isError, refetch } = useQuery({
     queryKey: ['hospitals'],
     queryFn: () => base44.entities.Hospital.list(),
-    initialData: [],
   });
 
   const [sortedHospitals, setSortedHospitals] = useState([]);
@@ -84,9 +93,15 @@ export default function Results() {
             <Loader2 className="w-12 h-12 animate-spin text-blue-600 mb-4" />
             <p className="text-gray-600">Finding hospitals near you...</p>
           </div>
-        ) : error ? (
+        ) : isError ? (
           <div className="bg-red-50 border border-red-200 rounded-2xl p-8 text-center">
-            <p className="text-red-700">Error loading hospitals. Please try again.</p>
+            <p className="text-red-700 mb-4">Error loading hospitals. Please try again.</p>
+            <button
+              onClick={() => refetch()}
+              className="px-4 py-2 bg-red-600 text-white rounded-xl font-medium hover:bg-red-700 transition-colors"
+            >
+              Try Again
+            </button>
           </div>
         ) : sortedHospitals.length === 0 ? (
           <div className="bg-yellow-50 border border-yellow-200 rounded-2xl p-8 text-center">
