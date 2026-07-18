@@ -50,7 +50,7 @@ export default function FindCare() {
   });
   const [showResults, setShowResults] = useState(false);
 
-  const { data: hospitals = [], isLoading } = useQuery({
+  const { data: hospitals = [], isLoading, isError, refetch } = useQuery({
     queryKey: ['hospitals'],
     queryFn: () => base44.entities.Hospital.list(),
   });
@@ -154,7 +154,16 @@ export default function FindCare() {
             </p>
           </div>
 
-          {isLoading ? (
+          {isError ? (
+            <div className="text-center py-20 bg-white rounded-2xl border border-gray-100">
+              <AlertTriangle className="w-12 h-12 text-gray-300 mx-auto mb-4" />
+              <h3 className="text-xl font-semibold text-gray-900 mb-2">Couldn't load facilities</h3>
+              <p className="text-gray-600 mb-6">Something went wrong loading hospital data. Check your connection and try again.</p>
+              <Button variant="outline" onClick={() => refetch()} aria-label="Retry loading facilities" className="gap-2">
+                Try Again
+              </Button>
+            </div>
+          ) : isLoading ? (
             <div className="flex items-center justify-center py-20">
               <Loader2 className="w-8 h-8 animate-spin text-blue-600" />
             </div>

@@ -39,7 +39,7 @@ export default function Hospitals() {
 
   const queryClient = useQueryClient();
 
-  const { data: hospitals = [], isLoading } = useQuery({
+  const { data: hospitals = [], isLoading, isError, refetch } = useQuery({
     queryKey: ['hospitals'],
     queryFn: () => base44.entities.Hospital.list(),
   });
@@ -229,7 +229,16 @@ export default function Hospitals() {
         </div>
 
         {/* Results */}
-        {isLoading ? (
+        {isError ? (
+          <div className="text-center py-20 bg-card rounded-2xl border border-border">
+            <Building2 className="w-16 h-16 text-muted-foreground mx-auto mb-4" />
+            <h3 className="text-xl font-semibold text-foreground mb-2">Couldn't load facilities</h3>
+            <p className="text-muted-foreground mb-6">Something went wrong loading hospital data. Check your connection and try again.</p>
+            <Button variant="outline" onClick={() => refetch()} aria-label="Retry loading facilities" className="gap-2">
+              <Search className="w-4 h-4" /> Try Again
+            </Button>
+          </div>
+        ) : isLoading ? (
           <div className="grid lg:grid-cols-2 gap-5">
             {Array.from({ length: 6 }).map((_, i) => (
               <HospitalCardSkeleton key={i} />

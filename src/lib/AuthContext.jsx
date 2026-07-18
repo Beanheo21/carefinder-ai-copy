@@ -99,13 +99,27 @@ export const AuthProvider = ({ children }) => {
       console.error('User auth check failed:', error);
       setIsLoadingAuth(false);
       setIsAuthenticated(false);
-      
-      // If user auth fails, it might be an expired token
+
+      // IMPORTANT: Novitae's core features (hospital locator, first aid guides) are
+      // designed to work WITHOUT login (requiresAuth: false, entities public).
+      // A 401/403 here just means the stored token is stale or invalid — it does
+      // NOT mean the app requires login. Previously this set a hard `auth_required`
+      // error, which caused App.jsx to blank the entire screen (`return null`) and
+      // attempt a login redirect that doesn't reliably complete inside the iOS
+      // WebView — leaving real users stuck on a permanently blank page.
+      //
+      // Fix: clear the bad token and continue as an anonymous/guest user instead
+      // of blocking the whole app.
       if (error.status === 401 || error.status === 403) {
-        setAuthError({
-          type: 'auth_required',
-          message: 'Authentication required'
-        });
+        try {
+          localStorage.removeItem('base44_access_token');
+          localStorage.removeItem('token');
+        } catch (storageError) {
+          console.error('Failed to clear stale auth token:', storageError);
+        }
+        // Do NOT set authError here — let the user continue as a guest.
+        // Only genuinely app-level access issues (handled in checkAppState's
+        // 403 branch above) should ever block rendering.
       }
     }
   };
