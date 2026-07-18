@@ -114,15 +114,16 @@ export default function AdminImport() {
         };
       }).filter(h => h.name && h.address); // Only include valid records
 
-      // Bulk create
-      await base44.entities.Hospital.bulkCreate(hospitals);
+      // Bulk create via admin-gated backend function
+      const importResponse = await base44.functions.invoke('importHospitals', { hospitals });
+      const importedCount = importResponse.data?.imported ?? hospitals.length;
       
       setProgress(100);
       setImporting(false);
       setResults({
         total: extractedData.length,
-        imported: hospitals.length,
-        skipped: extractedData.length - hospitals.length
+        imported: importedCount,
+        skipped: extractedData.length - importedCount
       });
 
     } catch (err) {
