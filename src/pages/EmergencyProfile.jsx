@@ -5,6 +5,7 @@
  */
 
 import { useState, useRef } from 'react';
+import confetti from 'canvas-confetti';
 import { useEmergencyProfile } from '@/hooks/useEmergencyProfile';
 import { useHaptics } from '@/hooks/useHaptics';
 import ProfileShareCard from '@/components/emergency/ProfileShareCard';
@@ -337,7 +338,21 @@ export default function EmergencyProfile() {
             {/* Save / View button */}
             {isComplete && (
               <Button
-                onClick={() => { pulse([30, 20, 30]); setShowEditor(false); }}
+                onClick={() => {
+                  pulse([30, 20, 30]);
+                  setShowEditor(false);
+                  // Celebrate the first time someone finishes setting this up —
+                  // a one-time flag so re-editing later doesn't retrigger it.
+                  if (!localStorage.getItem('careguide_profile_celebrated')) {
+                    localStorage.setItem('careguide_profile_celebrated', 'true');
+                    confetti({
+                      particleCount: 90,
+                      spread: 75,
+                      origin: { y: 0.65 },
+                      colors: ['#dc2626', '#2563eb', '#14b8a6'],
+                    });
+                  }
+                }}
                 className="w-full h-12 text-base bg-green-600 hover:bg-green-700"
               >
                 <CheckCircle className="w-5 h-5" />

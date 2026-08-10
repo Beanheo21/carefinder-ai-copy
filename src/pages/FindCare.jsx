@@ -13,6 +13,7 @@ import HospitalCard from '@/components/shared/HospitalCard';
 import LocationSearch from '@/components/LocationSearch';
 import HospitalResultCard from '@/components/HospitalResultCard';
 import MobileHeader from '@/components/MobileHeader';
+import AmbientBackground from '@/components/shared/AmbientBackground';
 
 const NEED_TYPES = [
   { id: 'emergency', label: 'Emergency', icon: AlertTriangle, color: 'red', description: 'Urgent medical attention needed' },
@@ -209,8 +210,9 @@ export default function FindCare() {
   return (
     <>
       <MobileHeader title="Find Care" />
-      <div className="min-h-screen bg-gradient-to-b from-slate-50 to-white">
-      <div className="max-w-3xl mx-auto px-6 py-12">
+      <div className="relative min-h-screen bg-gradient-to-b from-slate-50 to-white overflow-hidden">
+      <AmbientBackground tone="blue" />
+      <div className="relative max-w-3xl mx-auto px-6 py-12">
         {/* Progress */}
         <div className="flex items-center justify-center gap-2 mb-12">
           {[1, 2, 3].map(i => (

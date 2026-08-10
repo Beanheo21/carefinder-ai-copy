@@ -9,7 +9,8 @@
  *   - "Still need help?" contextual prompt
  */
 
-import { useState, useCallback } from 'react';
+import { useState, useCallback, useEffect } from 'react';
+import confetti from 'canvas-confetti';
 import { useHaptics } from '@/hooks/useHaptics';
 import StepTimer from '@/components/emergency/StepTimer';
 import CPRMetronome from '@/components/emergency/CPRMetronome';
@@ -74,12 +75,32 @@ export default function GuidedFlowPlayer({ guide, onExit, onComplete, practiceMo
     pulse(25);
     setCompletedSteps(prev => new Set(prev).add(currentStep));
     if (isLast) {
+      // Don't call onComplete() here — that unmounts this whole player
+      // immediately (the parent flips guidedMode to false), which meant the
+      // "Guide Complete" summary below could never actually be seen. Instead,
+      // land on the completion card and let its own button call onComplete
+      // when the user is ready to leave.
       pulse([50, 30, 50]);
-      onComplete?.();
     } else {
       setCurrentStep(prev => prev + 1);
     }
-  }, [currentStep, isLast, pulse, onComplete]);
+  }, [currentStep, isLast, pulse]);
+
+  const isComplete = isLast && completedSteps.has(currentStep);
+
+  // Practice Mode is a no-stakes context — celebrate finishing with confetti.
+  // Never do this for a real guide: someone just responded to an actual
+  // emergency, and confetti would read as tonally wrong.
+  useEffect(() => {
+    if (isComplete && practiceMode) {
+      confetti({
+        particleCount: 90,
+        spread: 75,
+        origin: { y: 0.65 },
+        colors: ['#2563eb', '#14b8a6', '#f59e0b'],
+      });
+    }
+  }, [isComplete, practiceMode]);
 
   const goPrev = useCallback(() => {
     pulse(20);
@@ -213,47 +234,55 @@ export default function GuidedFlowPlayer({ guide, onExit, onComplete, practiceMo
           </a>
         )}
 
-        {/* Navigation */}
-        <div className="flex gap-3">
-          <button
-            onClick={goPrev}
-            disabled={currentStep === 0}
-            className="flex items-center gap-1 px-5 py-3 rounded-xl font-medium bg-gray-100 text-gray-700 hover:bg-gray-200 dark:bg-gray-800 dark:text-gray-200 disabled:opacity-40 disabled:cursor-not-allowed transition-colors min-h-[48px]"
-          >
-            <ChevronLeft className="w-5 h-5" /> Back
-          </button>
-          <button
-            onClick={goNext}
-            className={`flex-1 flex items-center justify-center gap-2 px-5 py-3 rounded-xl font-bold text-white transition-colors min-h-[48px] ${
-              isLast
-                ? 'bg-green-600 hover:bg-green-700'
-                : 'bg-blue-600 hover:bg-blue-700'
-            }`}
-          >
-            {isLast ? (
-              <>
-                <CheckCircle className="w-5 h-5" /> Finish Guide
-              </>
-            ) : (
-              <>
-                Next Step <ChevronRight className="w-5 h-5" />
-              </>
-            )}
-          </button>
-        </div>
+        {/* Navigation — hidden once complete, replaced by the completion card's own action */}
+        {!isComplete && (
+          <div className="flex gap-3">
+            <button
+              onClick={goPrev}
+              disabled={currentStep === 0}
+              className="flex items-center gap-1 px-5 py-3 rounded-xl font-medium bg-gray-100 text-gray-700 hover:bg-gray-200 dark:bg-gray-800 dark:text-gray-200 disabled:opacity-40 disabled:cursor-not-allowed transition-colors min-h-[48px]"
+            >
+              <ChevronLeft className="w-5 h-5" /> Back
+            </button>
+            <button
+              onClick={goNext}
+              className={`flex-1 flex items-center justify-center gap-2 px-5 py-3 rounded-xl font-bold text-white transition-colors min-h-[48px] ${
+                isLast
+                  ? 'bg-green-600 hover:bg-green-700'
+                  : 'bg-blue-600 hover:bg-blue-700'
+              }`}
+            >
+              {isLast ? (
+                <>
+                  <CheckCircle className="w-5 h-5" /> Finish Guide
+                </>
+              ) : (
+                <>
+                  Next Step <ChevronRight className="w-5 h-5" />
+                </>
+              )}
+            </button>
+          </div>
+        )}
 
         {/* Completion summary */}
-        {isLast && completedSteps.has(currentStep) && (
-          <div className="mt-6 bg-green-50 dark:bg-green-950/30 border border-green-200 dark:border-green-800 rounded-xl p-5 text-center">
+        {isComplete && (
+          <div className="mt-2 bg-green-50 dark:bg-green-950/30 border border-green-200 dark:border-green-800 rounded-xl p-5 text-center">
             <CheckCircle className="w-10 h-10 text-green-500 mx-auto mb-2" />
             <p className="font-semibold text-gray-900 dark:text-white">
               {practiceMode ? 'Practice Complete' : 'Guide Complete'}
             </p>
-            <p className="text-sm text-gray-600 dark:text-gray-400 mt-1">
+            <p className="text-sm text-gray-600 dark:text-gray-400 mt-1 mb-4">
               {practiceMode
                 ? 'Nice work. Repeat this as often as you like to build muscle memory for the real thing.'
                 : 'If the situation has not improved or is worsening, call 911 immediately.'}
             </p>
+            <button
+              onClick={() => { pulse(20); onComplete?.(); }}
+              className="bg-green-600 hover:bg-green-700 text-white font-semibold px-6 py-2.5 rounded-xl min-h-[44px]"
+            >
+              Done
+            </button>
           </div>
         )}
       </div>

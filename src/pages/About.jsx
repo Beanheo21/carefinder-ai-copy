@@ -3,11 +3,20 @@ import { Link } from 'react-router-dom';
 import { createPageUrl } from '@/utils';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
-import { 
-  Heart, Shield, Target, CheckCircle, 
+import { motion } from 'framer-motion';
+import {
+  Heart, Shield, Target, CheckCircle,
   XCircle, ArrowRight, GraduationCap, Lightbulb, Mail, Send
 } from 'lucide-react';
 import MobileHeader from '@/components/MobileHeader';
+import AmbientBackground from '@/components/shared/AmbientBackground';
+
+const fadeUp = {
+  initial: { opacity: 0, y: 24 },
+  whileInView: { opacity: 1, y: 0 },
+  viewport: { once: true, margin: '-60px' },
+  transition: { duration: 0.55, ease: [0.25, 0.46, 0.45, 0.94] },
+};
 
 export default function About() {
   const [name, setName] = useState('');
@@ -27,20 +36,26 @@ export default function About() {
       <div className="bg-gradient-to-b from-slate-50 to-white">
       <div className="max-w-4xl mx-auto px-6 py-16">
         {/* Header */}
-        <div className="text-center mb-16">
-          <div className="inline-flex items-center justify-center w-16 h-16 bg-gradient-to-br from-blue-500 to-teal-500 rounded-2xl mb-6">
+        <div className="relative text-center mb-16">
+          <AmbientBackground tone="blue" />
+          <motion.div
+            initial={{ opacity: 0, scale: 0.8 }}
+            animate={{ opacity: 1, scale: 1 }}
+            transition={{ duration: 0.5 }}
+            className="relative inline-flex items-center justify-center w-16 h-16 bg-gradient-to-br from-blue-500 to-teal-500 rounded-2xl mb-6"
+          >
             <Heart className="w-8 h-8 text-white" />
-          </div>
-          <h1 className="text-4xl sm:text-5xl font-bold text-gray-900 mb-4">
+          </motion.div>
+          <h1 className="relative text-4xl sm:text-5xl font-bold text-gray-900 mb-4">
             About This Project
           </h1>
-          <p className="text-xl text-gray-600 max-w-2xl mx-auto leading-relaxed">
+          <p className="relative text-xl text-gray-600 max-w-2xl mx-auto leading-relaxed">
             A student-built app designed to help our community find the right healthcare faster.
           </p>
         </div>
 
         {/* Mission Section */}
-        <section className="mb-16">
+        <motion.section {...fadeUp} className="mb-16">
           <div className="bg-gradient-to-br from-blue-600 to-teal-600 rounded-3xl p-8 sm:p-10 text-white">
             <div className="flex items-start gap-5">
               <div className="p-3 bg-white/20 rounded-xl">
@@ -49,21 +64,21 @@ export default function About() {
               <div>
                 <h2 className="text-2xl font-bold mb-3">Our Mission</h2>
                 <p className="text-blue-100 text-lg leading-relaxed">
-                  We believe everyone deserves quick access to healthcare information. 
-                  Our goal is to help you find the right care — whether it's an emergency room, 
+                  We believe everyone deserves quick access to healthcare information.
+                  Our goal is to help you find the right care — whether it's an emergency room,
                   urgent care, or affordable clinic — without the confusion.
                 </p>
               </div>
             </div>
           </div>
-        </section>
+        </motion.section>
 
         {/* What We Do / Don't Do */}
-        <section className="mb-16">
+        <motion.section {...fadeUp} className="mb-16">
           <h2 className="text-2xl font-bold text-gray-900 mb-8 text-center">What This App Does</h2>
-          
+
           <div className="grid md:grid-cols-2 gap-6">
-            <div className="bg-white rounded-2xl border border-green-200 p-6">
+            <div className="card-lift bg-white rounded-2xl border border-green-200 p-6">
               <div className="flex items-center gap-3 mb-5">
                 <div className="w-12 h-12 bg-green-100 rounded-xl flex items-center justify-center">
                   <CheckCircle className="w-6 h-6 text-green-600" />
@@ -86,7 +101,7 @@ export default function About() {
               </ul>
             </div>
 
-            <div className="bg-white rounded-2xl border border-red-200 p-6">
+            <div className="card-lift bg-white rounded-2xl border border-red-200 p-6">
               <div className="flex items-center gap-3 mb-5">
                 <div className="w-12 h-12 bg-red-100 rounded-xl flex items-center justify-center">
                   <XCircle className="w-6 h-6 text-red-600" />
@@ -109,33 +124,34 @@ export default function About() {
               </ul>
             </div>
           </div>
-        </section>
+        </motion.section>
 
         {/* Student Built */}
-        <section className="mb-16">
-          <div className="bg-gradient-to-br from-slate-900 to-slate-800 rounded-3xl p-8 sm:p-10 text-white">
-            <div className="flex flex-col sm:flex-row items-start gap-6">
+        <motion.section {...fadeUp} className="mb-16">
+          <div className="relative overflow-hidden bg-gradient-to-br from-slate-900 to-slate-800 rounded-3xl p-8 sm:p-10 text-white">
+            <div className="absolute -top-12 -right-12 w-48 h-48 rounded-full bg-teal-500/20 blur-3xl ambient-float-slow" aria-hidden="true" />
+            <div className="relative flex flex-col sm:flex-row items-start gap-6">
               <div className="p-4 bg-white/10 rounded-2xl">
                 <GraduationCap className="w-8 h-8" />
               </div>
               <div>
                 <h2 className="text-2xl font-bold mb-3">Built by Students</h2>
                 <p className="text-slate-300 text-lg leading-relaxed mb-4">
-                  This project was created by students who saw a need in our community. 
-                  We noticed that when people need healthcare, they often don't know where to go 
+                  This project was created by students who saw a need in our community.
+                  We noticed that when people need healthcare, they often don't know where to go
                   or what to do first — especially in stressful situations.
                 </p>
                 <p className="text-slate-300 text-lg leading-relaxed">
-                  Every piece of information in this app has been carefully researched and verified. 
+                  Every piece of information in this app has been carefully researched and verified.
                   We're committed to keeping this resource accurate, helpful, and free for everyone.
                 </p>
               </div>
             </div>
           </div>
-        </section>
+        </motion.section>
 
         {/* Safety & Ethics */}
-        <section className="mb-16">
+        <motion.section {...fadeUp} className="mb-16">
           <div className="bg-amber-50 border border-amber-200 rounded-2xl p-8">
             <div className="flex items-start gap-5">
               <div className="p-3 bg-amber-100 rounded-xl">
@@ -169,10 +185,10 @@ export default function About() {
               </div>
             </div>
           </div>
-        </section>
+        </motion.section>
 
         {/* CTA */}
-        <section className="text-center mb-16">
+        <motion.section {...fadeUp} className="text-center mb-16">
           <div className="inline-flex items-center justify-center w-14 h-14 bg-blue-100 rounded-2xl mb-6">
             <Lightbulb className="w-7 h-7 text-blue-600" />
           </div>
@@ -185,11 +201,11 @@ export default function About() {
               Share Feedback <ArrowRight className="w-4 h-4" />
             </Button>
           </Link>
-        </section>
+        </motion.section>
 
         {/* Contact Us */}
-        <section className="mb-8">
-          <div className="bg-white rounded-3xl border border-gray-200 p-8 sm:p-10 shadow-sm">
+        <motion.section {...fadeUp} className="mb-8">
+          <div className="card-lift bg-white rounded-3xl border border-gray-200 p-8 sm:p-10 shadow-sm">
             <div className="flex items-center gap-4 mb-6">
               <div className="w-12 h-12 bg-teal-100 rounded-xl flex items-center justify-center">
                 <Mail className="w-6 h-6 text-teal-600" />
@@ -245,7 +261,7 @@ export default function About() {
               </div>
             </form>
           </div>
-        </section>
+        </motion.section>
       </div>
       </div>
     </>

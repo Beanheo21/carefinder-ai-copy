@@ -140,3 +140,26 @@ html.high-contrast body {
     box-shadow: 0 10px 25px -5px rgba(220, 38, 38, 0.45);
   }
 }
+
+/* Slow ambient drift for decorative background blobs on marketing pages */
+@keyframes ambient-float-slow {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  50% { transform: translate(20px, -24px) scale(1.06); }
+}
+@keyframes ambient-float-slower {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  50% { transform: translate(-18px, 22px) scale(1.05); }
+}
+.ambient-float-slow { animation: ambient-float-slow 14s ease-in-out infinite; }
+.ambient-float-slower { animation: ambient-float-slower 18s ease-in-out infinite; }
+@media (prefers-reduced-motion: reduce) {
+  .ambient-float-slow, .ambient-float-slower { animation: none; }
+}
+
+/* Gentle lift on hover for feature/content cards */
+.card-lift {
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+.card-lift:hover {
+  transform: translateY(-4px);
+}
