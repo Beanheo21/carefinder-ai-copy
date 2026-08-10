@@ -19,7 +19,7 @@ export default function EmergencyBanner() {
         <a href="tel:911" aria-label="Call 911 emergency services" className="w-full sm:w-auto">
           <Button
             size="lg"
-            className="w-full sm:w-auto min-h-[44px] bg-white text-red-600 hover:bg-red-50 font-bold shadow-lg gap-2"
+            className="w-full sm:w-auto min-h-[48px] bg-white text-red-600 hover:bg-red-50 font-bold shadow-xl gap-2 pulse-glow-red scale-105"
           >
             <Phone className="w-5 h-5" />
             {t('emergencyBanner_call911')}

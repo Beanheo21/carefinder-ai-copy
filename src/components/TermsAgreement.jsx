@@ -43,7 +43,7 @@ export default function TermsAgreement({ onAccept }) {
                   chest pain, severe bleeding, or loss of consciousness:
                 </p>
                 <a href="tel:911">
-                  <Button size="lg" className="bg-white text-red-600 hover:bg-red-50 font-bold select-none">
+                  <Button size="lg" className="bg-white text-red-600 hover:bg-red-50 font-bold select-none shadow-xl pulse-glow-red">
                     Call 911 Now
                   </Button>
                 </a>

@@ -70,7 +70,7 @@ export default function Emergency() {
 
           {/* One-tap 911 */}
           <a href="tel:911" className="block mt-2">
-            <div className="bg-red-600 hover:bg-red-700 active:bg-red-800 text-white rounded-2xl p-5 flex items-center justify-center gap-4 shadow-lg shadow-red-200 transition-colors">
+            <div className="bg-red-600 hover:bg-red-700 active:scale-[0.97] text-white rounded-2xl p-5 flex items-center justify-center gap-4 shadow-xl transition-all pulse-glow-red">
               <div className="w-12 h-12 bg-white/20 rounded-full flex items-center justify-center flex-shrink-0">
                 <Phone className="w-6 h-6 text-white" />
               </div>
@@ -224,7 +224,7 @@ export default function Emergency() {
 
         {/* One-tap 911 — main screen */}
         <a href="tel:911" className="block mt-6">
-          <div className="bg-red-600 hover:bg-red-700 active:bg-red-800 text-white rounded-2xl p-5 flex items-center justify-center gap-4 shadow-lg shadow-red-200 transition-colors">
+          <div className="bg-red-600 hover:bg-red-700 active:scale-[0.97] text-white rounded-2xl p-5 flex items-center justify-center gap-4 shadow-xl transition-all pulse-glow-red">
             <div className="w-12 h-12 bg-white/20 rounded-full flex items-center justify-center flex-shrink-0">
               <Phone className="w-6 h-6 text-white" />
             </div>
@@ -237,7 +237,7 @@ export default function Emergency() {
 
         {/* SOS quick-share of location + medical info */}
         <button onClick={() => setShowSOS(true)} className="block w-full mt-4">
-          <div className="bg-card border-2 border-red-200 dark:border-red-900 hover:border-red-300 rounded-2xl p-5 flex items-center gap-4 transition-colors">
+          <div className="bg-card border-2 border-red-200 dark:border-red-900 hover:border-red-300 hover:shadow-lg active:scale-[0.98] rounded-2xl p-5 flex items-center gap-4 transition-all">
             <div className="w-12 h-12 bg-red-100 dark:bg-red-900/30 rounded-full flex items-center justify-center flex-shrink-0">
               <LifeBuoy className="w-6 h-6 text-red-600 dark:text-red-400" />
             </div>

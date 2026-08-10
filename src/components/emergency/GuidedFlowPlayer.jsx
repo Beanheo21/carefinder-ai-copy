@@ -189,7 +189,7 @@ export default function GuidedFlowPlayer({ guide, onExit, onComplete }) {
         {/* Always-available 911 call — safety critical */}
         <a
           href="tel:911"
-          className="flex items-center justify-center gap-2 bg-red-600 hover:bg-red-700 text-white font-bold py-3 rounded-xl mb-6 transition-colors min-h-[48px]"
+          className="flex items-center justify-center gap-2 bg-red-600 hover:bg-red-700 text-white font-bold py-3 rounded-xl mb-6 shadow-xl active:scale-[0.97] transition-all min-h-[48px] pulse-glow-red"
           onClick={() => pulse([50, 30, 50])}
         >
           <Phone className="w-5 h-5" />

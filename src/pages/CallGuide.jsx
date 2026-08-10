@@ -38,7 +38,7 @@ export default function CallGuide() {
           {/* Primary call action */}
           <a
             href="tel:911"
-            className="flex items-center justify-center gap-3 w-full bg-destructive text-destructive-foreground rounded-2xl py-4 mb-8 text-lg font-semibold shadow-sm active:scale-[.99] transition-transform"
+            className="flex items-center justify-center gap-3 w-full bg-red-600 hover:bg-red-700 text-white rounded-2xl py-4 mb-8 text-lg font-bold shadow-xl active:scale-[.97] transition-all pulse-glow-red"
             aria-label="Call 911 now"
           >
             <Phone className="w-5 h-5" />

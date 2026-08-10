@@ -39,7 +39,7 @@ export default function Safety() {
               </p>
             </div>
             <a href="tel:911">
-              <Button size="lg" className="bg-white text-red-600 hover:bg-red-50 font-bold text-lg px-8">
+              <Button size="lg" className="bg-white text-red-600 hover:bg-red-50 font-bold text-lg px-8 shadow-xl pulse-glow-red">
                 Call 911
               </Button>
             </a>

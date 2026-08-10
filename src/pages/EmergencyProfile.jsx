@@ -112,7 +112,7 @@ export default function EmergencyProfile() {
 
             <button
               onClick={() => setShowSOS(true)}
-              className="w-full mt-4 flex items-center justify-center gap-2 bg-red-600 hover:bg-red-700 text-white py-3.5 rounded-xl font-semibold text-sm transition-colors min-h-[48px]"
+              className="w-full mt-4 flex items-center justify-center gap-2 bg-red-600 hover:bg-red-700 text-white py-3.5 rounded-xl font-bold text-sm shadow-xl active:scale-[0.97] transition-all min-h-[48px]"
             >
               <Shield className="w-4 h-4" /> SOS: Share Location & Profile Now
             </button>
