@@ -5,30 +5,32 @@ import { cva } from "class-variance-authority";
 import { cn } from "@/lib/utils"
 
 const buttonVariants = cva(
-  "inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-md text-sm font-semibold transition-all active:scale-[0.97] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-1 disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:size-4 [&_svg]:shrink-0",
+  "relative inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-xl text-sm font-semibold transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-1 disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:size-4 [&_svg]:shrink-0",
   {
     variants: {
       variant: {
+        // .btn-3d (see index.css) gives solid-fill buttons a chunky raised
+        // edge that depresses on press — the literal "3D button" feel.
         default:
-          "bg-primary text-primary-foreground shadow-md hover:shadow-lg hover:bg-primary/90",
+          "btn-3d bg-primary text-primary-foreground hover:bg-primary/90",
         destructive:
-          "bg-destructive text-destructive-foreground shadow-md hover:shadow-lg hover:bg-destructive/90",
+          "btn-3d bg-destructive text-destructive-foreground hover:bg-destructive/90",
         // The highest-visibility variant, reserved for life-safety CTAs like "Call 911" —
-        // a slow breathing glow (see .pulse-glow-red in index.css) so it reads as urgent
-        // without being distracting or looking broken.
+        // a slow breathing glow (see .pulse-glow-red in index.css) combined with the
+        // same 3D press feel, so it reads as both urgent and unmistakably tappable.
         emergency:
-          "bg-red-600 text-white font-bold shadow-lg shadow-red-600/40 ring-2 ring-red-300 hover:bg-red-700 pulse-glow-red",
+          "btn-3d bg-red-600 text-white font-bold ring-2 ring-red-300 hover:bg-red-700 pulse-glow-red",
         outline:
-          "border-2 border-input bg-background shadow-sm hover:border-primary/50 hover:bg-accent hover:text-accent-foreground",
+          "btn-3d-outline border-2 border-input bg-background hover:border-primary/50 hover:bg-accent hover:text-accent-foreground",
         secondary:
-          "bg-secondary text-secondary-foreground shadow-sm hover:bg-secondary/80",
-        ghost: "hover:bg-accent hover:text-accent-foreground",
-        link: "text-primary underline-offset-4 hover:underline",
+          "btn-3d bg-secondary text-secondary-foreground hover:bg-secondary/80",
+        ghost: "active:scale-[0.97] hover:bg-accent hover:text-accent-foreground",
+        link: "active:scale-[0.97] text-primary underline-offset-4 hover:underline",
       },
       size: {
         default: "h-9 px-4 py-2",
-        sm: "h-8 rounded-md px-3 text-xs",
-        lg: "h-10 rounded-md px-8",
+        sm: "h-8 px-3 text-xs",
+        lg: "h-10 px-8",
         icon: "h-9 w-9",
       },
     },

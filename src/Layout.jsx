@@ -183,13 +183,14 @@ export default function Layout({ children, currentPageName }) {
                   onClick={handleTabPress}
                   aria-label={item.label}
                   aria-current={isActive ? 'page' : undefined}
-                  className={`flex flex-col items-center justify-center flex-1 h-full gap-1 transition-colors select-none ${
+                  className={`group flex flex-col items-center justify-center flex-1 h-full gap-1 transition-colors select-none active:scale-90 ${
                     isActive
                       ? 'text-primary'
                       : 'text-muted-foreground'
                   }`}
+                  style={{ transition: 'color 0.2s ease, transform 0.15s ease' }}
                 >
-                  <Icon className={`w-6 h-6 ${isActive ? 'stroke-[2.5]' : ''}`} />
+                  <Icon className={`w-6 h-6 transition-transform duration-200 group-hover:scale-110 ${isActive ? 'stroke-[2.5] scale-110' : ''}`} />
                   <span className={`text-xs font-medium ${isActive ? 'font-semibold' : ''}`}>
                     {item.label}
                   </span>

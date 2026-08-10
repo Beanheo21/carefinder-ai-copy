@@ -163,3 +163,60 @@ html.high-contrast body {
 .card-lift:hover {
   transform: translateY(-4px);
 }
+
+/* "3D" chunky buttons — a raised bottom edge (the classic Duolingo/Notion
+   button look) that the button depresses into on press, plus a glossy top
+   highlight/bottom shade baked in via inset shadows (no pseudo-element,
+   so it can never visually collide with the button's own text/icon). */
+.btn-3d {
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.35),
+    inset 0 -5px 8px -3px rgba(0, 0, 0, 0.15),
+    0 4px 0 rgba(0, 0, 0, 0.22),
+    0 8px 16px -4px rgba(0, 0, 0, 0.28);
+  transform: translateY(0);
+  transition: transform 0.12s ease, box-shadow 0.12s ease;
+}
+.btn-3d:hover {
+  transform: translateY(-1px);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.35),
+    inset 0 -5px 8px -3px rgba(0, 0, 0, 0.15),
+    0 5px 0 rgba(0, 0, 0, 0.22),
+    0 12px 20px -4px rgba(0, 0, 0, 0.32);
+}
+.btn-3d:active {
+  transform: translateY(3px);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.2),
+    inset 0 2px 5px rgba(0, 0, 0, 0.2),
+    0 1px 0 rgba(0, 0, 0, 0.22),
+    0 2px 6px -2px rgba(0, 0, 0, 0.25);
+}
+.btn-3d:disabled {
+  transform: none;
+  box-shadow: 0 2px 0 rgba(0, 0, 0, 0.15);
+}
+
+/* Lighter 3D treatment for outline buttons — the depth line uses the
+   theme's own border color so it adapts automatically in dark mode. */
+.btn-3d-outline {
+  box-shadow: 0 3px 0 hsl(var(--border)), 0 4px 10px -3px rgba(0, 0, 0, 0.12);
+  transform: translateY(0);
+  transition: transform 0.12s ease, box-shadow 0.12s ease;
+}
+.btn-3d-outline:hover {
+  transform: translateY(-1px);
+}
+.btn-3d-outline:active {
+  transform: translateY(2px);
+  box-shadow: 0 1px 0 hsl(var(--border));
+}
+.btn-3d-outline:disabled {
+  transform: none;
+  box-shadow: 0 1px 0 hsl(var(--border));
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .btn-3d, .btn-3d-outline { transition: none; }
+}

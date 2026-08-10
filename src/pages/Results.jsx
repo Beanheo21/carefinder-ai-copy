@@ -7,6 +7,7 @@ import { Loader2, MapPin, Navigation, List, Map as MapIcon } from 'lucide-react'
 import HospitalResultCard from '@/components/HospitalResultCard';
 import MobileHeader from '@/components/MobileHeader';
 import HospitalsMap from '@/components/hospitals/HospitalsMap';
+import AmbientBackground from '@/components/shared/AmbientBackground';
 
 function calculateDistance(lat1, lon1, lat2, lon2) {
   const R = 3959; // Earth radius in miles
@@ -71,8 +72,9 @@ export default function Results() {
   return (
     <>
       <MobileHeader title="Hospitals Near You" />
-      <div className="min-h-screen bg-gradient-to-b from-slate-50 via-white to-blue-50">
-      <div className="max-w-6xl mx-auto px-6 py-12">
+      <div className="relative min-h-screen bg-gradient-to-b from-slate-50 via-white to-blue-50 overflow-hidden">
+      <AmbientBackground tone="blue" />
+      <div className="relative max-w-6xl mx-auto px-6 py-12">
 
         <div className="bg-white/95 rounded-3xl shadow-xl shadow-blue-200/20 p-8 mb-8 border border-white/20">
           <div className="flex items-center gap-4">
