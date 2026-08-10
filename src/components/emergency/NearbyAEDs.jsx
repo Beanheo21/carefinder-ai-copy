@@ -106,13 +106,13 @@ export default function NearbyAEDs() {
           <input
             value={newName}
             onChange={e => setNewName(e.target.value)}
-            placeholder="Where is it? e.g. \"Front lobby, City Gym\""
+            placeholder='Where is it? e.g. "Front lobby, City Gym"'
             className="w-full px-3 py-2.5 rounded-lg border border-border bg-background text-sm"
           />
           <input
             value={newNotes}
             onChange={e => setNewNotes(e.target.value)}
-            placeholder="Notes (optional) — e.g. \"Red cabinet by front desk\""
+            placeholder='Notes (optional) — e.g. "Red cabinet by front desk"'
             className="w-full px-3 py-2.5 rounded-lg border border-border bg-background text-sm"
           />
           <div className="flex gap-2">
