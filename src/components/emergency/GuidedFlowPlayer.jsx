@@ -1,0 +1,241 @@
+/**
+ * GuidedFlowPlayer — interactive step-through first-aid experience.
+ *
+ * Converts static articles into a tappable, guided flow with:
+ *   - One-step-at-a-time focus with progress tracking
+ *   - Built-in timers for timed steps (pressure, cooling, observation)
+ *   - CPR metronome with haptic pacing
+ *   - Haptic feedback on navigation and step completion
+ *   - "Still need help?" contextual prompt
+ */
+
+import { useState, useCallback } from 'react';
+import { useHaptics } from '@/hooks/useHaptics';
+import StepTimer from '@/components/emergency/StepTimer';
+import CPRMetronome from '@/components/emergency/CPRMetronome';
+import { ICON_MAP } from '@/data/firstAidGuides';
+import {
+  ChevronLeft, ChevronRight, Phone, X, CheckCircle,
+  AlertTriangle, Info, ShieldAlert, Clock, HeartPulse,
+} from 'lucide-react';
+
+const STEP_STYLES = {
+  alert: {
+    bg: 'bg-red-50 dark:bg-red-950/30',
+    border: 'border-red-200 dark:border-red-800',
+    icon: AlertTriangle,
+    iconBg: 'bg-red-500',
+    label: 'Critical',
+  },
+  instruction: {
+    bg: 'bg-blue-50 dark:bg-blue-950/30',
+    border: 'border-blue-200 dark:border-blue-800',
+    icon: Info,
+    iconBg: 'bg-blue-500',
+    label: 'Step',
+  },
+  timer: {
+    bg: 'bg-amber-50 dark:bg-amber-950/30',
+    border: 'border-amber-200 dark:border-amber-800',
+    icon: Clock,
+    iconBg: 'bg-amber-500',
+    label: 'Timed Step',
+  },
+  metronome: {
+    bg: 'bg-red-50 dark:bg-red-950/30',
+    border: 'border-red-200 dark:border-red-800',
+    icon: HeartPulse,
+    iconBg: 'bg-red-600',
+    label: 'Pacing Guide',
+  },
+  warning: {
+    bg: 'bg-orange-50 dark:bg-orange-950/30',
+    border: 'border-orange-200 dark:border-orange-800',
+    icon: ShieldAlert,
+    iconBg: 'bg-orange-500',
+    label: 'Warning',
+  },
+};
+
+export default function GuidedFlowPlayer({ guide, onExit, onComplete }) {
+  const [currentStep, setCurrentStep] = useState(0);
+  const [completedSteps, setCompletedSteps] = useState(new Set());
+  const { pulse } = useHaptics();
+
+  const Icon = ICON_MAP[guide.icon] || AlertTriangle;
+  const step = guide.steps[currentStep];
+  const style = STEP_STYLES[step.type] || STEP_STYLES.instruction;
+  const StepIcon = style.icon;
+  const isLast = currentStep === guide.steps.length - 1;
+  const progress = ((currentStep + 1) / guide.steps.length) * 100;
+
+  const goNext = useCallback(() => {
+    pulse(25);
+    setCompletedSteps(prev => new Set(prev).add(currentStep));
+    if (isLast) {
+      pulse([50, 30, 50]);
+      onComplete?.();
+    } else {
+      setCurrentStep(prev => prev + 1);
+    }
+  }, [currentStep, isLast, pulse, onComplete]);
+
+  const goPrev = useCallback(() => {
+    pulse(20);
+    setCurrentStep(prev => Math.max(0, prev - 1));
+  }, [pulse]);
+
+  const skipToStep = useCallback((idx) => {
+    pulse(20);
+    setCurrentStep(idx);
+  }, [pulse]);
+
+  return (
+    <div className="min-h-screen bg-gradient-to-b from-slate-50 to-white dark:from-gray-950 dark:to-gray-900">
+      <div className="max-w-2xl mx-auto px-5 py-6">
+        {/* Header with exit + progress */}
+        <div className="flex items-center justify-between mb-4">
+          <button
+            onClick={() => { pulse(30); onExit?.(); }}
+            className="flex items-center gap-1 text-gray-600 dark:text-gray-300 text-sm font-medium min-h-[44px] px-2"
+          >
+            <X className="w-5 h-5" /> Exit
+          </button>
+          <div className="flex items-center gap-2">
+            <div className={`w-8 h-8 rounded-lg flex items-center justify-center ${
+              guide.color === 'red' ? 'bg-red-500' :
+              guide.color === 'orange' ? 'bg-orange-500' :
+              guide.color === 'purple' ? 'bg-purple-500' :
+              guide.color === 'blue' ? 'bg-blue-500' : 'bg-teal-500'
+            }`}>
+              <Icon className="w-4 h-4 text-white" />
+            </div>
+            <span className="font-semibold text-gray-900 dark:text-white">{guide.label}</span>
+          </div>
+        </div>
+
+        {/* Progress bar */}
+        <div className="mb-6">
+          <div className="flex items-center justify-between mb-2">
+            <span className="text-xs font-medium text-gray-500">
+              Step {currentStep + 1} of {guide.steps.length}
+            </span>
+            <span className="text-xs font-medium text-gray-500">
+              {Math.round(progress)}% complete
+            </span>
+          </div>
+          <div className="h-2 bg-gray-200 dark:bg-gray-700 rounded-full overflow-hidden">
+            <div
+              className="h-full bg-blue-600 rounded-full transition-all duration-300"
+              style={{ width: `${progress}%` }}
+            />
+          </div>
+          {/* Step dots */}
+          <div className="flex gap-1.5 mt-3">
+            {guide.steps.map((s, idx) => (
+              <button
+                key={idx}
+                onClick={() => skipToStep(idx)}
+                className={`h-1.5 flex-1 rounded-full transition-colors ${
+                  idx === currentStep
+                    ? 'bg-blue-600'
+                    : completedSteps.has(idx)
+                      ? 'bg-green-500'
+                      : 'bg-gray-300 dark:bg-gray-600'
+                }`}
+                aria-label={`Go to step ${idx + 1}`}
+              />
+            ))}
+          </div>
+        </div>
+
+        {/* Step content card */}
+        <div className={`rounded-2xl border-2 ${style.border} ${style.bg} p-6 mb-6`}>
+          <div className="flex items-center gap-3 mb-4">
+            <div className={`w-10 h-10 ${style.iconBg} rounded-xl flex items-center justify-center flex-shrink-0`}>
+              <StepIcon className="w-5 h-5 text-white" />
+            </div>
+            <span className="text-xs font-bold uppercase tracking-wider text-gray-500">
+              {style.label}
+            </span>
+          </div>
+          <h2 className="text-2xl font-bold text-gray-900 dark:text-white mb-3">
+            {step.title}
+          </h2>
+          <p className="text-gray-700 dark:text-gray-300 leading-relaxed text-lg">
+            {step.text}
+          </p>
+
+          {/* Interactive elements based on step type */}
+          {step.type === 'timer' && (
+            <div className="mt-6 bg-white dark:bg-gray-800 rounded-xl p-4 border border-gray-100 dark:border-gray-700">
+              <StepTimer
+                duration={step.duration}
+                label={step.label || 'Timer'}
+              />
+            </div>
+          )}
+
+          {step.type === 'metronome' && (
+            <div className="mt-6 bg-white dark:bg-gray-800 rounded-xl p-4 border border-gray-100 dark:border-gray-700">
+              <CPRMetronome
+                bpm={step.bpm || 110}
+                label={step.label || 'Compression Metronome'}
+              />
+            </div>
+          )}
+        </div>
+
+        {/* Always-available 911 call — safety critical */}
+        <a
+          href="tel:911"
+          className="flex items-center justify-center gap-2 bg-red-600 hover:bg-red-700 text-white font-bold py-3 rounded-xl mb-6 transition-colors min-h-[48px]"
+          onClick={() => pulse([50, 30, 50])}
+        >
+          <Phone className="w-5 h-5" />
+          Call 911
+        </a>
+
+        {/* Navigation */}
+        <div className="flex gap-3">
+          <button
+            onClick={goPrev}
+            disabled={currentStep === 0}
+            className="flex items-center gap-1 px-5 py-3 rounded-xl font-medium bg-gray-100 text-gray-700 hover:bg-gray-200 dark:bg-gray-800 dark:text-gray-200 disabled:opacity-40 disabled:cursor-not-allowed transition-colors min-h-[48px]"
+          >
+            <ChevronLeft className="w-5 h-5" /> Back
+          </button>
+          <button
+            onClick={goNext}
+            className={`flex-1 flex items-center justify-center gap-2 px-5 py-3 rounded-xl font-bold text-white transition-colors min-h-[48px] ${
+              isLast
+                ? 'bg-green-600 hover:bg-green-700'
+                : 'bg-blue-600 hover:bg-blue-700'
+            }`}
+          >
+            {isLast ? (
+              <>
+                <CheckCircle className="w-5 h-5" /> Finish Guide
+              </>
+            ) : (
+              <>
+                Next Step <ChevronRight className="w-5 h-5" />
+              </>
+            )}
+          </button>
+        </div>
+
+        {/* Completion summary */}
+        {isLast && completedSteps.has(currentStep) && (
+          <div className="mt-6 bg-green-50 dark:bg-green-950/30 border border-green-200 dark:border-green-800 rounded-xl p-5 text-center">
+            <CheckCircle className="w-10 h-10 text-green-500 mx-auto mb-2" />
+            <p className="font-semibold text-gray-900 dark:text-white">Guide Complete</p>
+            <p className="text-sm text-gray-600 dark:text-gray-400 mt-1">
+              If the situation has not improved or is worsening, call 911 immediately.
+            </p>
+          </div>
+        )}
+      </div>
+    </div>
+  );
+}
