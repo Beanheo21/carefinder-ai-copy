@@ -5,7 +5,7 @@ import { Input } from '@/components/ui/input';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
 import {
-  Search, Building2, X, Loader2, CheckCircle, MapPin, List, Map as MapIcon
+  Search, Building2, X, Loader2, CheckCircle, MapPin, List, Map as MapIcon, Scale
 } from 'lucide-react';
 import HospitalCard from '@/components/shared/HospitalCard';
 import DisclaimerBanner from '@/components/shared/DisclaimerBanner';
@@ -14,6 +14,9 @@ import HospitalPagination from '@/components/hospitals/HospitalPagination';
 import PullToRefresh from '@/components/hospitals/PullToRefresh';
 import HospitalCardSkeleton from '@/components/hospitals/HospitalCardSkeleton';
 import HospitalsMap from '@/components/hospitals/HospitalsMap';
+import HospitalCompareModal from '@/components/hospitals/HospitalCompareModal';
+
+const MAX_COMPARE = 3;
 
 const PAGE_SIZE = 12;
 
@@ -38,6 +41,8 @@ export default function Hospitals() {
   const [locationLoading, setLocationLoading] = useState(false);
   const [currentPage, setCurrentPage] = useState(1);
   const [view, setView] = useState('list');
+  const [compareIds, setCompareIds] = useState([]);
+  const [showCompare, setShowCompare] = useState(false);
 
   const queryClient = useQueryClient();
 
@@ -156,6 +161,18 @@ export default function Hospitals() {
     setSearchQuery(e.target.value);
     setCurrentPage(1);
   };
+
+  const toggleCompare = (hospitalId) => {
+    setCompareIds(prev => {
+      if (prev.includes(hospitalId)) return prev.filter(id => id !== hospitalId);
+      if (prev.length >= MAX_COMPARE) return prev; // cap silently — checkbox below is disabled anyway
+      return [...prev, hospitalId];
+    });
+  };
+
+  const compareHospitals = compareIds
+    .map(id => processedHospitals.find(h => h.id === id))
+    .filter(Boolean);
 
   return (
     <PullToRefresh onRefresh={handleRefresh}>
@@ -283,17 +300,35 @@ export default function Hospitals() {
           <HospitalsMap hospitals={processedHospitals} userLocation={userLocation} height={560} />
         ) : (
           <div className="grid lg:grid-cols-2 gap-5">
-            {paginatedHospitals.map(hospital => (
-              <div key={hospital.id}>
-                <HospitalCard hospital={hospital} />
-                {hospital.distance != null && (
-                  <div className="mt-1.5 text-sm text-primary font-medium flex items-center gap-1.5 px-1">
-                    <MapPin className="w-3.5 h-3.5" />
-                    {hospital.distance.toFixed(1)} miles away
-                  </div>
-                )}
-              </div>
-            ))}
+            {paginatedHospitals.map(hospital => {
+              const isComparing = compareIds.includes(hospital.id);
+              const compareDisabled = !isComparing && compareIds.length >= MAX_COMPARE;
+              return (
+                <div key={hospital.id} className="relative">
+                  <label
+                    className={`absolute top-4 right-4 z-10 flex items-center gap-1.5 text-xs font-medium px-2.5 py-1.5 rounded-full cursor-pointer select-none ${
+                      isComparing ? 'bg-primary text-primary-foreground' : 'bg-white/90 dark:bg-gray-900/90 text-muted-foreground border border-border'
+                    } ${compareDisabled ? 'opacity-50 cursor-not-allowed' : ''}`}
+                  >
+                    <input
+                      type="checkbox"
+                      checked={isComparing}
+                      disabled={compareDisabled}
+                      onChange={() => toggleCompare(hospital.id)}
+                      className="sr-only"
+                    />
+                    <Scale className="w-3.5 h-3.5" /> Compare
+                  </label>
+                  <HospitalCard hospital={hospital} />
+                  {hospital.distance != null && (
+                    <div className="mt-1.5 text-sm text-primary font-medium flex items-center gap-1.5 px-1">
+                      <MapPin className="w-3.5 h-3.5" />
+                      {hospital.distance.toFixed(1)} miles away
+                    </div>
+                  )}
+                </div>
+              );
+            })}
           </div>
         )}
 
@@ -311,6 +346,29 @@ export default function Hospitals() {
         </div>
       </div>
       </div>
+
+      {/* Floating compare bar */}
+      {compareIds.length > 0 && !showCompare && (
+        <div className="fixed bottom-20 left-0 right-0 z-40 flex justify-center px-4">
+          <div className="bg-gray-900 dark:bg-gray-100 text-white dark:text-gray-900 rounded-full shadow-2xl px-5 py-3 flex items-center gap-4">
+            <span className="text-sm font-medium">{compareIds.length} of {MAX_COMPARE} selected</span>
+            <button
+              onClick={() => setShowCompare(true)}
+              disabled={compareIds.length < 2}
+              className="text-sm font-bold bg-primary text-primary-foreground rounded-full px-4 py-1.5 disabled:opacity-40"
+            >
+              Compare
+            </button>
+            <button onClick={() => setCompareIds([])} aria-label="Clear comparison selection" className="text-muted-foreground">
+              <X className="w-4 h-4" />
+            </button>
+          </div>
+        </div>
+      )}
+
+      {showCompare && compareHospitals.length > 0 && (
+        <HospitalCompareModal hospitals={compareHospitals} onClose={() => setShowCompare(false)} />
+      )}
     </PullToRefresh>
   );
 }

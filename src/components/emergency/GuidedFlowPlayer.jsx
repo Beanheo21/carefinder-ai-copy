@@ -13,6 +13,7 @@ import { useState, useCallback } from 'react';
 import { useHaptics } from '@/hooks/useHaptics';
 import StepTimer from '@/components/emergency/StepTimer';
 import CPRMetronome from '@/components/emergency/CPRMetronome';
+import NearbyAEDs from '@/components/emergency/NearbyAEDs';
 import { ICON_MAP } from '@/data/firstAidGuides';
 import {
   ChevronLeft, ChevronRight, Phone, X, CheckCircle,
@@ -57,7 +58,7 @@ const STEP_STYLES = {
   },
 };
 
-export default function GuidedFlowPlayer({ guide, onExit, onComplete }) {
+export default function GuidedFlowPlayer({ guide, onExit, onComplete, practiceMode = false }) {
   const [currentStep, setCurrentStep] = useState(0);
   const [completedSteps, setCompletedSteps] = useState(new Set());
   const { pulse } = useHaptics();
@@ -113,6 +114,12 @@ export default function GuidedFlowPlayer({ guide, onExit, onComplete }) {
             <span className="font-semibold text-gray-900 dark:text-white">{guide.label}</span>
           </div>
         </div>
+
+        {practiceMode && (
+          <div className="bg-amber-100 dark:bg-amber-950/40 text-amber-800 dark:text-amber-300 text-xs font-bold uppercase tracking-wide rounded-full px-3 py-1.5 text-center mb-4">
+            Practice Mode — not a real emergency
+          </div>
+        )}
 
         {/* Progress bar */}
         <div className="mb-6">
@@ -186,15 +193,25 @@ export default function GuidedFlowPlayer({ guide, onExit, onComplete }) {
           )}
         </div>
 
-        {/* Always-available 911 call — safety critical */}
-        <a
-          href="tel:911"
-          className="flex items-center justify-center gap-2 bg-red-600 hover:bg-red-700 text-white font-bold py-3 rounded-xl mb-6 shadow-xl active:scale-[0.97] transition-all min-h-[48px] pulse-glow-red"
-          onClick={() => pulse([50, 30, 50])}
-        >
-          <Phone className="w-5 h-5" />
-          Call 911
-        </a>
+        {!practiceMode && step.type === 'metronome' && guide.id === 'cpr' && <NearbyAEDs />}
+
+        {/* Always-available 911 call — safety critical. In practice mode there's
+            no real emergency, so this is replaced with a plain reminder instead
+            of a live, glowing call button that could be tapped by mistake. */}
+        {practiceMode ? (
+          <div className="flex items-center justify-center gap-2 bg-gray-100 dark:bg-gray-800 text-gray-500 dark:text-gray-400 text-sm font-medium py-3 rounded-xl mb-6 min-h-[48px]">
+            <Phone className="w-4 h-4" /> In a real emergency, call 911
+          </div>
+        ) : (
+          <a
+            href="tel:911"
+            className="flex items-center justify-center gap-2 bg-red-600 hover:bg-red-700 text-white font-bold py-3 rounded-xl mb-6 shadow-xl active:scale-[0.97] transition-all min-h-[48px] pulse-glow-red"
+            onClick={() => pulse([50, 30, 50])}
+          >
+            <Phone className="w-5 h-5" />
+            Call 911
+          </a>
+        )}
 
         {/* Navigation */}
         <div className="flex gap-3">
@@ -229,9 +246,13 @@ export default function GuidedFlowPlayer({ guide, onExit, onComplete }) {
         {isLast && completedSteps.has(currentStep) && (
           <div className="mt-6 bg-green-50 dark:bg-green-950/30 border border-green-200 dark:border-green-800 rounded-xl p-5 text-center">
             <CheckCircle className="w-10 h-10 text-green-500 mx-auto mb-2" />
-            <p className="font-semibold text-gray-900 dark:text-white">Guide Complete</p>
+            <p className="font-semibold text-gray-900 dark:text-white">
+              {practiceMode ? 'Practice Complete' : 'Guide Complete'}
+            </p>
             <p className="text-sm text-gray-600 dark:text-gray-400 mt-1">
-              If the situation has not improved or is worsening, call 911 immediately.
+              {practiceMode
+                ? 'Nice work. Repeat this as often as you like to build muscle memory for the real thing.'
+                : 'If the situation has not improved or is worsening, call 911 immediately.'}
             </p>
           </div>
         )}

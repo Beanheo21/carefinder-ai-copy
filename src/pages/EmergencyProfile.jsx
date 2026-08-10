@@ -9,6 +9,7 @@ import { useEmergencyProfile } from '@/hooks/useEmergencyProfile';
 import { useHaptics } from '@/hooks/useHaptics';
 import ProfileShareCard from '@/components/emergency/ProfileShareCard';
 import SOSShare from '@/components/emergency/SOSShare';
+import SiriShortcutTip from '@/components/emergency/SiriShortcutTip';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
@@ -118,6 +119,8 @@ export default function EmergencyProfile() {
             </button>
 
             {showSOS && <SOSShare onClose={() => setShowSOS(false)} />}
+
+            <SiriShortcutTip />
 
             {/* Medical photo */}
             {profile.photoUri && (

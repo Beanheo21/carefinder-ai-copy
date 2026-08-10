@@ -1,7 +1,7 @@
 import { Link } from 'react-router-dom';
 import { createPageUrl } from '@/utils';
 import {
-  Phone, MapPin, MessageSquare, Ear, Volume2, HeartPulse,
+  Phone, MapPin, MessageSquare, MessageSquareText, Ear, Volume2, HeartPulse,
   ShieldAlert, ChevronRight, CheckCircle2
 } from 'lucide-react';
 import MobileHeader from '@/components/MobileHeader';
@@ -90,6 +90,20 @@ export default function CallGuide() {
               <p className="text-sm text-muted-foreground">Find the nearest urgent care or clinic instead.</p>
             </div>
             <ChevronRight className="w-5 h-5 text-muted-foreground flex-shrink-0" />
+          </Link>
+
+          {/* Cross-link to text-to-911 */}
+          <Link
+            to={createPageUrl('TextTo911')}
+            className="mt-3 flex items-center justify-between bg-card border border-border rounded-2xl p-5 hover:border-primary/40 transition-colors"
+          >
+            <div className="flex items-center gap-3">
+              <MessageSquareText className="w-5 h-5 text-primary flex-shrink-0" />
+              <div>
+                <h3 className="font-semibold text-foreground">Can't talk right now?</h3>
+                <p className="text-sm text-muted-foreground">Learn how to text 911 instead.</p>
+              </div>
+            </div>
           </Link>
 
           {/* Disclaimer */}

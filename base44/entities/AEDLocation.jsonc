@@ -1,0 +1,57 @@
+{
+  "name": "AEDLocation",
+  "type": "object",
+  "properties": {
+    "name": {
+      "type": "string",
+      "description": "What/where the AED is, e.g. \"Front lobby, City Gym\""
+    },
+    "notes": {
+      "type": "string",
+      "description": "Optional extra directions, e.g. \"Behind the front desk, red cabinet\""
+    },
+    "latitude": {
+      "type": "number",
+      "description": "Latitude coordinate"
+    },
+    "longitude": {
+      "type": "number",
+      "description": "Longitude coordinate"
+    }
+  },
+  "required": [
+    "name",
+    "latitude",
+    "longitude"
+  ],
+  "rls": {
+    "create": {
+      "created_by_id": "{{user.id}}"
+    },
+    "read": null,
+    "update": {
+      "$or": [
+        {
+          "created_by_id": "{{user.id}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "delete": {
+      "$or": [
+        {
+          "created_by_id": "{{user.id}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    }
+  }
+}

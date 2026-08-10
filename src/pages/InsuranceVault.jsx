@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import MobileHeader from '@/components/MobileHeader';
 import { base44 } from '@/api/base44Client';
-import { ShieldCheck, Trash2, Loader2, Lock, Plus } from 'lucide-react';
+import { ShieldCheck, Trash2, Loader2, Lock, Plus, ScanLine } from 'lucide-react';
 
 const STORAGE_KEY = 'careguide_insurance_cards';
 
@@ -10,9 +10,38 @@ function getCards() {
   catch { return []; }
 }
 
+// Best-effort OCR of the uploaded card photo so members don't have to
+// retype their ID/group number by hand. Failure here just means the
+// card is saved with the manually-typed label instead — never blocks upload.
+async function extractCardDetails(file_url) {
+  try {
+    const schema = {
+      type: 'object',
+      properties: {
+        'Insurance Company': { type: 'string' },
+        'Member ID': { type: 'string' },
+        'Group Number': { type: 'string' },
+        'Plan Type': { type: 'string' },
+      },
+    };
+    const result = await base44.integrations.Core.ExtractDataFromUploadedFile({ file_url, json_schema: schema });
+    if (result.status === 'error' || !result.output) return {};
+    const output = result.output;
+    return {
+      company: output['Insurance Company'] || '',
+      memberId: output['Member ID'] || '',
+      groupNumber: output['Group Number'] || '',
+      planType: output['Plan Type'] || '',
+    };
+  } catch {
+    return {};
+  }
+}
+
 export default function InsuranceVault() {
   const [cards, setCards] = useState(() => getCards());
   const [uploading, setUploading] = useState(false);
+  const [scanning, setScanning] = useState(false);
   const [label, setLabel] = useState('');
 
   const handleFile = async (e) => {
@@ -21,7 +50,19 @@ export default function InsuranceVault() {
     setUploading(true);
     try {
       const { file_url } = await base44.integrations.Core.UploadFile({ file });
-      const newCard = { id: Date.now(), label: label.trim() || 'Insurance Card', url: file_url };
+      setUploading(false);
+      setScanning(true);
+      const extracted = await extractCardDetails(file_url);
+      setScanning(false);
+
+      const newCard = {
+        id: Date.now(),
+        label: label.trim() || extracted.company || 'Insurance Card',
+        url: file_url,
+        memberId: extracted.memberId || '',
+        groupNumber: extracted.groupNumber || '',
+        planType: extracted.planType || '',
+      };
       const next = [...cards, newCard];
       setCards(next);
       localStorage.setItem(STORAGE_KEY, JSON.stringify(next));
@@ -30,6 +71,7 @@ export default function InsuranceVault() {
       alert('Upload failed. Please try again.');
     } finally {
       setUploading(false);
+      setScanning(false);
     }
   };
 
@@ -62,10 +104,19 @@ export default function InsuranceVault() {
             placeholder="Label (e.g. Blue Cross, Medicare)"
             className="w-full px-4 py-3 rounded-xl border border-gray-200 dark:border-gray-600 bg-gray-50 dark:bg-gray-700 text-gray-900 dark:text-white text-sm focus:outline-none focus:ring-2 focus:ring-blue-500"
           />
-          <label className={`flex items-center justify-center gap-2 w-full py-3 rounded-xl font-medium text-sm cursor-pointer transition-colors ${uploading ? 'bg-gray-100 text-gray-400' : 'bg-blue-600 hover:bg-blue-700 text-white'}`}>
-            {uploading ? <><Loader2 className="w-4 h-4 animate-spin" /> Uploading...</> : <><Plus className="w-4 h-4" /> Take Photo / Upload Card</>}
-            <input type="file" accept="image/*" capture="environment" className="hidden" onChange={handleFile} disabled={uploading} />
+          <label className={`flex items-center justify-center gap-2 w-full py-3 rounded-xl font-medium text-sm cursor-pointer transition-colors ${(uploading || scanning) ? 'bg-gray-100 text-gray-400' : 'bg-blue-600 hover:bg-blue-700 text-white'}`}>
+            {uploading ? (
+              <><Loader2 className="w-4 h-4 animate-spin" /> Uploading...</>
+            ) : scanning ? (
+              <><ScanLine className="w-4 h-4 animate-pulse" /> Reading card details...</>
+            ) : (
+              <><Plus className="w-4 h-4" /> Take Photo / Upload Card</>
+            )}
+            <input type="file" accept="image/*" capture="environment" className="hidden" onChange={handleFile} disabled={uploading || scanning} />
           </label>
+          <p className="text-xs text-gray-400 dark:text-gray-500 text-center">
+            We'll automatically try to read your member ID and group number from the photo.
+          </p>
         </div>
 
         {/* Cards list */}
@@ -88,6 +139,25 @@ export default function InsuranceVault() {
                     <Trash2 className="w-4 h-4" />
                   </button>
                 </div>
+                {(card.memberId || card.groupNumber || card.planType) && (
+                  <div className="px-4 pb-4 flex flex-wrap gap-2">
+                    {card.memberId && (
+                      <span className="text-xs font-medium bg-blue-50 dark:bg-blue-900/30 text-blue-700 dark:text-blue-300 px-2.5 py-1 rounded-full">
+                        Member ID: {card.memberId}
+                      </span>
+                    )}
+                    {card.groupNumber && (
+                      <span className="text-xs font-medium bg-blue-50 dark:bg-blue-900/30 text-blue-700 dark:text-blue-300 px-2.5 py-1 rounded-full">
+                        Group: {card.groupNumber}
+                      </span>
+                    )}
+                    {card.planType && (
+                      <span className="text-xs font-medium bg-blue-50 dark:bg-blue-900/30 text-blue-700 dark:text-blue-300 px-2.5 py-1 rounded-full">
+                        {card.planType}
+                      </span>
+                    )}
+                  </div>
+                )}
               </div>
             ))}
           </div>

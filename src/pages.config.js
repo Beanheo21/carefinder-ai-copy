@@ -66,6 +66,7 @@ const SavedHospitals     = lazy(() => import('./pages/SavedHospitals'));
 const InsuranceVault     = lazy(() => import('./pages/InsuranceVault'));
 const EmergencyProfile   = lazy(() => import('./pages/EmergencyProfile'));
 const CallGuide          = lazy(() => import('./pages/CallGuide'));
+const TextTo911          = lazy(() => import('./pages/TextTo911'));
 
 export const PAGES = {
     "About": About,
@@ -84,6 +85,7 @@ export const PAGES = {
     "InsuranceVault": InsuranceVault,
     "EmergencyProfile": EmergencyProfile,
     "CallGuide": CallGuide,
+    "TextTo911": TextTo911,
 }
 
 export const pagesConfig = {

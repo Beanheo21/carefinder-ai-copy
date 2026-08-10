@@ -1,11 +1,11 @@
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { useQuery } from '@tanstack/react-query';
 import { base44 } from '@/api/base44Client';
 import { Button } from '@/components/ui/button';
 import {
   AlertTriangle, Phone, XCircle,
   CheckCircle, ArrowLeft, Loader2, Play, WifiOff, Wifi,
-  Shield, ChevronRight, LifeBuoy,
+  Shield, ChevronRight, LifeBuoy, GraduationCap,
 } from 'lucide-react';
 import DisclaimerBanner from '@/components/shared/DisclaimerBanner';
 import HospitalCard from '@/components/shared/HospitalCard';
@@ -13,6 +13,7 @@ import { getLocalizedGuides, ICON_MAP } from '@/data/firstAidGuides';
 import { useFirstAidCache } from '@/hooks/useFirstAidCache';
 import GuidedFlowPlayer from '@/components/emergency/GuidedFlowPlayer';
 import SOSShare from '@/components/emergency/SOSShare';
+import NearbyAEDs from '@/components/emergency/NearbyAEDs';
 import { Link } from 'react-router-dom';
 import { createPageUrl } from '@/utils';
 import { useLanguage } from '@/lib/LanguageContext';
@@ -20,10 +21,26 @@ import { useLanguage } from '@/lib/LanguageContext';
 export default function Emergency() {
   const [selectedInjury, setSelectedInjury] = useState(null);
   const [guidedMode, setGuidedMode] = useState(false);
+  const [practiceMode, setPracticeMode] = useState(false);
   const [showSOS, setShowSOS] = useState(false);
   const { cached, isOnline } = useFirstAidCache();
   const { language, t } = useLanguage();
   const guides = getLocalizedGuides(language);
+
+  // Deep-link support: a URL like /Emergency?sos=1 opens straight to the SOS
+  // share flow. Meant to be wired up to an iOS Shortcut with a Siri phrase
+  // (e.g. "Hey Siri, Send SOS") via Shortcuts' "Open URLs" action — no native
+  // app or code on our side can register the Siri phrase itself, but any
+  // shortcut that opens this URL gets triggered by voice for free.
+  useEffect(() => {
+    const params = new URLSearchParams(window.location.search);
+    if (params.get('sos') === '1') {
+      setShowSOS(true);
+      params.delete('sos');
+      const rest = params.toString();
+      window.history.replaceState({}, '', `${window.location.pathname}${rest ? `?${rest}` : ''}`);
+    }
+  }, []);
 
   const { data: hospitals = [], isLoading } = useQuery({
     queryKey: ['hospitals-emergency'],
@@ -37,8 +54,9 @@ export default function Emergency() {
     return (
       <GuidedFlowPlayer
         guide={injury}
-        onExit={() => setGuidedMode(false)}
-        onComplete={() => setGuidedMode(false)}
+        practiceMode={practiceMode}
+        onExit={() => { setGuidedMode(false); setPracticeMode(false); }}
+        onComplete={() => { setGuidedMode(false); setPracticeMode(false); }}
       />
     );
   }
@@ -109,6 +127,28 @@ export default function Emergency() {
             </div>
             <ChevronRight className="w-5 h-5 text-white/70" />
           </button>
+
+          {/* Practice Mode — CPR only, for building muscle memory with no
+              real-emergency framing (no glowing 911 button, no AED prompt) */}
+          {injury.id === 'cpr' && (
+            <button
+              onClick={() => { setPracticeMode(true); setGuidedMode(true); }}
+              className="w-full bg-card border-2 border-dashed border-amber-300 dark:border-amber-800 hover:border-amber-400 rounded-2xl p-4 flex items-center gap-4 transition-colors mb-6"
+            >
+              <div className="w-10 h-10 bg-amber-100 dark:bg-amber-900/30 rounded-full flex items-center justify-center flex-shrink-0">
+                <GraduationCap className="w-5 h-5 text-amber-600 dark:text-amber-400" />
+              </div>
+              <div className="text-left flex-1">
+                <div className="font-bold text-foreground">Practice Mode</div>
+                <div className="text-muted-foreground text-sm">Build muscle memory — no pressure, no real 911 button</div>
+              </div>
+              <ChevronRight className="w-5 h-5 text-muted-foreground" />
+            </button>
+          )}
+
+          {/* AED locator — CPR-specific, since minutes-to-defibrillation is the
+              single biggest survival factor in cardiac arrest */}
+          {injury.id === 'cpr' && <NearbyAEDs />}
 
           {/* When to call 911 */}
           <div className="bg-red-600 text-white rounded-2xl p-6 mb-6">
