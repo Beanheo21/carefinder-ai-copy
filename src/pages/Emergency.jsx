@@ -24,6 +24,7 @@ const SEARCH_SYNONYMS = {
   heatstroke: ['heat exhaustion', 'overheating', 'heat'],
 };
 import DisclaimerBanner from '@/components/shared/DisclaimerBanner';
+import PageHero from '@/components/shared/PageHero';
 import HospitalCard from '@/components/shared/HospitalCard';
 import { getLocalizedGuides, ICON_MAP } from '@/data/firstAidGuides';
 import { useFirstAidCache } from '@/hooks/useFirstAidCache';
@@ -254,26 +255,18 @@ export default function Emergency() {
 
   return (
     <div className="min-h-screen bg-background">
-      <div className="max-w-4xl mx-auto px-6 py-12">
-        <div className="text-center mb-10">
-          <div className="inline-flex items-center justify-center w-16 h-16 bg-red-100 rounded-2xl mb-6">
-            <AlertTriangle className="w-8 h-8 text-red-600" />
-          </div>
-          <h1 className="text-4xl font-bold text-foreground mb-4">{t('emergency_title')}</h1>
-          <p className="text-xl text-muted-foreground max-w-2xl mx-auto">
-            {t('emergency_subtitle')}
-          </p>
-          {/* Offline status indicator */}
-          <div className={`inline-flex items-center gap-1.5 text-xs font-medium px-3 py-1.5 rounded-full mt-4 ${
-            isOnline
-              ? 'text-green-600 bg-green-50'
-              : 'text-amber-600 bg-amber-50'
-          }`}>
-            {isOnline ? <Wifi className="w-3 h-3" /> : <WifiOff className="w-3 h-3" />}
-            {isOnline ? t('emergency_online') : t('emergency_offline')}
-          </div>
+      <PageHero
+        icon={AlertTriangle}
+        tone="emergency"
+        title={t('emergency_title')}
+        subtitle={t('emergency_subtitle')}
+      >
+        <div className="inline-flex items-center gap-1.5 text-xs font-medium px-3 py-1.5 rounded-full bg-white/15 text-white ring-1 ring-white/20">
+          {isOnline ? <Wifi className="w-3 h-3" /> : <WifiOff className="w-3 h-3" />}
+          {isOnline ? t('emergency_online') : t('emergency_offline')}
         </div>
-
+      </PageHero>
+      <div className="max-w-4xl mx-auto px-6 py-10">
         {/* Emergency Profile quick access */}
         <Link
           to={createPageUrl('EmergencyProfile')}
