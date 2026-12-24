@@ -1,6 +1,5 @@
 import { useState, useMemo } from 'react';
-import { useQuery } from '@tanstack/react-query';
-import { base44 } from '@/api/base44Client';
+import { useHospitals } from '@/hooks/useHospitals';
 import { Button } from '@/components/ui/button';
 import { 
   Heart, Stethoscope, Brain, AlertTriangle, 
@@ -51,10 +50,7 @@ export default function FindCare() {
   });
   const [showResults, setShowResults] = useState(false);
 
-  const { data: hospitals = [], isLoading, isError, refetch } = useQuery({
-    queryKey: ['hospitals'],
-    queryFn: () => base44.entities.Hospital.list(),
-  });
+  const { data: hospitals = [], isLoading, isError, refetch } = useHospitals();
 
   const filteredHospitals = useMemo(() => {
     let filtered = hospitals.filter(h => h.latitude && h.longitude);

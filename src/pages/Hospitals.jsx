@@ -1,6 +1,6 @@
 import { useState, useCallback, useMemo } from 'react';
-import { useQuery, useQueryClient } from '@tanstack/react-query';
-import { base44 } from '@/api/base44Client';
+import { useQueryClient } from '@tanstack/react-query';
+import { useHospitals, HOSPITALS_QUERY_KEY } from '@/hooks/useHospitals';
 import { Input } from '@/components/ui/input';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
@@ -47,13 +47,10 @@ export default function Hospitals() {
 
   const queryClient = useQueryClient();
 
-  const { data: hospitals = [], isLoading, isError, refetch } = useQuery({
-    queryKey: ['hospitals'],
-    queryFn: () => base44.entities.Hospital.list(),
-  });
+  const { data: hospitals = [], isLoading, isError, refetch } = useHospitals();
 
   const handleRefresh = useCallback(async () => {
-    await queryClient.invalidateQueries({ queryKey: ['hospitals'] });
+    await queryClient.invalidateQueries({ queryKey: HOSPITALS_QUERY_KEY });
   }, [queryClient]);
 
   const toggleQuickFilter = (id) => {

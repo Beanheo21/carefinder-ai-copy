@@ -1,8 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { createPageUrl } from '@/utils';
-import { base44 } from '@/api/base44Client';
-import { useQuery } from '@tanstack/react-query';
+import { useHospitals } from '@/hooks/useHospitals';
 import { Loader2, MapPin, Navigation, List, Map as MapIcon } from 'lucide-react';
 import HospitalResultCard from '@/components/HospitalResultCard';
 import MobileHeader from '@/components/MobileHeader';
@@ -37,10 +36,7 @@ export default function Results() {
   // data existed on the server. Defaulting via destructuring instead (like
   // Hospitals.jsx and FindCare.jsx already do correctly) doesn't fool the
   // staleness tracking, so the real fetch always actually runs.
-  const { data: hospitals = [], isLoading, isError, refetch } = useQuery({
-    queryKey: ['hospitals'],
-    queryFn: () => base44.entities.Hospital.list(),
-  });
+  const { data: hospitals = [], isLoading, isError, refetch } = useHospitals();
 
   const [sortedHospitals, setSortedHospitals] = useState([]);
   const [view, setView] = useState('list');

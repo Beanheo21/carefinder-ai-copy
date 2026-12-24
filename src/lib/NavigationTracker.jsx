@@ -5,6 +5,7 @@ import { base44 } from '@/api/base44Client';
 import { pagesConfig } from '@/pages.config';
 import { pushPath, popPath, resetPath } from './navHistory';
 import { queryClientInstance } from './query-client';
+import { fetchHospitals, HOSPITALS_QUERY_KEY } from '@/hooks/useHospitals';
 
 export default function NavigationTracker() {
     const location = useLocation();
@@ -48,8 +49,8 @@ export default function NavigationTracker() {
         if (isCellular) return;
 
         queryClientInstance.prefetchQuery({
-            queryKey: ['hospitals'],
-            queryFn: () => base44.entities.Hospital.list(),
+            queryKey: HOSPITALS_QUERY_KEY,
+            queryFn: fetchHospitals,
             staleTime: 5 * 60 * 1000,
         });
         // Reviews are unbounded — skip aggressive prefetch; let per-hospital

@@ -5,9 +5,9 @@ module.exports = {
   theme: {
   	extend: {
   		fontFamily: {
-  			heading: ['Inter', 'sans-serif'],
-  			body: ['Inter', 'sans-serif'],
-  			display: ['Inter', 'sans-serif'],
+  			heading: ['Fraunces', 'Georgia', 'serif'],
+  			display: ['Fraunces', 'Georgia', 'serif'],
+  			body: ['Inter', 'system-ui', 'sans-serif'],
   		},
   		borderRadius: {
   			lg: 'var(--radius)',
