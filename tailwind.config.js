@@ -5,8 +5,8 @@ module.exports = {
   theme: {
   	extend: {
   		fontFamily: {
-  			heading: ['Fraunces', 'Georgia', 'serif'],
-  			display: ['Fraunces', 'Georgia', 'serif'],
+  			heading: ['Space Grotesk', 'system-ui', 'sans-serif'],
+  			display: ['Space Grotesk', 'system-ui', 'sans-serif'],
   			body: ['Inter', 'system-ui', 'sans-serif'],
   		},
   		borderRadius: {
