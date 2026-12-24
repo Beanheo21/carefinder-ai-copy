@@ -1,58 +1,38 @@
 /**
- * "Wayfinding" ambient background — a quiet, editorial contour/route motif that
- * echoes Novitae's logo (a network of waypoints) and the app's job: finding a
- * path to care. Pure inline SVG, so it's free perf-wise and crisp at any size.
- * Purely decorative: absolutely positioned, pointer-events-none, aria-hidden.
+ * Vibrant gradient-glow backdrop for hero/marketing sections — modern, energetic,
+ * and theme-aware. Pure CSS, decorative only (pointer-events-none, aria-hidden).
  *
- * `tone` tints the motif: 'blue' (primary), 'teal' (accent), or 'slate'.
+ * `tone`: 'blue' (brand), 'warm' (red/amber for emergency surfaces), 'slate'.
  */
 export default function AmbientBackground({ tone = 'blue' }) {
-  const stroke =
-    tone === 'teal'
-      ? 'hsl(var(--accent))'
+  const glows =
+    tone === 'warm'
+      ? ['hsl(0 84% 60% / 0.28)', 'hsl(28 92% 55% / 0.22)']
       : tone === 'slate'
-      ? 'hsl(var(--muted-foreground))'
-      : 'hsl(var(--primary))';
+      ? ['hsl(222 89% 60% / 0.22)', 'hsl(189 94% 50% / 0.16)']
+      : ['hsl(222 89% 60% / 0.30)', 'hsl(189 94% 50% / 0.26)'];
 
   return (
-    <div
-      className="absolute inset-0 overflow-hidden pointer-events-none select-none"
-      aria-hidden="true"
-    >
-      {/* Soft wash so the hero text always stays legible over the motif */}
+    <div className="absolute inset-0 overflow-hidden pointer-events-none select-none" aria-hidden="true">
+      {/* Vibrant color glows */}
       <div
-        className="absolute inset-0"
+        className="absolute -top-32 -left-24 w-[32rem] h-[32rem] rounded-full blur-3xl ambient-float-slow"
+        style={{ background: `radial-gradient(circle, ${glows[0]}, transparent 70%)` }}
+      />
+      <div
+        className="absolute -top-16 right-[-8rem] w-[28rem] h-[28rem] rounded-full blur-3xl ambient-float-slower"
+        style={{ background: `radial-gradient(circle, ${glows[1]}, transparent 70%)` }}
+      />
+      {/* Fine dotted grid for a modern, techy texture */}
+      <div
+        className="absolute inset-0 opacity-[0.18]"
         style={{
-          background:
-            'radial-gradient(120% 80% at 50% -10%, hsl(var(--primary) / 0.06), transparent 60%)',
+          backgroundImage: 'radial-gradient(hsl(var(--primary) / 0.5) 1px, transparent 1px)',
+          backgroundSize: '22px 22px',
+          maskImage: 'radial-gradient(130% 90% at 50% 0%, black, transparent 72%)',
+          WebkitMaskImage: 'radial-gradient(130% 90% at 50% 0%, black, transparent 72%)',
         }}
       />
-      <svg
-        className="absolute inset-0 h-full w-full"
-        viewBox="0 0 1200 600"
-        fill="none"
-        preserveAspectRatio="xMidYMid slice"
-      >
-        <g stroke={stroke} strokeWidth="1" fill="none" opacity="0.14">
-          {/* Flowing contour lines — like a topographic map of routes */}
-          <path d="M-50 140 C 220 60, 420 230, 700 150 S 1150 70, 1300 180" />
-          <path d="M-50 210 C 220 130, 420 300, 700 220 S 1150 140, 1300 250" />
-          <path d="M-50 300 C 240 210, 460 390, 720 300 S 1150 220, 1300 330" />
-          <path d="M-50 400 C 260 320, 480 500, 760 400 S 1160 320, 1300 430" />
-          <path d="M-50 500 C 260 430, 500 600, 780 500 S 1160 430, 1300 540" />
-        </g>
-        {/* A few waypoint nodes sitting on the routes */}
-        <g fill={stroke} opacity="0.5">
-          <circle cx="220" cy="131" r="3.5" />
-          <circle cx="700" cy="220" r="3.5" />
-          <circle cx="760" cy="400" r="3.5" />
-          <circle cx="480" cy="296" r="3.5" />
-        </g>
-        <g stroke={stroke} strokeWidth="1" opacity="0.28">
-          <circle cx="220" cy="131" r="10" fill="none" />
-          <circle cx="760" cy="400" r="10" fill="none" />
-        </g>
-      </svg>
     </div>
   );
 }
