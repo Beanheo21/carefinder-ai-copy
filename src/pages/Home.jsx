@@ -3,47 +3,51 @@ import { Link, useNavigate } from 'react-router-dom';
 import { createPageUrl } from '@/utils';
 import { Button } from '@/components/ui/button';
 import { motion } from 'framer-motion';
-import { Compass, MapPin, AlertCircle, Phone, ArrowRight, HeartPulse, Navigation, Activity } from 'lucide-react';
+import {
+  Compass, MapPin, AlertCircle, Phone, ArrowRight, HeartPulse,
+  Navigation, Activity, ShieldCheck, Zap, WifiOff, ListChecks,
+} from 'lucide-react';
 import DisclaimerBanner from '@/components/shared/DisclaimerBanner';
 import LocationSearch from '@/components/LocationSearch';
-import AmbientBackground from '@/components/shared/AmbientBackground';
 
 function PhoneMockup() {
   return (
-    <div className="relative mx-auto w-[260px]">
-      {/* floating accent pills for energy */}
-      <div className="absolute -left-6 top-24 z-10 hidden sm:flex items-center gap-1.5 rounded-full bg-white px-3 py-1.5 shadow-lg shadow-primary/10 ring-1 ring-black/5">
-        <span className="h-2 w-2 rounded-full bg-accent animate-pulse" />
-        <span className="text-xs font-semibold text-foreground">2.1 mi away</span>
+    <div className="relative mx-auto w-[270px]">
+      {/* glow behind device */}
+      <div className="absolute inset-0 -z-10 translate-y-6 scale-95 rounded-[3rem] bg-gradient-to-br from-blue-500 to-cyan-400 blur-3xl opacity-40" />
+
+      <div className="absolute -left-7 top-28 z-10 flex items-center gap-1.5 rounded-full bg-white px-3 py-1.5 shadow-xl ring-1 ring-black/5">
+        <span className="h-2 w-2 rounded-full bg-cyan-500 animate-pulse" />
+        <span className="text-xs font-semibold text-slate-900">2.1 mi away</span>
       </div>
-      <div className="absolute -right-5 bottom-28 z-10 hidden sm:flex items-center gap-1.5 rounded-full bg-white px-3 py-1.5 shadow-lg shadow-primary/10 ring-1 ring-black/5">
-        <Activity className="h-3.5 w-3.5 text-primary" />
-        <span className="text-xs font-semibold text-foreground">Open now</span>
+      <div className="absolute -right-6 bottom-32 z-10 flex items-center gap-1.5 rounded-full bg-white px-3 py-1.5 shadow-xl ring-1 ring-black/5">
+        <Activity className="h-3.5 w-3.5 text-blue-600" />
+        <span className="text-xs font-semibold text-slate-900">Open now</span>
       </div>
 
-      <div className="rounded-[2.4rem] bg-foreground p-2.5 shadow-2xl shadow-primary/25">
-        <div className="overflow-hidden rounded-[2rem] bg-background">
-          <div className="bg-gradient-to-br from-primary to-accent px-5 pb-8 pt-6 text-white">
-            <p className="text-xs/5 font-medium text-white/80">Care near you</p>
-            <p className="text-lg font-heading font-semibold">3 facilities found</p>
+      <div className="rounded-[2.6rem] bg-slate-900 p-2.5 shadow-2xl ring-1 ring-white/10">
+        <div className="overflow-hidden rounded-[2.1rem] bg-white">
+          <div className="bg-gradient-to-br from-blue-600 to-cyan-500 px-5 pb-9 pt-7 text-white">
+            <p className="text-xs font-medium text-white/80">Care near you</p>
+            <p className="text-xl font-heading font-bold">3 facilities found</p>
           </div>
-          <div className="-mt-4 space-y-2.5 px-3 pb-4">
+          <div className="-mt-5 space-y-2.5 px-3 pb-4">
             {[
               { n: 'Paoli Hospital · ER', d: '2.1 mi · Open', c: '#ef4444' },
               { n: 'AFC Urgent Care', d: '0.9 mi · Short wait', c: '#06b6d4' },
               { n: 'Malvern Clinic', d: '1.4 mi · In-network', c: '#2563eb' },
             ].map((h) => (
-              <div key={h.n} className="flex items-center gap-3 rounded-2xl bg-card px-3 py-2.5 shadow-sm ring-1 ring-black/5">
+              <div key={h.n} className="flex items-center gap-3 rounded-2xl bg-white px-3 py-2.5 shadow-sm ring-1 ring-black/5">
                 <span className="h-9 w-9 flex-shrink-0 rounded-xl flex items-center justify-center" style={{ backgroundColor: `${h.c}22` }}>
                   <span className="h-2.5 w-2.5 rounded-full" style={{ backgroundColor: h.c }} />
                 </span>
                 <div className="min-w-0">
-                  <p className="truncate text-[13px] font-semibold text-foreground">{h.n}</p>
-                  <p className="truncate text-[11px] text-muted-foreground">{h.d}</p>
+                  <p className="truncate text-[13px] font-semibold text-slate-900">{h.n}</p>
+                  <p className="truncate text-[11px] text-slate-500">{h.d}</p>
                 </div>
               </div>
             ))}
-            <div className="mt-1 flex items-center justify-center gap-2 rounded-2xl bg-gradient-to-r from-primary to-accent py-3 text-[13px] font-semibold text-white">
+            <div className="mt-1 flex items-center justify-center gap-2 rounded-2xl bg-gradient-to-r from-blue-600 to-cyan-500 py-3 text-[13px] font-semibold text-white">
               <Navigation className="h-4 w-4" /> Use my location
             </div>
           </div>
@@ -61,80 +65,117 @@ export default function Home() {
     navigate(createPageUrl('Results') + `?lat=${location.latitude}&lng=${location.longitude}`);
   };
 
+  const stats = [
+    { icon: MapPin, label: '5,000+ verified facilities' },
+    { icon: Zap, label: 'Matches in seconds' },
+    { icon: WifiOff, label: 'First aid works offline' },
+  ];
+
+  const steps = [
+    { icon: ListChecks, title: 'Tell us what you need', desc: 'Answer a few quick questions about your situation.' },
+    { icon: Compass, title: 'See the nearest match', desc: 'We rank facilities by distance, services, and wait.' },
+    { icon: Navigation, title: 'Go — with guidance', desc: 'Get directions and first-aid steps for the way there.' },
+  ];
+
   const features = [
-    { to: 'FindCare', icon: Compass, tile: 'from-blue-500 to-indigo-500', title: 'Get recommendations', desc: "Answer a few quick questions and get matched to the right facilities for your situation.", cta: 'Find care' },
-    { to: 'Emergency', icon: AlertCircle, tile: 'from-rose-500 to-red-500', title: 'Emergency guidance', desc: 'Clear first steps while help is on the way — and when to call 911.', cta: 'View guidance' },
-    { to: 'Hospitals', icon: MapPin, tile: 'from-cyan-500 to-teal-500', title: 'Browse facilities', desc: 'Search verified hospitals, urgent cares, and clinics near you.', cta: 'Browse all' },
+    { to: 'FindCare', icon: Compass, tile: 'from-blue-500 to-indigo-500', title: 'Get recommendations', desc: "Matched to the right facilities for your situation.", cta: 'Find care' },
+    { to: 'Emergency', icon: AlertCircle, tile: 'from-rose-500 to-red-500', title: 'Emergency guidance', desc: 'First steps while help is on the way.', cta: 'View guidance' },
+    { to: 'Hospitals', icon: MapPin, tile: 'from-cyan-500 to-teal-500', title: 'Browse facilities', desc: 'Verified hospitals, urgent cares & clinics.', cta: 'Browse all' },
   ];
 
   return (
     <div className="min-h-screen bg-background">
-      {/* Hero */}
-      <section className="relative overflow-hidden">
-        <AmbientBackground tone="blue" />
-        <div className="relative max-w-6xl mx-auto px-6 pt-16 pb-20">
-          <div className="grid lg:grid-cols-2 gap-12 items-center">
+      {/* ===== HERO (dark, dramatic) ===== */}
+      <section className="relative overflow-hidden bg-slate-950">
+        {/* animated color glows */}
+        <div className="pointer-events-none absolute inset-0" aria-hidden="true">
+          <div className="absolute -top-40 -left-32 h-[36rem] w-[36rem] rounded-full blur-3xl ambient-float-slow"
+               style={{ background: 'radial-gradient(circle, rgba(37,99,235,0.55), transparent 70%)' }} />
+          <div className="absolute -top-20 right-[-10rem] h-[34rem] w-[34rem] rounded-full blur-3xl ambient-float-slower"
+               style={{ background: 'radial-gradient(circle, rgba(6,182,212,0.45), transparent 70%)' }} />
+          <div className="absolute bottom-[-12rem] left-1/3 h-[30rem] w-[30rem] rounded-full blur-3xl ambient-float-slow"
+               style={{ background: 'radial-gradient(circle, rgba(139,92,246,0.35), transparent 70%)' }} />
+          <div className="absolute inset-0 opacity-[0.15]"
+               style={{ backgroundImage: 'radial-gradient(rgba(255,255,255,0.6) 1px, transparent 1px)', backgroundSize: '26px 26px',
+                        maskImage: 'radial-gradient(120% 90% at 50% 0%, black, transparent 70%)',
+                        WebkitMaskImage: 'radial-gradient(120% 90% at 50% 0%, black, transparent 70%)' }} />
+        </div>
+
+        <div className="relative max-w-6xl mx-auto px-6 pt-16 pb-24">
+          <div className="grid lg:grid-cols-2 gap-14 items-center">
             <div className="text-center lg:text-left">
+              <motion.div
+                initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.5 }}
+                className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/5 px-4 py-1.5 text-sm text-cyan-200 backdrop-blur mb-6"
+              >
+                <ShieldCheck className="h-4 w-4" /> Your pocket guide to care
+              </motion.div>
+
               <motion.h1
-                initial={{ opacity: 0, y: 16 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
-                className="text-5xl sm:text-6xl text-foreground mb-5"
+                initial={{ opacity: 0, y: 18 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
+                className="text-5xl sm:text-6xl lg:text-[4.2rem] text-white mb-5"
               >
                 Find the right care,{' '}
-                <span className="bg-gradient-to-r from-primary to-accent bg-clip-text text-transparent">faster.</span>
+                <span className="bg-gradient-to-r from-cyan-300 via-blue-400 to-violet-400 bg-clip-text text-transparent">faster.</span>
               </motion.h1>
 
-              <p className="text-lg text-muted-foreground leading-relaxed mb-8 max-w-md mx-auto lg:mx-0">
+              <p className="text-lg text-slate-300 leading-relaxed mb-8 max-w-md mx-auto lg:mx-0">
                 Novitae finds the nearest hospital or clinic for your situation — and walks you
                 through first aid while you get there.
               </p>
 
               {!showLocationSearch ? (
-                <div className="flex flex-col sm:flex-row items-center lg:items-start justify-center lg:justify-start gap-3 mb-6">
+                <div className="flex flex-col sm:flex-row items-center lg:items-start justify-center lg:justify-start gap-3 mb-7">
                   <Button
                     size="lg"
                     onClick={() => setShowLocationSearch(true)}
-                    className="h-12 px-7 text-base gap-2 bg-gradient-to-r from-primary to-accent text-white border-0 shadow-lg shadow-primary/30"
+                    className="h-12 px-7 text-base gap-2 bg-gradient-to-r from-blue-600 to-cyan-500 text-white border-0 shadow-lg shadow-cyan-500/30 hover:shadow-cyan-500/50"
                   >
                     <MapPin className="w-5 h-5" />
                     Find care near me
                   </Button>
                   <Link to={createPageUrl('Emergency')}>
-                    <Button size="lg" variant="outline" className="h-12 px-7 text-base gap-2">
+                    <Button size="lg" variant="outline"
+                      className="h-12 px-7 text-base gap-2 border-white/20 bg-white/5 text-white hover:bg-white/10 hover:text-white">
                       <AlertCircle className="w-5 h-5" />
                       Emergency guidance
                     </Button>
                   </Link>
                 </div>
               ) : (
-                <div className="mb-6">
+                <div className="mb-7">
                   <LocationSearch onLocationFound={handleLocationFound} />
                 </div>
               )}
 
-              <div className="max-w-md mx-auto lg:mx-0">
-                <DisclaimerBanner compact />
+              <div className="flex flex-wrap items-center justify-center lg:justify-start gap-x-5 gap-y-2">
+                {stats.map((s) => {
+                  const Icon = s.icon;
+                  return (
+                    <div key={s.label} className="inline-flex items-center gap-1.5 text-sm text-slate-400">
+                      <Icon className="h-4 w-4 text-cyan-400" /> {s.label}
+                    </div>
+                  );
+                })}
               </div>
             </div>
 
             <motion.div
-              initial={{ opacity: 0, scale: 0.92, y: 20 }}
-              animate={{ opacity: 1, scale: 1, y: 0 }}
+              initial={{ opacity: 0, scale: 0.9, y: 24 }} animate={{ opacity: 1, scale: 1, y: 0 }}
               transition={{ duration: 0.7, delay: 0.1, ease: [0.22, 1, 0.36, 1] }}
-              className="hidden lg:block"
             >
               <PhoneMockup />
             </motion.div>
           </div>
         </div>
+        <div className="h-10 bg-gradient-to-b from-transparent to-background" />
       </section>
 
-      {/* Priority actions */}
-      <section className="max-w-5xl mx-auto px-6 -mt-2 grid sm:grid-cols-2 gap-4">
+      {/* ===== Priority actions ===== */}
+      <section className="max-w-5xl mx-auto px-6 -mt-10 relative grid sm:grid-cols-2 gap-4">
         <Link
           to={createPageUrl('EmergencyProfile')}
-          className="group relative overflow-hidden rounded-2xl p-6 flex items-center gap-4 bg-gradient-to-br from-rose-500 to-red-600 text-white shadow-lg shadow-red-500/20"
+          className="group relative overflow-hidden rounded-2xl p-6 flex items-center gap-4 bg-gradient-to-br from-rose-500 to-red-600 text-white shadow-xl shadow-red-500/25"
         >
           <div className="w-12 h-12 rounded-xl bg-white/20 flex items-center justify-center flex-shrink-0">
             <HeartPulse className="w-6 h-6" />
@@ -148,7 +189,7 @@ export default function Home() {
 
         <Link
           to={createPageUrl('CallGuide')}
-          className="group rounded-2xl p-6 flex items-center gap-4 bg-card border border-border shadow-sm transition-all hover:shadow-lg hover:shadow-primary/10 hover:-translate-y-0.5"
+          className="group rounded-2xl p-6 flex items-center gap-4 bg-card border border-border shadow-lg transition-all hover:shadow-xl hover:shadow-primary/10 hover:-translate-y-0.5"
         >
           <div className="w-12 h-12 rounded-xl bg-primary/10 flex items-center justify-center flex-shrink-0">
             <Phone className="w-6 h-6 text-primary" />
@@ -161,8 +202,35 @@ export default function Home() {
         </Link>
       </section>
 
-      {/* Features */}
-      <section className="max-w-5xl mx-auto px-6 py-16">
+      {/* ===== Disclaimer ===== */}
+      <section className="max-w-3xl mx-auto px-6 pt-10">
+        <DisclaimerBanner compact />
+      </section>
+
+      {/* ===== How it works ===== */}
+      <section className="max-w-5xl mx-auto px-6 py-14">
+        <h2 className="text-2xl sm:text-3xl text-center text-foreground mb-10">Care in three steps</h2>
+        <div className="grid sm:grid-cols-3 gap-5">
+          {steps.map((s, i) => {
+            const Icon = s.icon;
+            return (
+              <div key={s.title} className="relative rounded-2xl bg-card border border-border p-6 shadow-sm">
+                <div className="flex items-center justify-between mb-4">
+                  <div className="w-11 h-11 rounded-xl bg-gradient-to-br from-blue-600 to-cyan-500 flex items-center justify-center shadow-md">
+                    <Icon className="w-5 h-5 text-white" />
+                  </div>
+                  <span className="text-4xl font-heading font-bold text-muted/70 leading-none">{i + 1}</span>
+                </div>
+                <h3 className="text-lg text-foreground mb-1">{s.title}</h3>
+                <p className="text-sm text-muted-foreground leading-relaxed">{s.desc}</p>
+              </div>
+            );
+          })}
+        </div>
+      </section>
+
+      {/* ===== Explore ===== */}
+      <section className="max-w-5xl mx-auto px-6 pb-16">
         <div className="grid sm:grid-cols-3 gap-5">
           {features.map((f) => {
             const Icon = f.icon;
@@ -187,21 +255,31 @@ export default function Home() {
         </div>
       </section>
 
-      {/* Trust / CTA */}
+      {/* ===== CTA ===== */}
       <section className="max-w-5xl mx-auto px-6 pb-20">
-        <div className="relative overflow-hidden rounded-3xl bg-gradient-to-br from-primary via-primary to-accent px-8 py-14 sm:px-14 text-center text-white">
-          <AmbientBackground tone="slate" />
+        <div className="relative overflow-hidden rounded-3xl bg-slate-950 px-8 py-14 sm:px-14 text-center">
+          <div className="pointer-events-none absolute inset-0" aria-hidden="true">
+            <div className="absolute -top-24 left-1/4 h-80 w-80 rounded-full blur-3xl" style={{ background: 'radial-gradient(circle, rgba(37,99,235,0.5), transparent 70%)' }} />
+            <div className="absolute -bottom-24 right-1/4 h-80 w-80 rounded-full blur-3xl" style={{ background: 'radial-gradient(circle, rgba(6,182,212,0.4), transparent 70%)' }} />
+          </div>
           <div className="relative max-w-xl mx-auto">
             <h2 className="text-3xl sm:text-4xl mb-4 text-white">Care access, made simple</h2>
-            <p className="text-white/85 leading-relaxed mb-10">
-              Built by a student who wanted a faster, calmer way to reach the right care — and to
-              know what to do in the moments before you get there.
+            <p className="text-slate-300 leading-relaxed mb-8">
+              Built by a student who wanted a faster, calmer way to reach the right care —
+              and to know what to do before you get there.
             </p>
-            <div className="flex flex-wrap items-center justify-center gap-x-10 gap-y-6">
+            <Button
+              size="lg"
+              onClick={() => navigate(createPageUrl('FindCare'))}
+              className="h-12 px-8 text-base gap-2 bg-gradient-to-r from-blue-600 to-cyan-500 text-white border-0 shadow-lg shadow-cyan-500/30"
+            >
+              Find care now <ArrowRight className="w-5 h-5" />
+            </Button>
+            <div className="mt-10 flex flex-wrap items-center justify-center gap-x-10 gap-y-6">
               {[['Free', 'Always'], ['Offline', 'First aid ready'], ['Verified', 'Facility data']].map(([big, small]) => (
                 <div key={big} className="text-center">
                   <div className="text-3xl font-heading font-bold text-white">{big}</div>
-                  <div className="text-sm text-white/70">{small}</div>
+                  <div className="text-sm text-slate-400">{small}</div>
                 </div>
               ))}
             </div>
