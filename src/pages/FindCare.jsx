@@ -1,5 +1,5 @@
 import { useState, useMemo } from 'react';
-import { useHospitals } from '@/hooks/useHospitals';
+import { useHospitalsNear } from '@/hooks/useHospitals';
 import { Button } from '@/components/ui/button';
 import { 
   Heart, Stethoscope, Brain, AlertTriangle, 
@@ -50,7 +50,7 @@ export default function FindCare() {
   });
   const [showResults, setShowResults] = useState(false);
 
-  const { data: hospitals = [], isLoading, isError, refetch } = useHospitals();
+  const { data: hospitals = [], isLoading, isError, refetch } = useHospitalsNear(selections.location);
 
   const filteredHospitals = useMemo(() => {
     let filtered = hospitals.filter(h => h.latitude && h.longitude);
