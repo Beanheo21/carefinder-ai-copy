@@ -135,16 +135,16 @@ export default function FindCare() {
     return (
       <>
         <MobileHeader title="Your Recommendations" />
-        <div className="min-h-screen bg-gradient-to-b from-slate-50 to-white">
+        <div className="min-h-screen bg-background">
         <div className="max-w-4xl mx-auto px-6 py-12">
 
           <EmergencyBanner />
 
           <div className="mt-8 mb-6">
-            <h1 className="text-3xl font-bold text-gray-900 mb-2">
+            <h1 className="text-3xl font-bold text-foreground mb-2">
               Your Recommendations
             </h1>
-            <p className="text-gray-700">
+            <p className="text-muted-foreground">
             Based on your needs: {NEED_TYPES.find(n => n.id === selections.needType)?.label} • 
             {URGENCY_LEVELS.find(u => u.id === selections.urgency)?.label}
             {selections.location && ' • Near your location'}
@@ -154,23 +154,23 @@ export default function FindCare() {
           <CareTypeAdvisor needType={selections.needType} urgency={selections.urgency} />
 
           {isError ? (
-            <div className="text-center py-20 bg-white rounded-2xl border border-gray-100">
-              <AlertTriangle className="w-12 h-12 text-gray-300 mx-auto mb-4" />
-              <h3 className="text-xl font-semibold text-gray-900 mb-2">Couldn't load facilities</h3>
-              <p className="text-gray-600 mb-6">Something went wrong loading hospital data. Check your connection and try again.</p>
+            <div className="text-center py-20 bg-card rounded-2xl border border-border">
+              <AlertTriangle className="w-12 h-12 text-muted-foreground/40 mx-auto mb-4" />
+              <h3 className="text-xl font-semibold text-foreground mb-2">Couldn't load facilities</h3>
+              <p className="text-muted-foreground mb-6">Something went wrong loading hospital data. Check your connection and try again.</p>
               <Button variant="outline" onClick={() => refetch()} aria-label="Retry loading facilities" className="gap-2">
                 Try Again
               </Button>
             </div>
           ) : isLoading ? (
             <div className="flex items-center justify-center py-20">
-              <Loader2 className="w-8 h-8 animate-spin text-blue-600" />
+              <Loader2 className="w-8 h-8 animate-spin text-primary" />
             </div>
           ) : filtered.length === 0 ? (
-            <div className="text-center py-20 bg-white rounded-2xl border border-gray-100">
-              <Search className="w-12 h-12 text-gray-300 mx-auto mb-4" />
-              <h3 className="text-xl font-semibold text-gray-900 mb-2">No matches found</h3>
-              <p className="text-gray-600">Try adjusting your preferences or view all facilities.</p>
+            <div className="text-center py-20 bg-card rounded-2xl border border-border">
+              <Search className="w-12 h-12 text-muted-foreground/40 mx-auto mb-4" />
+              <h3 className="text-xl font-semibold text-foreground mb-2">No matches found</h3>
+              <p className="text-muted-foreground">Try adjusting your preferences or view all facilities.</p>
             </div>
           ) : (
             <div className="grid md:grid-cols-2 gap-6">
@@ -206,7 +206,7 @@ export default function FindCare() {
   return (
     <>
       <MobileHeader title="Find Care" />
-      <div className="relative min-h-screen bg-gradient-to-b from-slate-50 to-white overflow-hidden">
+      <div className="relative min-h-screen bg-background overflow-hidden">
       <AmbientBackground tone="blue" />
       <div className="relative max-w-3xl mx-auto px-6 py-12">
         {/* Progress */}
@@ -214,14 +214,14 @@ export default function FindCare() {
           {[1, 2, 3].map(i => (
             <div key={i} className="flex items-center">
               <div className={`w-10 h-10 rounded-full flex items-center justify-center font-medium transition-all ${
-                i < step ? 'bg-blue-600 text-white' :
-                i === step ? 'bg-blue-600 text-white ring-4 ring-blue-100' :
-                'bg-gray-100 text-gray-400'
+                i < step ? 'bg-primary text-white' :
+                i === step ? 'bg-primary text-white ring-4 ring-primary/20' :
+                'bg-muted text-muted-foreground'
               }`}>
                 {i < step ? <CheckCircle className="w-5 h-5" /> : i}
               </div>
               {i < 3 && (
-                <div className={`w-20 h-1 mx-2 rounded ${i < step ? 'bg-blue-600' : 'bg-gray-200'}`} />
+                <div className={`w-20 h-1 mx-2 rounded ${i < step ? 'bg-primary' : 'bg-muted'}`} />
               )}
             </div>
           ))}
@@ -232,10 +232,10 @@ export default function FindCare() {
         <div className="mt-10">
           {step === 1 && (
             <div>
-              <h1 className="text-3xl font-bold text-gray-900 mb-3 text-center">
+              <h1 className="text-3xl font-bold text-foreground mb-3 text-center">
                 What type of care do you need?
               </h1>
-              <p className="text-gray-700 text-center mb-10">
+              <p className="text-muted-foreground text-center mb-10">
                 Select the option that best describes your situation
               </p>
 
@@ -262,17 +262,17 @@ export default function FindCare() {
                       onClick={() => handleSelect('needType', need.id)}
                       aria-pressed={isSelected}
                       aria-label={`Select ${need.label}: ${need.description}`}
-                      className={`p-6 rounded-2xl border-2 text-left transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-2 ${
+                      className={`p-6 rounded-2xl border-2 text-left transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 ${
                         isSelected 
                           ? `${colorStyles[need.color]} ring-4` 
-                          : 'border-gray-200 bg-white active:border-gray-400'
+                          : 'border-border bg-white active:border-primary/40'
                       }`}
                     >
                       <div className={`w-12 h-12 ${iconColors[need.color]} rounded-xl flex items-center justify-center mb-4`}>
                         <Icon className="w-6 h-6 text-white" />
                       </div>
-                      <h3 className="text-lg font-semibold text-gray-900 mb-1">{need.label}</h3>
-                      <p className="text-sm text-gray-600">{need.description}</p>
+                      <h3 className="text-lg font-semibold text-foreground mb-1">{need.label}</h3>
+                      <p className="text-sm text-muted-foreground">{need.description}</p>
                     </button>
                   );
                 })}
@@ -282,10 +282,10 @@ export default function FindCare() {
 
           {step === 2 && (
             <div>
-              <h1 className="text-3xl font-bold text-gray-900 mb-3 text-center">
+              <h1 className="text-3xl font-bold text-foreground mb-3 text-center">
                 How urgent is your need?
               </h1>
-              <p className="text-gray-700 text-center mb-10">
+              <p className="text-muted-foreground text-center mb-10">
                 This helps us prioritize the right facilities
               </p>
 
@@ -304,10 +304,10 @@ export default function FindCare() {
                       onClick={() => handleSelect('urgency', level.id)}
                       aria-pressed={isSelected}
                       aria-label={`Select urgency: ${level.label} — ${level.description}`}
-                      className={`w-full p-6 rounded-2xl border-2 text-left transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-2 ${
+                      className={`w-full p-6 rounded-2xl border-2 text-left transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 ${
                         isSelected 
                           ? `${colorStyles[level.color]} ring-4` 
-                          : 'border-gray-200 bg-white active:border-gray-400'
+                          : 'border-border bg-white active:border-primary/40'
                       }`}
                     >
                       <div className="flex items-center gap-4">
@@ -316,8 +316,8 @@ export default function FindCare() {
                           level.color === 'orange' ? 'text-orange-500' : 'text-blue-500'
                         }`} />
                         <div>
-                          <h3 className="text-lg font-semibold text-gray-900">{level.label}</h3>
-                          <p className="text-sm text-gray-600">{level.description}</p>
+                          <h3 className="text-lg font-semibold text-foreground">{level.label}</h3>
+                          <p className="text-sm text-muted-foreground">{level.description}</p>
                         </div>
                       </div>
                     </button>
@@ -329,10 +329,10 @@ export default function FindCare() {
 
           {step === 3 && (
             <div>
-              <h1 className="text-3xl font-bold text-gray-900 mb-3 text-center">
+              <h1 className="text-3xl font-bold text-foreground mb-3 text-center">
                 Where are you located?
               </h1>
-              <p className="text-gray-700 text-center mb-10">
+              <p className="text-muted-foreground text-center mb-10">
                 We'll find the closest facilities to you
               </p>
 
@@ -360,7 +360,7 @@ export default function FindCare() {
               onClick={handleNext}
               disabled={!canProceed()}
               aria-label={step === 3 ? 'See recommendations' : 'Continue to next step'}
-              className="bg-blue-600 hover:bg-blue-700 gap-2"
+              className="bg-gradient-to-r from-blue-600 to-cyan-500 hover:from-blue-700 hover:to-cyan-600 border-0 gap-2"
             >
               {step === 3 ? 'See Recommendations' : 'Continue'} <ArrowRight className="w-4 h-4" />
             </Button>
