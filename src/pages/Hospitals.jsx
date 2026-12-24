@@ -15,7 +15,7 @@ import PullToRefresh from '@/components/hospitals/PullToRefresh';
 import HospitalCardSkeleton from '@/components/hospitals/HospitalCardSkeleton';
 import HospitalsMap from '@/components/hospitals/HospitalsMap';
 import HospitalCompareModal from '@/components/hospitals/HospitalCompareModal';
-import AmbientBackground from '@/components/shared/AmbientBackground';
+import PageHero from '@/components/shared/PageHero';
 
 const MAX_COMPARE = 3;
 
@@ -175,19 +175,12 @@ export default function Hospitals() {
   return (
     <PullToRefresh onRefresh={handleRefresh}>
       <div className="min-h-screen bg-background">
-      <div className="max-w-6xl mx-auto px-4 sm:px-6 py-8 sm:py-12">
-        {/* Header */}
-        <div className="relative text-center mb-8">
-          <AmbientBackground tone="slate" />
-          <div className="relative inline-flex items-center justify-center w-14 h-14 bg-teal-100 dark:bg-teal-900 rounded-2xl mb-4">
-            <Building2 className="w-7 h-7 text-teal-600 dark:text-teal-400" />
-          </div>
-          <h1 className="relative text-3xl sm:text-4xl font-bold text-foreground mb-3">Hospitals & Clinics</h1>
-          <p className="relative text-lg text-muted-foreground max-w-2xl mx-auto">
-            Browse our verified list of healthcare facilities in your community
-          </p>
-        </div>
-
+      <PageHero
+        icon={Building2}
+        title="Hospitals & Clinics"
+        subtitle="Browse a verified list of healthcare facilities in your community"
+      />
+      <div className="max-w-6xl mx-auto px-4 sm:px-6 py-8">
         {/* Search bar */}
         <div className="flex flex-col sm:flex-row gap-3 mb-4">
           <div className="relative flex-1">
