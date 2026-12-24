@@ -25,6 +25,7 @@ const SEARCH_SYNONYMS = {
 };
 import DisclaimerBanner from '@/components/shared/DisclaimerBanner';
 import PageHero from '@/components/shared/PageHero';
+import { dedupeHospitals } from '@/hooks/useHospitals';
 import HospitalCard from '@/components/shared/HospitalCard';
 import { getLocalizedGuides, ICON_MAP } from '@/data/firstAidGuides';
 import { useFirstAidCache } from '@/hooks/useFirstAidCache';
@@ -72,7 +73,8 @@ export default function Emergency() {
 
   const { data: hospitals = [], isLoading } = useQuery({
     queryKey: ['hospitals-emergency'],
-    queryFn: () => base44.entities.Hospital.filter({ emergency_services: 'Yes' }),
+    queryFn: async () =>
+      dedupeHospitals(await base44.entities.Hospital.filter({ emergency_services: 'Yes' }, '-overall_rating', 500)),
   });
 
   const injury = guides.find(i => i.id === selectedInjury);
