@@ -5,8 +5,24 @@ import { Button } from '@/components/ui/button';
 import {
   AlertTriangle, Phone, XCircle,
   CheckCircle, ArrowLeft, Loader2, Play, WifiOff, Wifi,
-  Shield, ChevronRight, LifeBuoy, GraduationCap,
+  Shield, ChevronRight, LifeBuoy, GraduationCap, Search, X,
 } from 'lucide-react';
+
+// Common lay terms mapped to guide ids, so searching "heart attack" finds
+// Chest Pain, "cut" finds Bleeding, etc.
+const SEARCH_SYNONYMS = {
+  cpr: ['cardiac arrest', 'not breathing', 'no pulse', 'unconscious', 'collapsed'],
+  bleeding: ['cut', 'laceration', 'wound', 'blood'],
+  burn: ['scald', 'scalded', 'fire'],
+  head_injury: ['concussion', 'hit head', 'bump head'],
+  fracture: ['broken', 'break', 'sprain'],
+  chest_pain: ['heart attack', 'cardiac', 'chest tightness'],
+  choking: ['airway', 'cant breathe', 'heimlich'],
+  seizure: ['convulsion', 'epilepsy', 'fit'],
+  eye_injury: ['eye', 'chemical in eye'],
+  allergic_reaction: ['anaphylaxis', 'allergy', 'epipen', 'bee sting'],
+  heatstroke: ['heat exhaustion', 'overheating', 'heat'],
+};
 import DisclaimerBanner from '@/components/shared/DisclaimerBanner';
 import HospitalCard from '@/components/shared/HospitalCard';
 import { getLocalizedGuides, ICON_MAP } from '@/data/firstAidGuides';
@@ -23,9 +39,20 @@ export default function Emergency() {
   const [guidedMode, setGuidedMode] = useState(false);
   const [practiceMode, setPracticeMode] = useState(false);
   const [showSOS, setShowSOS] = useState(false);
+  const [query, setQuery] = useState('');
   const { cached, isOnline } = useFirstAidCache();
   const { language, t } = useLanguage();
   const guides = getLocalizedGuides(language);
+
+  const q = query.trim().toLowerCase();
+  const filteredGuides = q
+    ? guides.filter((g) => {
+        const hay = [g.label, g.id.replace(/_/g, ' '), ...(SEARCH_SYNONYMS[g.id] || [])]
+          .join(' ')
+          .toLowerCase();
+        return hay.includes(q);
+      })
+    : guides;
 
   // Deep-link support: a URL like /Emergency?sos=1 opens straight to the SOS
   // share flow. Meant to be wired up to an iOS Shortcut with a Siri phrase
@@ -292,34 +319,66 @@ export default function Emergency() {
         {showSOS && <SOSShare onClose={() => setShowSOS(false)} />}
 
         <div className="mt-10 mb-8">
-          <h2 className="text-xl font-semibold text-foreground mb-6">{t('emergency_selectType')}</h2>
+          <h2 className="text-xl font-semibold text-foreground mb-4">{t('emergency_selectType')}</h2>
 
-          <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
-            {guides.map(type => {
-              const Icon = ICON_MAP[type.icon] || AlertTriangle;
-              const bgColors = {
-                red: 'bg-red-500',
-                orange: 'bg-orange-500',
-                purple: 'bg-purple-500',
-                blue: 'bg-primary/100',
-                teal: 'bg-teal-500',
-              };
-
-              return (
-                <button
-                  key={type.id}
-                  onClick={() => setSelectedInjury(type.id)}
-                  aria-label={`View first aid guidance for ${type.label}`}
-                  className="bg-card rounded-2xl border border-border p-6 text-left active:border-gray-400 active:shadow-md transition-all group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2"
-                >
-                  <div className={`w-12 h-12 ${bgColors[type.color]} rounded-xl flex items-center justify-center mb-4 transition-transform`}>
-                    <Icon className="w-6 h-6 text-white" />
-                  </div>
-                  <h3 className="text-lg font-semibold text-foreground">{type.label}</h3>
-                </button>
-              );
-            })}
+          {/* Search the type of emergency */}
+          <div className="relative mb-6">
+            <Search className="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-muted-foreground pointer-events-none" />
+            <input
+              type="text"
+              value={query}
+              onChange={(e) => setQuery(e.target.value)}
+              placeholder="Search an emergency — e.g. choking, burn, heart attack"
+              aria-label="Search the type of emergency"
+              className="w-full h-12 rounded-2xl border border-border bg-card pl-11 pr-11 text-base text-foreground placeholder:text-muted-foreground shadow-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:border-primary"
+            />
+            {query && (
+              <button
+                onClick={() => setQuery('')}
+                aria-label="Clear search"
+                className="absolute right-3 top-1/2 -translate-y-1/2 w-7 h-7 rounded-full flex items-center justify-center text-muted-foreground hover:bg-muted"
+              >
+                <X className="w-4 h-4" />
+              </button>
+            )}
           </div>
+
+          {filteredGuides.length === 0 ? (
+            <div className="text-center py-12 bg-card rounded-2xl border border-border">
+              <Search className="w-10 h-10 text-muted-foreground/40 mx-auto mb-3" />
+              <p className="text-foreground font-semibold mb-1">No match for “{query}”</p>
+              <p className="text-sm text-muted-foreground">
+                Try another term — or if this is an emergency, call 911.
+              </p>
+            </div>
+          ) : (
+            <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
+              {filteredGuides.map(type => {
+                const Icon = ICON_MAP[type.icon] || AlertTriangle;
+                const bgColors = {
+                  red: 'bg-red-500',
+                  orange: 'bg-orange-500',
+                  purple: 'bg-purple-500',
+                  blue: 'bg-primary/100',
+                  teal: 'bg-teal-500',
+                };
+
+                return (
+                  <button
+                    key={type.id}
+                    onClick={() => setSelectedInjury(type.id)}
+                    aria-label={`View first aid guidance for ${type.label}`}
+                    className="bg-card rounded-2xl border border-border p-6 text-left hover:border-primary/40 hover:shadow-md active:scale-[0.99] transition-all group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2"
+                  >
+                    <div className={`w-12 h-12 ${bgColors[type.color]} rounded-xl flex items-center justify-center mb-4 transition-transform`}>
+                      <Icon className="w-6 h-6 text-white" />
+                    </div>
+                    <h3 className="text-lg font-semibold text-foreground">{type.label}</h3>
+                  </button>
+                );
+              })}
+            </div>
+          )}
         </div>
 
         <DisclaimerBanner />
