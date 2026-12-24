@@ -19,8 +19,8 @@ export default function Safety() {
           <div className="inline-flex items-center justify-center w-16 h-16 bg-amber-100 rounded-2xl mb-6">
             <Shield className="w-8 h-8 text-amber-600" />
           </div>
-          <h1 className="text-4xl font-bold text-gray-900 mb-4">Safety & Disclaimer</h1>
-          <p className="text-xl text-gray-600 max-w-2xl mx-auto">
+          <h1 className="text-4xl font-bold text-foreground mb-4">Safety & Disclaimer</h1>
+          <p className="text-xl text-muted-foreground max-w-2xl mx-auto">
             Important information about how to use this app safely
           </p>
         </div>
@@ -47,14 +47,14 @@ export default function Safety() {
         </div>
 
         {/* Main Disclaimer */}
-        <section className="bg-white rounded-2xl border border-gray-200 p-8 mb-8">
+        <section className="bg-white rounded-2xl border border-border p-8 mb-8">
           <div className="flex items-start gap-4 mb-6">
             <div className="p-3 bg-amber-100 rounded-xl">
               <AlertTriangle className="w-6 h-6 text-amber-600" />
             </div>
             <div>
-              <h2 className="text-2xl font-bold text-gray-900 mb-2">Important Disclaimer</h2>
-              <p className="text-gray-600">Please read this carefully before using the app</p>
+              <h2 className="text-2xl font-bold text-foreground mb-2">Important Disclaimer</h2>
+              <p className="text-muted-foreground">Please read this carefully before using the app</p>
             </div>
           </div>
 
@@ -67,7 +67,7 @@ export default function Safety() {
               </p>
             </div>
 
-            <h3 className="text-lg font-semibold text-gray-900 mt-8 mb-4">Key Points:</h3>
+            <h3 className="text-lg font-semibold text-foreground mt-8 mb-4">Key Points:</h3>
             
             <ul className="space-y-4">
               <li className="flex items-start gap-3">
@@ -104,7 +104,7 @@ export default function Safety() {
 
         {/* When to Call 911 */}
         <section className="bg-white rounded-2xl border border-red-200 p-8 mb-8">
-          <h2 className="text-xl font-bold text-gray-900 mb-6 flex items-center gap-3">
+          <h2 className="text-xl font-bold text-foreground mb-6 flex items-center gap-3">
             <Phone className="w-6 h-6 text-red-500" />
             When to Call 911
           </h2>
@@ -124,25 +124,25 @@ export default function Safety() {
             ].map((item, idx) => (
               <div key={idx} className="flex items-start gap-3 p-3 bg-red-50 rounded-lg">
                 <AlertTriangle className="w-5 h-5 text-red-500 flex-shrink-0 mt-0.5" />
-                <span className="text-gray-800">{item}</span>
+                <span className="text-foreground">{item}</span>
               </div>
             ))}
           </div>
         </section>
 
         {/* Data Limitations */}
-        <section className="bg-white rounded-2xl border border-gray-200 p-8 mb-8">
+        <section className="bg-white rounded-2xl border border-border p-8 mb-8">
           <div className="flex items-start gap-4 mb-6">
-            <div className="p-3 bg-blue-100 rounded-xl">
-              <FileText className="w-6 h-6 text-blue-600" />
+            <div className="p-3 bg-primary/10 rounded-xl">
+              <FileText className="w-6 h-6 text-primary" />
             </div>
             <div>
-              <h2 className="text-xl font-bold text-gray-900 mb-2">Data Limitations</h2>
-              <p className="text-gray-600">Understanding our information sources</p>
+              <h2 className="text-xl font-bold text-foreground mb-2">Data Limitations</h2>
+              <p className="text-muted-foreground">Understanding our information sources</p>
             </div>
           </div>
 
-          <ul className="space-y-3 text-gray-700">
+          <ul className="space-y-3 text-muted-foreground">
             <li className="flex items-start gap-3">
               <span className="text-blue-500 mt-1">•</span>
               Healthcare facility information is researched and verified by students
@@ -168,14 +168,14 @@ export default function Safety() {
 
         {/* Acceptance */}
         <section className="bg-gradient-to-br from-slate-100 to-slate-50 rounded-2xl p-8 text-center">
-          <h2 className="text-xl font-bold text-gray-900 mb-4">By Using This App</h2>
-          <p className="text-gray-600 max-w-2xl mx-auto mb-6">
+          <h2 className="text-xl font-bold text-foreground mb-4">By Using This App</h2>
+          <p className="text-muted-foreground max-w-2xl mx-auto mb-6">
             You acknowledge that you have read and understood this disclaimer. You agree that 
             this app provides general information only and is not a substitute for professional 
             medical advice, diagnosis, or treatment.
           </p>
           <Link to={createPageUrl('Home')}>
-            <Button className="bg-blue-600 hover:bg-blue-700">
+            <Button className="bg-gradient-to-r from-blue-600 to-cyan-500 hover:from-blue-700 hover:to-cyan-600 border-0">
               I Understand — Continue to App
             </Button>
           </Link>

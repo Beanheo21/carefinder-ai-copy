@@ -9,7 +9,7 @@ function WaitCell({ hospitalId }) {
 function BoolCell({ value }) {
   return value
     ? <CheckCircle className="w-4 h-4 text-green-600 mx-auto" />
-    : <XCircle className="w-4 h-4 text-gray-300 mx-auto" />;
+    : <XCircle className="w-4 h-4 text-muted-foreground/40 mx-auto" />;
 }
 
 const ROWS = [

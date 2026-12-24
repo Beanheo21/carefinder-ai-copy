@@ -55,11 +55,11 @@ export default function EmergencyProfile() {
   };
 
   return (
-    <div className="min-h-screen bg-gradient-to-b from-slate-50 to-white dark:from-gray-950 dark:to-gray-900">
+    <div className="min-h-screen bg-background dark:from-gray-950 dark:to-gray-900">
       <div className="max-w-2xl mx-auto px-5 py-6">
         {/* Header */}
         <div className="flex items-center justify-between mb-6">
-          <a href="/" className="flex items-center gap-1 text-gray-600 dark:text-gray-300 text-sm font-medium min-h-[44px]">
+          <a href="/" className="flex items-center gap-1 text-muted-foreground dark:text-muted-foreground/40 text-sm font-medium min-h-[44px]">
             <ArrowLeft className="w-5 h-5" /> Home
           </a>
           <div className="flex items-center gap-1.5 text-xs text-green-600 font-medium bg-green-50 dark:bg-green-950/30 px-3 py-1.5 rounded-full">
@@ -75,8 +75,8 @@ export default function EmergencyProfile() {
               <Shield className="w-6 h-6 text-red-600" />
             </div>
             <div>
-              <h1 className="text-2xl font-bold text-gray-900 dark:text-white">Emergency Profile</h1>
-              <p className="text-sm text-gray-500">Instant access — works offline</p>
+              <h1 className="text-2xl font-bold text-foreground dark:text-white">Emergency Profile</h1>
+              <p className="text-sm text-muted-foreground">Instant access — works offline</p>
             </div>
           </div>
           <div className="flex items-center gap-2 text-xs text-amber-600 bg-amber-50 dark:bg-amber-950/30 px-3 py-2 rounded-lg">
@@ -87,11 +87,11 @@ export default function EmergencyProfile() {
 
         {/* Toggle between view and edit */}
         {isComplete && (
-          <div className="flex gap-2 mb-6 bg-gray-100 dark:bg-gray-800 rounded-xl p-1">
+          <div className="flex gap-2 mb-6 bg-muted dark:bg-gray-800 rounded-xl p-1">
             <button
               onClick={() => { pulse(20); setShowEditor(false); }}
               className={`flex-1 py-2.5 rounded-lg font-medium text-sm transition-colors min-h-[44px] ${
-                !showEditor ? 'bg-white dark:bg-gray-700 text-gray-900 dark:text-white shadow-sm' : 'text-gray-500'
+                !showEditor ? 'bg-white dark:bg-gray-700 text-foreground dark:text-white shadow-sm' : 'text-muted-foreground'
               }`}
             >
               Emergency Card
@@ -99,7 +99,7 @@ export default function EmergencyProfile() {
             <button
               onClick={() => { pulse(20); setShowEditor(true); }}
               className={`flex-1 py-2.5 rounded-lg font-medium text-sm transition-colors min-h-[44px] ${
-                showEditor ? 'bg-white dark:bg-gray-700 text-gray-900 dark:text-white shadow-sm' : 'text-gray-500'
+                showEditor ? 'bg-white dark:bg-gray-700 text-foreground dark:text-white shadow-sm' : 'text-muted-foreground'
               }`}
             >
               Edit Info
@@ -126,11 +126,11 @@ export default function EmergencyProfile() {
             {/* Medical photo */}
             {profile.photoUri && (
               <div className="mt-6">
-                <h3 className="text-sm font-semibold text-gray-500 uppercase mb-2">Medical Photo</h3>
+                <h3 className="text-sm font-semibold text-muted-foreground uppercase mb-2">Medical Photo</h3>
                 <img
                   src={profile.photoUri}
                   alt="Medical reference photo"
-                  className="w-full rounded-xl border border-gray-200 dark:border-gray-700"
+                  className="w-full rounded-xl border border-border dark:border-gray-700"
                 />
               </div>
             )}
@@ -148,8 +148,8 @@ export default function EmergencyProfile() {
         {(showEditor || !isComplete) && (
           <div className="space-y-5">
             {/* Personal Info */}
-            <div className="bg-white dark:bg-gray-800 rounded-2xl border border-gray-100 dark:border-gray-700 p-5 space-y-4">
-              <h3 className="font-semibold text-gray-900 dark:text-white">Personal Information</h3>
+            <div className="bg-white dark:bg-gray-800 rounded-2xl border border-border dark:border-gray-700 p-5 space-y-4">
+              <h3 className="font-semibold text-foreground dark:text-white">Personal Information</h3>
               <div>
                 <Label htmlFor="fullName">Full Name</Label>
                 <Input
@@ -178,7 +178,7 @@ export default function EmergencyProfile() {
                       className={`px-4 py-2 rounded-lg text-sm font-medium border-2 transition-colors min-h-[44px] ${
                         profile.bloodType === bt
                           ? 'border-red-500 bg-red-50 text-red-600 dark:bg-red-950/30 dark:text-red-400'
-                          : 'border-gray-200 text-gray-600 hover:border-gray-300 dark:border-gray-600 dark:text-gray-300'
+                          : 'border-border text-muted-foreground hover:border-border dark:border-gray-600 dark:text-muted-foreground/40'
                       }`}
                     >
                       {bt}
@@ -189,8 +189,8 @@ export default function EmergencyProfile() {
             </div>
 
             {/* Medical Info */}
-            <div className="bg-white dark:bg-gray-800 rounded-2xl border border-gray-100 dark:border-gray-700 p-5 space-y-4">
-              <h3 className="font-semibold text-gray-900 dark:text-white">Medical Information</h3>
+            <div className="bg-white dark:bg-gray-800 rounded-2xl border border-border dark:border-gray-700 p-5 space-y-4">
+              <h3 className="font-semibold text-foreground dark:text-white">Medical Information</h3>
               <div>
                 <Label htmlFor="allergies">Allergies</Label>
                 <Textarea
@@ -224,7 +224,7 @@ export default function EmergencyProfile() {
               <div className="flex items-center justify-between py-2">
                 <div>
                   <Label htmlFor="organDonor">Organ Donor</Label>
-                  <p className="text-xs text-gray-400">Displayed on your emergency card</p>
+                  <p className="text-xs text-muted-foreground/60">Displayed on your emergency card</p>
                 </div>
                 <Switch
                   id="organDonor"
@@ -245,9 +245,9 @@ export default function EmergencyProfile() {
             </div>
 
             {/* Emergency Photo */}
-            <div className="bg-white dark:bg-gray-800 rounded-2xl border border-gray-100 dark:border-gray-700 p-5">
-              <h3 className="font-semibold text-gray-900 dark:text-white mb-2">Medical / Injury Photo</h3>
-              <p className="text-sm text-gray-500 mb-3">
+            <div className="bg-white dark:bg-gray-800 rounded-2xl border border-border dark:border-gray-700 p-5">
+              <h3 className="font-semibold text-foreground dark:text-white mb-2">Medical / Injury Photo</h3>
+              <p className="text-sm text-muted-foreground mb-3">
                 Take a photo of an injury, medication list, or medical device to show a responder.
               </p>
               <input
@@ -263,7 +263,7 @@ export default function EmergencyProfile() {
                   <img
                     src={profile.photoUri}
                     alt="Medical reference"
-                    className="w-full rounded-xl border border-gray-200 dark:border-gray-700"
+                    className="w-full rounded-xl border border-border dark:border-gray-700"
                   />
                   <button
                     onClick={() => { pulse(20); updateProfile({ photoUri: '' }); }}
@@ -275,7 +275,7 @@ export default function EmergencyProfile() {
               ) : (
                 <button
                   onClick={() => { pulse(25); fileInputRef.current?.click(); }}
-                  className="w-full flex items-center justify-center gap-2 border-2 border-dashed border-gray-300 dark:border-gray-600 rounded-xl py-8 text-gray-500 hover:border-blue-400 hover:text-blue-500 transition-colors min-h-[48px]"
+                  className="w-full flex items-center justify-center gap-2 border-2 border-dashed border-border dark:border-gray-600 rounded-xl py-8 text-muted-foreground hover:border-blue-400 hover:text-blue-500 transition-colors min-h-[48px]"
                 >
                   <Camera className="w-6 h-6" />
                   <span className="font-medium">Take Photo</span>
@@ -284,16 +284,16 @@ export default function EmergencyProfile() {
             </div>
 
             {/* Emergency Contacts */}
-            <div className="bg-white dark:bg-gray-800 rounded-2xl border border-gray-100 dark:border-gray-700 p-5 space-y-4">
-              <h3 className="font-semibold text-gray-900 dark:text-white">Emergency Contacts</h3>
+            <div className="bg-white dark:bg-gray-800 rounded-2xl border border-border dark:border-gray-700 p-5 space-y-4">
+              <h3 className="font-semibold text-foreground dark:text-white">Emergency Contacts</h3>
               {profile.emergencyContacts.length > 0 && (
                 <div className="space-y-2">
                   {profile.emergencyContacts.map((contact, idx) => (
-                    <div key={idx} className="flex items-center gap-3 bg-gray-50 dark:bg-gray-700/50 rounded-lg p-3">
+                    <div key={idx} className="flex items-center gap-3 bg-muted dark:bg-gray-700/50 rounded-lg p-3">
                       <Phone className="w-4 h-4 text-green-500 flex-shrink-0" />
                       <div className="flex-1 min-w-0">
-                        <div className="font-medium text-gray-900 dark:text-white text-sm">{contact.name}</div>
-                        <div className="text-xs text-gray-400">{contact.relationship} · {contact.phone}</div>
+                        <div className="font-medium text-foreground dark:text-white text-sm">{contact.name}</div>
+                        <div className="text-xs text-muted-foreground/60">{contact.relationship} · {contact.phone}</div>
                       </div>
                       <button
                         onClick={() => { pulse(20); removeContact(idx); }}

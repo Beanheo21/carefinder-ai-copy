@@ -33,7 +33,7 @@ export default function About() {
   return (
     <>
       <MobileHeader title="About" />
-      <div className="bg-gradient-to-b from-slate-50 to-white">
+      <div className="bg-background">
       <div className="max-w-4xl mx-auto px-6 py-16">
         {/* Header */}
         <div className="relative text-center mb-16">
@@ -46,17 +46,17 @@ export default function About() {
           >
             <Heart className="w-8 h-8 text-white" />
           </motion.div>
-          <h1 className="relative text-4xl sm:text-5xl font-bold text-gray-900 mb-4">
+          <h1 className="relative text-4xl sm:text-5xl font-bold text-foreground mb-4">
             About This Project
           </h1>
-          <p className="relative text-xl text-gray-600 max-w-2xl mx-auto leading-relaxed">
+          <p className="relative text-xl text-muted-foreground max-w-2xl mx-auto leading-relaxed">
             A student-built app designed to help our community find the right healthcare faster.
           </p>
         </div>
 
         {/* Mission Section */}
         <motion.section {...fadeUp} className="mb-16">
-          <div className="bg-gradient-to-br from-blue-600 to-teal-600 rounded-3xl p-8 sm:p-10 text-white">
+          <div className="bg-gradient-to-br from-blue-600 to-cyan-500 rounded-3xl p-8 sm:p-10 text-white">
             <div className="flex items-start gap-5">
               <div className="p-3 bg-white/20 rounded-xl">
                 <Target className="w-7 h-7" />
@@ -75,7 +75,7 @@ export default function About() {
 
         {/* What We Do / Don't Do */}
         <motion.section {...fadeUp} className="mb-16">
-          <h2 className="text-2xl font-bold text-gray-900 mb-8 text-center">What This App Does</h2>
+          <h2 className="text-2xl font-bold text-foreground mb-8 text-center">What This App Does</h2>
 
           <div className="grid md:grid-cols-2 gap-6">
             <div className="card-lift bg-white rounded-2xl border border-green-200 p-6">
@@ -83,7 +83,7 @@ export default function About() {
                 <div className="w-12 h-12 bg-green-100 rounded-xl flex items-center justify-center">
                   <CheckCircle className="w-6 h-6 text-green-600" />
                 </div>
-                <h3 className="text-xl font-semibold text-gray-900">What We Do</h3>
+                <h3 className="text-xl font-semibold text-foreground">What We Do</h3>
               </div>
               <ul className="space-y-3">
                 {[
@@ -95,7 +95,7 @@ export default function About() {
                 ].map((item, idx) => (
                   <li key={idx} className="flex items-start gap-3">
                     <CheckCircle className="w-5 h-5 text-green-500 flex-shrink-0 mt-0.5" />
-                    <span className="text-gray-700">{item}</span>
+                    <span className="text-muted-foreground">{item}</span>
                   </li>
                 ))}
               </ul>
@@ -106,7 +106,7 @@ export default function About() {
                 <div className="w-12 h-12 bg-red-100 rounded-xl flex items-center justify-center">
                   <XCircle className="w-6 h-6 text-red-600" />
                 </div>
-                <h3 className="text-xl font-semibold text-gray-900">What We Don't Do</h3>
+                <h3 className="text-xl font-semibold text-foreground">What We Don't Do</h3>
               </div>
               <ul className="space-y-3">
                 {[
@@ -118,7 +118,7 @@ export default function About() {
                 ].map((item, idx) => (
                   <li key={idx} className="flex items-start gap-3">
                     <XCircle className="w-5 h-5 text-red-400 flex-shrink-0 mt-0.5" />
-                    <span className="text-gray-700">{item}</span>
+                    <span className="text-muted-foreground">{item}</span>
                   </li>
                 ))}
               </ul>
@@ -189,15 +189,15 @@ export default function About() {
 
         {/* CTA */}
         <motion.section {...fadeUp} className="text-center mb-16">
-          <div className="inline-flex items-center justify-center w-14 h-14 bg-blue-100 rounded-2xl mb-6">
-            <Lightbulb className="w-7 h-7 text-blue-600" />
+          <div className="inline-flex items-center justify-center w-14 h-14 bg-primary/10 rounded-2xl mb-6">
+            <Lightbulb className="w-7 h-7 text-primary" />
           </div>
-          <h2 className="text-2xl font-bold text-gray-900 mb-4">Have Feedback?</h2>
-          <p className="text-gray-600 mb-6 max-w-lg mx-auto">
+          <h2 className="text-2xl font-bold text-foreground mb-4">Have Feedback?</h2>
+          <p className="text-muted-foreground mb-6 max-w-lg mx-auto">
             Help us improve this app by sharing your experience. Every piece of feedback makes a difference.
           </p>
           <Link to={createPageUrl('Feedback')}>
-            <Button className="bg-blue-600 hover:bg-blue-700 gap-2">
+            <Button className="bg-gradient-to-r from-blue-600 to-cyan-500 hover:from-blue-700 hover:to-cyan-600 border-0 gap-2">
               Share Feedback <ArrowRight className="w-4 h-4" />
             </Button>
           </Link>
@@ -205,21 +205,21 @@ export default function About() {
 
         {/* Contact Us */}
         <motion.section {...fadeUp} className="mb-8">
-          <div className="card-lift bg-white rounded-3xl border border-gray-200 p-8 sm:p-10 shadow-sm">
+          <div className="card-lift bg-white rounded-3xl border border-border p-8 sm:p-10 shadow-sm">
             <div className="flex items-center gap-4 mb-6">
               <div className="w-12 h-12 bg-teal-100 rounded-xl flex items-center justify-center">
                 <Mail className="w-6 h-6 text-teal-600" />
               </div>
               <div>
-                <h2 className="text-2xl font-bold text-gray-900">Contact Us</h2>
-                <p className="text-gray-500 text-sm">We'd love to hear from you</p>
+                <h2 className="text-2xl font-bold text-foreground">Contact Us</h2>
+                <p className="text-muted-foreground text-sm">We'd love to hear from you</p>
               </div>
             </div>
 
             <form onSubmit={handleSubmit} className="space-y-4">
               <div className="grid sm:grid-cols-2 gap-4">
                 <div>
-                  <label className="block text-sm font-medium text-gray-700 mb-1.5">Your Name</label>
+                  <label className="block text-sm font-medium text-muted-foreground mb-1.5">Your Name</label>
                   <Input
                     value={name}
                     onChange={(e) => setName(e.target.value)}
@@ -228,7 +228,7 @@ export default function About() {
                   />
                 </div>
                 <div>
-                  <label className="block text-sm font-medium text-gray-700 mb-1.5">Your Email</label>
+                  <label className="block text-sm font-medium text-muted-foreground mb-1.5">Your Email</label>
                   <Input
                     type="email"
                     value={email}
@@ -240,7 +240,7 @@ export default function About() {
               </div>
 
               <div>
-                <label className="block text-sm font-medium text-gray-700 mb-1.5">Message <span className="text-red-500">*</span></label>
+                <label className="block text-sm font-medium text-muted-foreground mb-1.5">Message <span className="text-red-500">*</span></label>
                 <textarea
                   value={message}
                   onChange={(e) => setMessage(e.target.value)}
@@ -252,8 +252,8 @@ export default function About() {
               </div>
 
               <div className="flex items-center justify-between gap-4 pt-1">
-                <p className="text-xs text-gray-400">
-                  Sends to <span className="font-medium text-gray-600">Vita.Guide1@gmail.com</span>
+                <p className="text-xs text-muted-foreground/60">
+                  Sends to <span className="font-medium text-muted-foreground">Vita.Guide1@gmail.com</span>
                 </p>
                 <Button type="submit" disabled={!message.trim()} className="bg-teal-600 hover:bg-teal-700 gap-2 min-w-[130px]">
                   <Send className="w-4 h-4" /> Send Message

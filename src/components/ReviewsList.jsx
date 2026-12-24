@@ -20,16 +20,16 @@ export default function ReviewsList({ hospitalId }) {
     return (
       <div className="space-y-4 animate-pulse">
         {[1, 2].map(i => (
-          <div key={i} className="bg-white dark:bg-gray-900 rounded-xl border border-gray-100 dark:border-gray-700 p-6">
+          <div key={i} className="bg-white dark:bg-gray-900 rounded-xl border border-border dark:border-gray-700 p-6">
             <div className="flex items-center gap-3 mb-3">
-              <div className="w-10 h-10 bg-gray-200 dark:bg-gray-700 rounded-full" />
+              <div className="w-10 h-10 bg-muted dark:bg-gray-700 rounded-full" />
               <div className="space-y-1.5">
-                <div className="h-4 w-24 bg-gray-200 dark:bg-gray-700 rounded-md" />
-                <div className="h-3 w-32 bg-gray-100 dark:bg-gray-700 rounded-md" />
+                <div className="h-4 w-24 bg-muted dark:bg-gray-700 rounded-md" />
+                <div className="h-3 w-32 bg-muted dark:bg-gray-700 rounded-md" />
               </div>
             </div>
-            <div className="h-4 w-full bg-gray-100 dark:bg-gray-700 rounded-md mb-2" />
-            <div className="h-4 w-3/4 bg-gray-100 dark:bg-gray-700 rounded-md" />
+            <div className="h-4 w-full bg-muted dark:bg-gray-700 rounded-md mb-2" />
+            <div className="h-4 w-3/4 bg-muted dark:bg-gray-700 rounded-md" />
           </div>
         ))}
       </div>
@@ -38,8 +38,8 @@ export default function ReviewsList({ hospitalId }) {
 
   if (reviews.length === 0) {
     return (
-      <div className="text-center py-12 bg-gray-50 dark:bg-gray-800 rounded-2xl">
-        <p className="text-gray-600 dark:text-gray-400">No reviews yet. Be the first to review this facility!</p>
+      <div className="text-center py-12 bg-muted dark:bg-gray-800 rounded-2xl">
+        <p className="text-muted-foreground dark:text-muted-foreground/60">No reviews yet. Be the first to review this facility!</p>
       </div>
     );
   }
@@ -50,11 +50,11 @@ export default function ReviewsList({ hospitalId }) {
   return (
     <div className="space-y-4">
       {visibleReviews.map((review) => (
-        <div key={review.id} className="bg-white dark:bg-gray-900 rounded-xl border border-gray-100 dark:border-gray-700 p-6">
+        <div key={review.id} className="bg-white dark:bg-gray-900 rounded-xl border border-border dark:border-gray-700 p-6">
           <div className="flex items-start justify-between mb-3">
             <div className="flex items-center gap-3">
-              <div className="w-10 h-10 bg-blue-100 dark:bg-blue-900 rounded-full flex items-center justify-center">
-                <User className="w-5 h-5 text-blue-600 dark:text-blue-400" />
+              <div className="w-10 h-10 bg-primary/10 dark:bg-blue-900 rounded-full flex items-center justify-center">
+                <User className="w-5 h-5 text-primary dark:text-blue-400" />
               </div>
               <div>
                 <div className="flex items-center gap-2 mb-1">
@@ -65,14 +65,14 @@ export default function ReviewsList({ hospitalId }) {
                         className={`w-4 h-4 ${
                           star <= review.rating
                             ? 'fill-amber-400 text-amber-400'
-                            : 'text-gray-300'
+                            : 'text-muted-foreground/40'
                         }`}
                       />
                     ))}
                   </div>
-                  <span className="text-sm font-semibold text-gray-900 dark:text-white">{review.rating}.0</span>
+                  <span className="text-sm font-semibold text-foreground dark:text-white">{review.rating}.0</span>
                 </div>
-                <p className="text-xs text-gray-500 dark:text-gray-400">
+                <p className="text-xs text-muted-foreground dark:text-muted-foreground/60">
                   {format(new Date(review.created_date), 'MMMM d, yyyy')}
                   {review.visit_date && ` • Visited ${format(new Date(review.visit_date), 'MMM yyyy')}`}
                 </p>
@@ -98,7 +98,7 @@ export default function ReviewsList({ hospitalId }) {
           </div>
           
           {review.review_text && (
-            <p className="text-gray-700 dark:text-gray-300 text-sm leading-relaxed">{review.review_text}</p>
+            <p className="text-muted-foreground dark:text-muted-foreground/40 text-sm leading-relaxed">{review.review_text}</p>
           )}
         </div>
       ))}

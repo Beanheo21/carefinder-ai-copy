@@ -147,7 +147,7 @@ const SelectContent = React.forwardRef(({ className, children, position = "poppe
         >
           {/* Drag handle */}
           <div className="flex justify-center pt-3 pb-1">
-            <div className="w-10 h-1 rounded-full bg-gray-200 dark:bg-gray-700" />
+            <div className="w-10 h-1 rounded-full bg-muted dark:bg-gray-700" />
           </div>
           <div className="overflow-y-auto max-h-[60vh] py-2 px-2">
             {/* Inject context so SelectItem works in drawer */}

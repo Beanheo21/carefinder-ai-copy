@@ -105,7 +105,7 @@ export default function Emergency() {
                 injury.color === 'red' ? 'bg-red-500' :
                 injury.color === 'orange' ? 'bg-orange-500' :
                 injury.color === 'purple' ? 'bg-purple-500' :
-                injury.color === 'blue' ? 'bg-blue-500' : 'bg-teal-500'
+                injury.color === 'blue' ? 'bg-primary/100' : 'bg-teal-500'
               }`}>
                 <Icon className="w-7 h-7 text-white" />
               </div>
@@ -301,7 +301,7 @@ export default function Emergency() {
                 red: 'bg-red-500',
                 orange: 'bg-orange-500',
                 purple: 'bg-purple-500',
-                blue: 'bg-blue-500',
+                blue: 'bg-primary/100',
                 teal: 'bg-teal-500',
               };
 
@@ -310,7 +310,7 @@ export default function Emergency() {
                   key={type.id}
                   onClick={() => setSelectedInjury(type.id)}
                   aria-label={`View first aid guidance for ${type.label}`}
-                  className="bg-card rounded-2xl border border-border p-6 text-left active:border-gray-400 active:shadow-md transition-all group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-2"
+                  className="bg-card rounded-2xl border border-border p-6 text-left active:border-gray-400 active:shadow-md transition-all group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2"
                 >
                   <div className={`w-12 h-12 ${bgColors[type.color]} rounded-xl flex items-center justify-center mb-4 transition-transform`}>
                     <Icon className="w-6 h-6 text-white" />

@@ -68,10 +68,10 @@ export default function ProfileShareCard({ profile }) {
 
   if (!hasData) {
     return (
-      <div className="bg-gray-50 dark:bg-gray-800 border-2 border-dashed border-gray-200 dark:border-gray-700 rounded-2xl p-8 text-center">
-        <User className="w-12 h-12 text-gray-300 mx-auto mb-3" />
-        <p className="text-gray-500 font-medium">No emergency profile yet</p>
-        <p className="text-sm text-gray-400 mt-1">
+      <div className="bg-muted dark:bg-gray-800 border-2 border-dashed border-border dark:border-gray-700 rounded-2xl p-8 text-center">
+        <User className="w-12 h-12 text-muted-foreground/40 mx-auto mb-3" />
+        <p className="text-muted-foreground font-medium">No emergency profile yet</p>
+        <p className="text-sm text-muted-foreground/60 mt-1">
           Fill in your medical info above so it's ready when you need it most.
         </p>
       </div>
@@ -98,15 +98,15 @@ export default function ProfileShareCard({ profile }) {
           {/* Name + DOB */}
           {profile.fullName && (
             <div className="flex items-center gap-3">
-              <User className="w-5 h-5 text-gray-400 flex-shrink-0" />
+              <User className="w-5 h-5 text-muted-foreground/60 flex-shrink-0" />
               <div>
-                <div className="text-xs text-gray-400 uppercase">Name</div>
-                <div className="font-semibold text-gray-900 dark:text-white">{profile.fullName}</div>
+                <div className="text-xs text-muted-foreground/60 uppercase">Name</div>
+                <div className="font-semibold text-foreground dark:text-white">{profile.fullName}</div>
               </div>
               {profile.dateOfBirth && (
                 <div className="ml-auto text-right">
-                  <div className="text-xs text-gray-400 uppercase">DOB</div>
-                  <div className="font-medium text-gray-700 dark:text-gray-300 text-sm">{profile.dateOfBirth}</div>
+                  <div className="text-xs text-muted-foreground/60 uppercase">DOB</div>
+                  <div className="font-medium text-muted-foreground dark:text-muted-foreground/40 text-sm">{profile.dateOfBirth}</div>
                 </div>
               )}
             </div>
@@ -116,7 +116,7 @@ export default function ProfileShareCard({ profile }) {
           {profile.bloodType && (
             <div className="flex items-center gap-3">
               <Droplet className="w-5 h-5 text-red-500 flex-shrink-0" />
-              <div className="text-xs text-gray-400 uppercase">Blood Type</div>
+              <div className="text-xs text-muted-foreground/60 uppercase">Blood Type</div>
               <div className="font-bold text-red-600 text-lg ml-auto">{profile.bloodType}</div>
             </div>
           )}
@@ -128,7 +128,7 @@ export default function ProfileShareCard({ profile }) {
                 <AlertTriangle className="w-4 h-4 text-red-500" />
                 <span className="text-xs font-bold text-red-600 uppercase">Allergies</span>
               </div>
-              <p className="text-gray-900 dark:text-white font-medium">{profile.allergies}</p>
+              <p className="text-foreground dark:text-white font-medium">{profile.allergies}</p>
             </div>
           )}
 
@@ -137,8 +137,8 @@ export default function ProfileShareCard({ profile }) {
             <div className="flex items-start gap-3">
               <Pill className="w-5 h-5 text-blue-500 flex-shrink-0 mt-0.5" />
               <div>
-                <div className="text-xs text-gray-400 uppercase">Medications</div>
-                <div className="text-gray-900 dark:text-white">{profile.medications}</div>
+                <div className="text-xs text-muted-foreground/60 uppercase">Medications</div>
+                <div className="text-foreground dark:text-white">{profile.medications}</div>
               </div>
             </div>
           )}
@@ -148,16 +148,16 @@ export default function ProfileShareCard({ profile }) {
             <div className="flex items-start gap-3">
               <Heart className="w-5 h-5 text-purple-500 flex-shrink-0 mt-0.5" />
               <div>
-                <div className="text-xs text-gray-400 uppercase">Conditions</div>
-                <div className="text-gray-900 dark:text-white">{profile.conditions}</div>
+                <div className="text-xs text-muted-foreground/60 uppercase">Conditions</div>
+                <div className="text-foreground dark:text-white">{profile.conditions}</div>
               </div>
             </div>
           )}
 
           {/* Emergency contacts */}
           {profile.emergencyContacts.length > 0 && (
-            <div className="border-t border-gray-100 dark:border-gray-700 pt-3 space-y-2">
-              <div className="text-xs font-bold text-gray-400 uppercase">Emergency Contacts</div>
+            <div className="border-t border-border dark:border-gray-700 pt-3 space-y-2">
+              <div className="text-xs font-bold text-muted-foreground/60 uppercase">Emergency Contacts</div>
               {profile.emergencyContacts.map((contact, idx) => (
                 <a
                   key={idx}
@@ -166,12 +166,12 @@ export default function ProfileShareCard({ profile }) {
                 >
                   <Phone className="w-4 h-4 text-green-500 flex-shrink-0" />
                   <div>
-                    <div className="font-medium text-gray-900 dark:text-white group-hover:text-blue-600">
+                    <div className="font-medium text-foreground dark:text-white group-hover:text-primary">
                       {contact.name}
                     </div>
-                    <div className="text-xs text-gray-400">{contact.relationship}</div>
+                    <div className="text-xs text-muted-foreground/60">{contact.relationship}</div>
                   </div>
-                  <span className="ml-auto text-blue-600 font-medium text-sm">{contact.phone}</span>
+                  <span className="ml-auto text-primary font-medium text-sm">{contact.phone}</span>
                 </a>
               ))}
             </div>
@@ -181,7 +181,7 @@ export default function ProfileShareCard({ profile }) {
           {profile.notes && (
             <div className="bg-amber-50 dark:bg-amber-950/20 rounded-lg p-3">
               <div className="text-xs font-bold text-amber-600 uppercase mb-1">Notes</div>
-              <p className="text-gray-900 dark:text-white text-sm">{profile.notes}</p>
+              <p className="text-foreground dark:text-white text-sm">{profile.notes}</p>
             </div>
           )}
         </div>
@@ -190,7 +190,7 @@ export default function ProfileShareCard({ profile }) {
       <div className="flex gap-3">
         <button
           onClick={handleShare}
-          className="flex-1 flex items-center justify-center gap-2 bg-blue-600 hover:bg-blue-700 text-white font-medium py-3 rounded-xl transition-colors min-h-[48px]"
+          className="flex-1 flex items-center justify-center gap-2 bg-gradient-to-r from-blue-600 to-cyan-500 hover:from-blue-700 hover:to-cyan-600 border-0 text-white font-medium py-3 rounded-xl transition-colors min-h-[48px]"
         >
           <Share2 className="w-5 h-5" />
           Share via AirDrop / Messages
@@ -200,7 +200,7 @@ export default function ProfileShareCard({ profile }) {
           aria-pressed={showQr}
           aria-label={showQr ? 'Hide QR code' : 'Show QR code'}
           className={`flex items-center justify-center gap-2 px-4 py-3 rounded-xl font-medium transition-colors min-h-[48px] ${
-            showQr ? 'bg-gray-900 text-white dark:bg-white dark:text-gray-900' : 'bg-gray-100 dark:bg-gray-800 text-gray-700 dark:text-gray-200'
+            showQr ? 'bg-gray-900 text-white dark:bg-white dark:text-foreground' : 'bg-muted dark:bg-gray-800 text-muted-foreground dark:text-gray-200'
           }`}
         >
           <QrCode className="w-5 h-5" />
@@ -208,9 +208,9 @@ export default function ProfileShareCard({ profile }) {
       </div>
 
       {showQr && (
-        <div className="bg-white rounded-2xl border-2 border-gray-200 p-6 flex flex-col items-center text-center">
+        <div className="bg-white rounded-2xl border-2 border-border p-6 flex flex-col items-center text-center">
           <QRCodeSVG value={buildQrPayload(profile)} size={200} level="M" includeMargin />
-          <p className="text-sm text-gray-600 mt-4 max-w-xs">
+          <p className="text-sm text-muted-foreground mt-4 max-w-xs">
             A responder can scan this with any phone camera — no unlocking your phone or opening the app needed.
           </p>
         </div>

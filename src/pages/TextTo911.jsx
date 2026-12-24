@@ -55,7 +55,7 @@ export default function TextTo911() {
           {/* Primary text action */}
           <a
             href={`sms:911?body=${encodeURIComponent(DEFAULT_BODY)}`}
-            className="flex items-center justify-center gap-3 w-full bg-blue-600 hover:bg-blue-700 text-white rounded-2xl py-4 mb-8 text-lg font-bold shadow-xl active:scale-[.97] transition-all"
+            className="flex items-center justify-center gap-3 w-full bg-gradient-to-r from-blue-600 to-cyan-500 hover:from-blue-700 hover:to-cyan-600 border-0 text-white rounded-2xl py-4 mb-8 text-lg font-bold shadow-xl active:scale-[.97] transition-all"
             aria-label="Open a text message to 911"
           >
             <MessageSquareText className="w-5 h-5" />

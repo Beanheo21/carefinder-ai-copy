@@ -60,12 +60,12 @@ export default function ReviewForm({ hospitalId, onSuccess }) {
   };
 
   return (
-    <form onSubmit={handleSubmit} className="bg-white dark:bg-gray-900 rounded-2xl border border-gray-100 dark:border-gray-700 p-6">
-      <h3 className="text-lg font-semibold text-gray-900 dark:text-white mb-6">Leave a Review</h3>
+    <form onSubmit={handleSubmit} className="bg-white dark:bg-gray-900 rounded-2xl border border-border dark:border-gray-700 p-6">
+      <h3 className="text-lg font-semibold text-foreground dark:text-white mb-6">Leave a Review</h3>
 
       {/* Star Rating */}
       <div className="mb-6">
-        <Label className="text-sm font-medium text-gray-700 dark:text-gray-300 mb-2 block">Your Rating *</Label>
+        <Label className="text-sm font-medium text-muted-foreground dark:text-muted-foreground/40 mb-2 block">Your Rating *</Label>
         <div className="flex gap-1">
           {[1, 2, 3, 4, 5].map((star) => (
             <button
@@ -81,20 +81,20 @@ export default function ReviewForm({ hospitalId, onSuccess }) {
                 className={`w-8 h-8 ${
                   star <= (hoveredRating || rating)
                     ? 'fill-amber-400 text-amber-400'
-                    : 'text-gray-300 dark:text-gray-600'
+                    : 'text-muted-foreground/40 dark:text-muted-foreground'
                 }`}
               />
             </button>
           ))}
           {rating > 0 && (
-            <span className="ml-2 text-gray-600 dark:text-gray-400 font-medium">{rating} out of 5</span>
+            <span className="ml-2 text-muted-foreground dark:text-muted-foreground/60 font-medium">{rating} out of 5</span>
           )}
         </div>
       </div>
 
       {/* Would Recommend */}
       <div className="mb-6">
-        <Label className="text-sm font-medium text-gray-700 dark:text-gray-300 mb-2 block">Would you recommend this facility? *</Label>
+        <Label className="text-sm font-medium text-muted-foreground dark:text-muted-foreground/40 mb-2 block">Would you recommend this facility? *</Label>
         <div className="flex gap-3">
           <button
             type="button"
@@ -104,7 +104,7 @@ export default function ReviewForm({ hospitalId, onSuccess }) {
             className={`flex-1 flex items-center justify-center gap-2 py-3 px-4 min-h-[44px] rounded-xl border-2 transition-all select-none ${
               wouldRecommend === true
                 ? 'border-green-500 bg-green-50 dark:bg-green-900/20 text-green-700 dark:text-green-400'
-                : 'border-gray-200 dark:border-gray-600 active:border-gray-400 dark:active:border-gray-400'
+                : 'border-border dark:border-gray-600 active:border-gray-400 dark:active:border-gray-400'
             }`}
           >
             <ThumbsUp className="w-5 h-5" />
@@ -118,7 +118,7 @@ export default function ReviewForm({ hospitalId, onSuccess }) {
             className={`flex-1 flex items-center justify-center gap-2 py-3 px-4 min-h-[44px] rounded-xl border-2 transition-all select-none ${
               wouldRecommend === false
                 ? 'border-red-500 bg-red-50 dark:bg-red-900/20 text-red-700 dark:text-red-400'
-                : 'border-gray-200 dark:border-gray-600 active:border-gray-400 dark:active:border-gray-400'
+                : 'border-border dark:border-gray-600 active:border-gray-400 dark:active:border-gray-400'
             }`}
           >
             <ThumbsDown className="w-5 h-5" />
@@ -129,7 +129,7 @@ export default function ReviewForm({ hospitalId, onSuccess }) {
 
       {/* Visit Date */}
       <div className="mb-6">
-        <Label htmlFor="visitDate" className="text-sm font-medium text-gray-700 dark:text-gray-300 mb-2 block">
+        <Label htmlFor="visitDate" className="text-sm font-medium text-muted-foreground dark:text-muted-foreground/40 mb-2 block">
           Visit Date (optional)
         </Label>
         <Input
@@ -144,7 +144,7 @@ export default function ReviewForm({ hospitalId, onSuccess }) {
 
       {/* Review Text */}
       <div className="mb-6">
-        <Label htmlFor="reviewText" className="text-sm font-medium text-gray-700 dark:text-gray-300 mb-2 block">
+        <Label htmlFor="reviewText" className="text-sm font-medium text-muted-foreground dark:text-muted-foreground/40 mb-2 block">
           Your Review (optional)
         </Label>
         <Textarea
@@ -160,7 +160,7 @@ export default function ReviewForm({ hospitalId, onSuccess }) {
       <Button
         type="submit"
         disabled={createReview.isPending || rating === 0 || wouldRecommend === null}
-        className="w-full h-12 bg-blue-600 hover:bg-blue-700 gap-2"
+        className="w-full h-12 bg-gradient-to-r from-blue-600 to-cyan-500 hover:from-blue-700 hover:to-cyan-600 border-0 gap-2"
       >
         {createReview.isPending ? (
           <>

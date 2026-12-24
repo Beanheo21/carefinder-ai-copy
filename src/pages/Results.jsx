@@ -68,7 +68,7 @@ export default function Results() {
   return (
     <>
       <MobileHeader title="Hospitals Near You" />
-      <div className="relative min-h-screen bg-gradient-to-b from-slate-50 via-white to-blue-50 overflow-hidden">
+      <div className="relative min-h-screen bg-background overflow-hidden">
       <AmbientBackground tone="blue" />
       <div className="relative max-w-6xl mx-auto px-6 py-12">
 
@@ -78,10 +78,10 @@ export default function Results() {
               <Navigation className="w-8 h-8 text-white" />
             </div>
             <div>
-              <h1 className="text-3xl font-bold text-gray-900 mb-1">
+              <h1 className="text-3xl font-bold text-foreground mb-1">
                 Hospitals Near You
               </h1>
-              <p className="text-gray-600">
+              <p className="text-muted-foreground">
                 Showing {sortedHospitals.length} closest facilities
               </p>
             </div>
@@ -96,7 +96,7 @@ export default function Results() {
                 aria-pressed={view === 'list'}
                 aria-label="Show list view"
                 className={`flex items-center gap-1.5 px-3 py-2 min-h-[36px] rounded-full text-xs font-medium transition-colors ${
-                  view === 'list' ? 'bg-blue-600 text-white' : 'text-gray-600'
+                  view === 'list' ? 'bg-primary text-white' : 'text-muted-foreground'
                 }`}
               >
                 <List className="w-3.5 h-3.5" /> List
@@ -106,7 +106,7 @@ export default function Results() {
                 aria-pressed={view === 'map'}
                 aria-label="Show map view"
                 className={`flex items-center gap-1.5 px-3 py-2 min-h-[36px] rounded-full text-xs font-medium transition-colors ${
-                  view === 'map' ? 'bg-blue-600 text-white' : 'text-gray-600'
+                  view === 'map' ? 'bg-primary text-white' : 'text-muted-foreground'
                 }`}
               >
                 <MapIcon className="w-3.5 h-3.5" /> Map
@@ -117,8 +117,8 @@ export default function Results() {
 
         {isLoading ? (
           <div className="flex flex-col items-center justify-center py-20">
-            <Loader2 className="w-12 h-12 animate-spin text-blue-600 mb-4" />
-            <p className="text-gray-600">Finding hospitals near you...</p>
+            <Loader2 className="w-12 h-12 animate-spin text-primary mb-4" />
+            <p className="text-muted-foreground">Finding hospitals near you...</p>
           </div>
         ) : isError ? (
           <div className="bg-red-50 border border-red-200 rounded-2xl p-8 text-center">

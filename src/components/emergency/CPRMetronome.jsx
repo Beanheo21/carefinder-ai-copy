@@ -57,8 +57,8 @@ export default function CPRMetronome({ bpm = 110, label = 'CPR Metronome' }) {
   return (
     <div className="flex flex-col items-center py-4">
       <div className="text-center mb-4">
-        <div className="text-sm text-gray-500 mb-1">{label}</div>
-        <div className="text-lg font-semibold text-gray-900 dark:text-white">
+        <div className="text-sm text-muted-foreground mb-1">{label}</div>
+        <div className="text-lg font-semibold text-foreground dark:text-white">
           {bpm} compressions / minute
         </div>
       </div>
@@ -97,7 +97,7 @@ export default function CPRMetronome({ bpm = 110, label = 'CPR Metronome' }) {
         {running ? 'Pause Metronome' : 'Start Compressions'}
       </button>
 
-      <p className="text-xs text-gray-400 mt-3 text-center max-w-xs">
+      <p className="text-xs text-muted-foreground/60 mt-3 text-center max-w-xs">
         Push hard and fast. Allow full chest recoil between compressions.
         {!isSupported && ' Visual pulse guides your rhythm.'}
       </p>

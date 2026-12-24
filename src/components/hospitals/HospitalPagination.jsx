@@ -42,7 +42,7 @@ export default function HospitalPagination({ currentPage, totalPages, onPageChan
 
       {withEllipsis.map((item, idx) =>
         item === '...' ? (
-          <span key={`ellipsis-${idx}`} className="px-2 text-gray-400 select-none">…</span>
+          <span key={`ellipsis-${idx}`} className="px-2 text-muted-foreground/60 select-none">…</span>
         ) : (
           <Button
             key={item}
@@ -50,7 +50,7 @@ export default function HospitalPagination({ currentPage, totalPages, onPageChan
             onClick={() => onPageChange(item)}
             aria-label={`Page ${item}`}
             aria-current={currentPage === item ? 'page' : undefined}
-            className={`w-11 h-11 ${currentPage === item ? 'bg-blue-600 hover:bg-blue-700 border-blue-600 text-white' : ''}`}
+            className={`w-11 h-11 ${currentPage === item ? 'bg-gradient-to-r from-blue-600 to-cyan-500 hover:from-blue-700 hover:to-cyan-600 border-0 border-blue-600 text-white' : ''}`}
           >
             {item}
           </Button>

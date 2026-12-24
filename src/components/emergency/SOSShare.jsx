@@ -102,7 +102,7 @@ export default function SOSShare({ onClose }) {
           <button
             onClick={getLocation}
             disabled={locating}
-            className="w-full flex items-center justify-center gap-2 bg-blue-600 hover:bg-blue-700 text-white rounded-xl py-3.5 font-semibold mb-4 min-h-[48px] transition-colors disabled:opacity-70"
+            className="w-full flex items-center justify-center gap-2 bg-gradient-to-r from-blue-600 to-cyan-500 hover:from-blue-700 hover:to-cyan-600 border-0 text-white rounded-xl py-3.5 font-semibold mb-4 min-h-[48px] transition-colors disabled:opacity-70"
           >
             {locating ? <Loader2 className="w-5 h-5 animate-spin" /> : <MapPin className="w-5 h-5" />}
             {locating ? 'Getting your location...' : 'Get My Location'}

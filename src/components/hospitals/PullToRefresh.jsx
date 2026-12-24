@@ -59,9 +59,9 @@ export default function PullToRefresh({ onRefresh, children }) {
           opacity: indicatorVisible ? Math.max(progress, refreshing ? 1 : 0) : 0,
         }}
       >
-        <div className="bg-white dark:bg-gray-800 rounded-full p-2 shadow-lg border border-gray-100 dark:border-gray-700">
+        <div className="bg-white dark:bg-gray-800 rounded-full p-2 shadow-lg border border-border dark:border-gray-700">
           <Loader2
-            className={`w-5 h-5 text-blue-600 dark:text-blue-400 ${refreshing ? 'animate-spin' : ''}`}
+            className={`w-5 h-5 text-primary dark:text-blue-400 ${refreshing ? 'animate-spin' : ''}`}
             style={{ transform: refreshing ? undefined : `rotate(${progress * 360}deg)` }}
           />
         </div>

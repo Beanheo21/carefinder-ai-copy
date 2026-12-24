@@ -24,7 +24,7 @@ export default function MobileHeader({ title, showBack = true, rightButton }) {
 
   return (
     <header 
-      className="sticky top-0 z-40 bg-white dark:bg-gray-900 border-b border-gray-200 dark:border-gray-800 select-none"
+      className="sticky top-0 z-40 bg-white dark:bg-gray-900 border-b border-border dark:border-gray-800 select-none"
       style={{ paddingTop: 'env(safe-area-inset-top)' }}
     >
       <div className="flex items-center justify-between h-14 px-4">
@@ -42,7 +42,7 @@ export default function MobileHeader({ title, showBack = true, rightButton }) {
           )}
         </div>
         
-        <h1 className="text-lg font-semibold text-gray-900 dark:text-white truncate flex-1 text-center px-2">
+        <h1 className="text-lg font-semibold text-foreground dark:text-white truncate flex-1 text-center px-2">
           {title}
         </h1>
         

@@ -82,8 +82,8 @@ export default function Settings() {
               className="w-full flex items-center justify-between px-5 py-4 min-h-[56px] hover:bg-accent transition-colors"
             >
               <div className="flex items-center gap-3">
-                <div className="p-2 bg-blue-100 dark:bg-blue-900/30 rounded-xl">
-                  <Bookmark className="w-5 h-5 text-blue-600 dark:text-blue-400" />
+                <div className="p-2 bg-primary/10 dark:bg-blue-900/30 rounded-xl">
+                  <Bookmark className="w-5 h-5 text-primary dark:text-blue-400" />
                 </div>
                 <span className="font-medium text-foreground">Saved Facilities</span>
               </div>
@@ -237,8 +237,8 @@ export default function Settings() {
 
             <div className="flex items-center justify-between px-5 py-4">
               <div className="flex items-center gap-3">
-                <div className="p-2 bg-blue-100 dark:bg-blue-900/30 rounded-xl">
-                  <Info className="w-5 h-5 text-blue-600 dark:text-blue-400" />
+                <div className="p-2 bg-primary/10 dark:bg-blue-900/30 rounded-xl">
+                  <Info className="w-5 h-5 text-primary dark:text-blue-400" />
                 </div>
                 <span className="font-medium text-foreground">App Version</span>
               </div>

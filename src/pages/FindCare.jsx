@@ -247,13 +247,13 @@ export default function FindCare() {
                     red: 'border-red-300 bg-red-50 ring-red-200',
                     orange: 'border-orange-300 bg-orange-50 ring-orange-200',
                     purple: 'border-purple-300 bg-purple-50 ring-purple-200',
-                    blue: 'border-blue-300 bg-blue-50 ring-blue-200',
+                    blue: 'border-blue-300 bg-primary/10 ring-blue-200',
                   };
                   const iconColors = {
                     red: 'bg-red-500',
                     orange: 'bg-orange-500',
                     purple: 'bg-purple-500',
-                    blue: 'bg-blue-500',
+                    blue: 'bg-primary/100',
                   };
 
                   return (
@@ -295,7 +295,7 @@ export default function FindCare() {
                   const colorStyles = {
                     red: 'border-red-300 bg-red-50 ring-red-200',
                     orange: 'border-orange-300 bg-orange-50 ring-orange-200',
-                    blue: 'border-blue-300 bg-blue-50 ring-blue-200',
+                    blue: 'border-blue-300 bg-primary/10 ring-blue-200',
                   };
 
                   return (

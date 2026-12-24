@@ -82,29 +82,29 @@ export default function InsuranceVault() {
   };
 
   return (
-    <div className="min-h-screen bg-gray-50 dark:bg-gray-950">
+    <div className="min-h-screen bg-muted dark:bg-gray-950">
       <MobileHeader title="Insurance Vault" />
       <div className="max-w-2xl mx-auto px-5 py-6 space-y-5">
 
         {/* Privacy notice */}
-        <div className="flex items-start gap-3 bg-blue-50 dark:bg-blue-900/20 rounded-2xl p-4">
-          <Lock className="w-5 h-5 text-blue-600 dark:text-blue-400 flex-shrink-0 mt-0.5" />
+        <div className="flex items-start gap-3 bg-primary/10 dark:bg-blue-900/20 rounded-2xl p-4">
+          <Lock className="w-5 h-5 text-primary dark:text-blue-400 flex-shrink-0 mt-0.5" />
           <p className="text-sm text-blue-800 dark:text-blue-300">
             Your insurance cards are stored securely and only accessible on this device. They're never shared.
           </p>
         </div>
 
         {/* Upload section */}
-        <div className="bg-white dark:bg-gray-800 rounded-2xl border border-gray-100 dark:border-gray-700 p-5 space-y-3">
-          <h2 className="font-semibold text-gray-900 dark:text-white">Add Insurance Card</h2>
+        <div className="bg-white dark:bg-gray-800 rounded-2xl border border-border dark:border-gray-700 p-5 space-y-3">
+          <h2 className="font-semibold text-foreground dark:text-white">Add Insurance Card</h2>
           <input
             type="text"
             value={label}
             onChange={e => setLabel(e.target.value)}
             placeholder="Label (e.g. Blue Cross, Medicare)"
-            className="w-full px-4 py-3 rounded-xl border border-gray-200 dark:border-gray-600 bg-gray-50 dark:bg-gray-700 text-gray-900 dark:text-white text-sm focus:outline-none focus:ring-2 focus:ring-blue-500"
+            className="w-full px-4 py-3 rounded-xl border border-border dark:border-gray-600 bg-muted dark:bg-gray-700 text-foreground dark:text-white text-sm focus:outline-none focus:ring-2 focus:ring-blue-500"
           />
-          <label className={`flex items-center justify-center gap-2 w-full py-3 rounded-xl font-medium text-sm cursor-pointer transition-colors ${(uploading || scanning) ? 'bg-gray-100 text-gray-400' : 'bg-blue-600 hover:bg-blue-700 text-white'}`}>
+          <label className={`flex items-center justify-center gap-2 w-full py-3 rounded-xl font-medium text-sm cursor-pointer transition-colors ${(uploading || scanning) ? 'bg-muted text-muted-foreground/60' : 'bg-gradient-to-r from-blue-600 to-cyan-500 hover:from-blue-700 hover:to-cyan-600 border-0 text-white'}`}>
             {uploading ? (
               <><Loader2 className="w-4 h-4 animate-spin" /> Uploading...</>
             ) : scanning ? (
@@ -114,7 +114,7 @@ export default function InsuranceVault() {
             )}
             <input type="file" accept="image/*" capture="environment" className="hidden" onChange={handleFile} disabled={uploading || scanning} />
           </label>
-          <p className="text-xs text-gray-400 dark:text-gray-500 text-center">
+          <p className="text-xs text-muted-foreground/60 dark:text-muted-foreground text-center">
             We'll automatically try to read your member ID and group number from the photo.
           </p>
         </div>
@@ -122,19 +122,19 @@ export default function InsuranceVault() {
         {/* Cards list */}
         {cards.length === 0 ? (
           <div className="flex flex-col items-center justify-center py-16 text-center">
-            <ShieldCheck className="w-16 h-16 text-gray-300 dark:text-gray-600 mb-4" />
-            <p className="text-gray-500 dark:text-gray-400 text-sm max-w-xs">
+            <ShieldCheck className="w-16 h-16 text-muted-foreground/40 dark:text-muted-foreground mb-4" />
+            <p className="text-muted-foreground dark:text-muted-foreground/60 text-sm max-w-xs">
               Store photos of your insurance cards here so you always have them when you need them.
             </p>
           </div>
         ) : (
           <div className="space-y-4">
-            <h2 className="font-semibold text-gray-700 dark:text-gray-300 text-sm uppercase tracking-wide px-1">Your Cards</h2>
+            <h2 className="font-semibold text-muted-foreground dark:text-muted-foreground/40 text-sm uppercase tracking-wide px-1">Your Cards</h2>
             {cards.map(card => (
-              <div key={card.id} className="bg-white dark:bg-gray-800 rounded-2xl border border-gray-100 dark:border-gray-700 overflow-hidden shadow-sm">
+              <div key={card.id} className="bg-white dark:bg-gray-800 rounded-2xl border border-border dark:border-gray-700 overflow-hidden shadow-sm">
                 <img src={card.url} alt={card.label} className="w-full h-48 object-cover" />
                 <div className="flex items-center justify-between px-4 py-3">
-                  <span className="font-medium text-gray-900 dark:text-white">{card.label}</span>
+                  <span className="font-medium text-foreground dark:text-white">{card.label}</span>
                   <button onClick={() => removeCard(card.id)} className="p-2 text-red-500 hover:bg-red-50 dark:hover:bg-red-900/20 rounded-xl transition-colors" aria-label="Remove card">
                     <Trash2 className="w-4 h-4" />
                   </button>
@@ -142,17 +142,17 @@ export default function InsuranceVault() {
                 {(card.memberId || card.groupNumber || card.planType) && (
                   <div className="px-4 pb-4 flex flex-wrap gap-2">
                     {card.memberId && (
-                      <span className="text-xs font-medium bg-blue-50 dark:bg-blue-900/30 text-blue-700 dark:text-blue-300 px-2.5 py-1 rounded-full">
+                      <span className="text-xs font-medium bg-primary/10 dark:bg-blue-900/30 text-primary dark:text-blue-300 px-2.5 py-1 rounded-full">
                         Member ID: {card.memberId}
                       </span>
                     )}
                     {card.groupNumber && (
-                      <span className="text-xs font-medium bg-blue-50 dark:bg-blue-900/30 text-blue-700 dark:text-blue-300 px-2.5 py-1 rounded-full">
+                      <span className="text-xs font-medium bg-primary/10 dark:bg-blue-900/30 text-primary dark:text-blue-300 px-2.5 py-1 rounded-full">
                         Group: {card.groupNumber}
                       </span>
                     )}
                     {card.planType && (
-                      <span className="text-xs font-medium bg-blue-50 dark:bg-blue-900/30 text-blue-700 dark:text-blue-300 px-2.5 py-1 rounded-full">
+                      <span className="text-xs font-medium bg-primary/10 dark:bg-blue-900/30 text-primary dark:text-blue-300 px-2.5 py-1 rounded-full">
                         {card.planType}
                       </span>
                     )}

@@ -21,7 +21,7 @@ function PhoneMockup() {
         <span className="text-xs font-semibold text-slate-900">2.1 mi away</span>
       </div>
       <div className="absolute -right-6 bottom-32 z-10 flex items-center gap-1.5 rounded-full bg-white px-3 py-1.5 shadow-xl ring-1 ring-black/5">
-        <Activity className="h-3.5 w-3.5 text-blue-600" />
+        <Activity className="h-3.5 w-3.5 text-primary" />
         <span className="text-xs font-semibold text-slate-900">Open now</span>
       </div>
 

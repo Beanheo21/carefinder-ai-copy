@@ -59,13 +59,13 @@ export default function Feedback() {
     return (
       <>
         <MobileHeader title="Feedback" />
-        <div className="min-h-screen bg-gradient-to-b from-slate-50 to-white flex items-center justify-center px-6">
+        <div className="min-h-screen bg-background flex items-center justify-center px-6">
           <div className="text-center max-w-md">
             <div className="inline-flex items-center justify-center w-20 h-20 bg-green-100 rounded-full mb-6">
               <CheckCircle className="w-10 h-10 text-green-600" />
             </div>
-            <h1 className="text-3xl font-bold text-gray-900 mb-4">Thank You!</h1>
-            <p className="text-gray-600 text-lg">
+            <h1 className="text-3xl font-bold text-foreground mb-4">Thank You!</h1>
+            <p className="text-muted-foreground text-lg">
               Your feedback helps us improve this app for our community. 
               We truly appreciate you taking the time to share your thoughts.
             </p>
@@ -78,23 +78,23 @@ export default function Feedback() {
   return (
     <>
       <MobileHeader title="Feedback" />
-      <div className="min-h-screen bg-gradient-to-b from-slate-50 to-white">
+      <div className="min-h-screen bg-background">
       <div className="max-w-2xl mx-auto px-6 py-16">
         {/* Header */}
         <div className="text-center mb-12">
-          <div className="inline-flex items-center justify-center w-16 h-16 bg-blue-100 rounded-2xl mb-6">
-            <MessageSquare className="w-8 h-8 text-blue-600" />
+          <div className="inline-flex items-center justify-center w-16 h-16 bg-primary/10 rounded-2xl mb-6">
+            <MessageSquare className="w-8 h-8 text-primary" />
           </div>
-          <h1 className="text-4xl font-bold text-gray-900 mb-4">Share Your Feedback</h1>
-          <p className="text-xl text-gray-600">
+          <h1 className="text-4xl font-bold text-foreground mb-4">Share Your Feedback</h1>
+          <p className="text-xl text-muted-foreground">
             Help us improve this app for everyone in our community
           </p>
         </div>
 
         <form onSubmit={handleSubmit} className="space-y-8">
           {/* Helpful Question */}
-          <div className="bg-white rounded-2xl border border-gray-100 p-8">
-            <h2 className="text-xl font-semibold text-gray-900 mb-6">
+          <div className="bg-white rounded-2xl border border-border p-8">
+            <h2 className="text-xl font-semibold text-foreground mb-6">
               Was this app helpful to you?
             </h2>
             
@@ -123,11 +123,11 @@ export default function Feedback() {
                     className={`p-5 rounded-xl border-2 text-center transition-all ${
                       isSelected 
                         ? `${colorStyles[option.color]} ring-4` 
-                        : 'border-gray-200 active:border-gray-400'
+                        : 'border-border active:border-gray-400'
                     }`}
                   >
-                    <Icon className={`w-8 h-8 mx-auto mb-3 ${isSelected ? iconColors[option.color] : 'text-gray-400'}`} />
-                    <span className={`font-medium ${isSelected ? 'text-gray-900' : 'text-gray-600'}`}>
+                    <Icon className={`w-8 h-8 mx-auto mb-3 ${isSelected ? iconColors[option.color] : 'text-muted-foreground/60'}`} />
+                    <span className={`font-medium ${isSelected ? 'text-foreground' : 'text-muted-foreground'}`}>
                       {option.label}
                     </span>
                   </button>
@@ -137,11 +137,11 @@ export default function Feedback() {
           </div>
 
           {/* Improvement Suggestions */}
-          <div className="bg-white rounded-2xl border border-gray-100 p-8">
-            <h2 className="text-xl font-semibold text-gray-900 mb-2">
+          <div className="bg-white rounded-2xl border border-border p-8">
+            <h2 className="text-xl font-semibold text-foreground mb-2">
               How can we improve?
             </h2>
-            <p className="text-gray-600 mb-4">
+            <p className="text-muted-foreground mb-4">
               Any suggestions, issues, or features you'd like to see?
             </p>
             <Textarea
@@ -155,11 +155,11 @@ export default function Feedback() {
           </div>
 
           {/* Contact (Optional) */}
-          <div className="bg-white rounded-2xl border border-gray-100 p-8">
-            <h2 className="text-xl font-semibold text-gray-900 mb-2">
+          <div className="bg-white rounded-2xl border border-border p-8">
+            <h2 className="text-xl font-semibold text-foreground mb-2">
               Your Email (Optional)
             </h2>
-            <p className="text-gray-600 mb-4">
+            <p className="text-muted-foreground mb-4">
               Leave your email if you'd like us to follow up
             </p>
             <Input
@@ -180,7 +180,7 @@ export default function Feedback() {
               />
               <label
                 htmlFor="anonymous"
-                className="text-sm text-gray-600 cursor-pointer"
+                className="text-sm text-muted-foreground cursor-pointer"
               >
                 Submit anonymously
               </label>
@@ -199,7 +199,7 @@ export default function Feedback() {
             disabled={!helpful || submitMutation.isPending}
             aria-label="Submit your feedback"
             aria-busy={submitMutation.isPending}
-            className="w-full h-14 text-lg bg-blue-600 hover:bg-blue-700 gap-2"
+            className="w-full h-14 text-lg bg-gradient-to-r from-blue-600 to-cyan-500 hover:from-blue-700 hover:to-cyan-600 border-0 gap-2"
           >
             {submitMutation.isPending ? (
               <><Loader2 className="w-5 h-5 animate-spin" /> Submitting...</>

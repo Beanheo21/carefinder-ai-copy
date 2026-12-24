@@ -197,7 +197,7 @@ export default function Hospitals() {
               value={searchQuery}
               onChange={handleSearchChange}
               aria-label="Search hospitals by name, address, or city"
-              className="pl-12 h-12 text-base border-gray-200 dark:border-gray-600 dark:bg-gray-800 dark:text-white"
+              className="pl-12 h-12 text-base border-border dark:border-gray-600 dark:bg-gray-800 dark:text-white"
             />
           </div>
           <Button
@@ -235,7 +235,7 @@ export default function Hospitals() {
             {isLoading ? 'Loading...' : (
               <>
                 <span className="font-semibold text-foreground">{processedHospitals.length}</span> facilities found
-                {view === 'list' && totalPages > 1 && <span className="text-gray-400"> · page {currentPage} of {totalPages}</span>}
+                {view === 'list' && totalPages > 1 && <span className="text-muted-foreground/60"> · page {currentPage} of {totalPages}</span>}
                 {sortBy === 'distance' && userLocation && ' · sorted by distance'}
               </>
             )}
@@ -263,7 +263,7 @@ export default function Hospitals() {
                 <MapIcon className="w-3.5 h-3.5" /> Map
               </button>
             </div>
-            <Badge variant="outline" className="text-gray-500 dark:text-gray-400 dark:border-gray-600 hidden sm:flex">
+            <Badge variant="outline" className="text-muted-foreground dark:text-muted-foreground/60 dark:border-gray-600 hidden sm:flex">
               <CheckCircle className="w-3.5 h-3.5 mr-1.5" />
               Data verified
             </Badge>
@@ -349,7 +349,7 @@ export default function Hospitals() {
       {/* Floating compare bar */}
       {compareIds.length > 0 && !showCompare && (
         <div className="fixed bottom-20 left-0 right-0 z-40 flex justify-center px-4">
-          <div className="bg-gray-900 dark:bg-gray-100 text-white dark:text-gray-900 rounded-full shadow-2xl px-5 py-3 flex items-center gap-4">
+          <div className="bg-gray-900 dark:bg-muted text-white dark:text-foreground rounded-full shadow-2xl px-5 py-3 flex items-center gap-4">
             <span className="text-sm font-medium">{compareIds.length} of {MAX_COMPARE} selected</span>
             <button
               onClick={() => setShowCompare(true)}

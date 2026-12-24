@@ -99,13 +99,13 @@ export default function HospitalsMap({ hospitals, userLocation, height = 480 }) 
               <Popup>
                 <div className="min-w-[180px]">
                   <p className="font-semibold text-sm mb-1">{hospital.facility_name}</p>
-                  <p className="text-xs text-gray-600 mb-2">{hospital.address}</p>
+                  <p className="text-xs text-muted-foreground mb-2">{hospital.address}</p>
                   {hospital.distance != null && (
-                    <p className="text-xs text-blue-600 font-medium mb-2">{hospital.distance.toFixed(1)} mi away</p>
+                    <p className="text-xs text-primary font-medium mb-2">{hospital.distance.toFixed(1)} mi away</p>
                   )}
                   <div className="flex gap-2">
                     {hospital.phone && (
-                      <a href={`tel:${hospital.phone}`} className="text-xs font-medium text-blue-600 underline">
+                      <a href={`tel:${hospital.phone}`} className="text-xs font-medium text-primary underline">
                         Call
                       </a>
                     )}
@@ -113,13 +113,13 @@ export default function HospitalsMap({ hospitals, userLocation, height = 480 }) 
                       href={`https://maps.google.com/?q=${encodeURIComponent(hospital.address || hospital.facility_name)}`}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="text-xs font-medium text-blue-600 underline"
+                      className="text-xs font-medium text-primary underline"
                     >
                       Directions
                     </a>
                     <Link
                       to={`${createPageUrl('HospitalDetail')}?id=${hospital.id}`}
-                      className="text-xs font-medium text-blue-600 underline"
+                      className="text-xs font-medium text-primary underline"
                     >
                       Details
                     </Link>

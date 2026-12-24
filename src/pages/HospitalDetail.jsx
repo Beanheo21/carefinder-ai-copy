@@ -100,7 +100,7 @@ export default function HospitalDetail() {
                           className={`w-5 h-5 ${
                             star <= Math.round(averageRating)
                               ? 'fill-amber-400 text-amber-400'
-                              : 'text-gray-300'
+                              : 'text-muted-foreground/40'
                           }`}
                         />
                       ))}

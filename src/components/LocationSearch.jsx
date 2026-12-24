@@ -100,8 +100,8 @@ export default function LocationSearch({ onLocationFound }) {
             <MapPin className="w-6 h-6 text-white" />
           </div>
           <div>
-            <h2 className="text-2xl font-bold text-gray-900">Find Care Near You</h2>
-            <p className="text-sm text-gray-700">We'll show the closest hospitals to your location</p>
+            <h2 className="text-2xl font-bold text-foreground">Find Care Near You</h2>
+            <p className="text-sm text-muted-foreground">We'll show the closest hospitals to your location</p>
           </div>
         </div>
 
@@ -115,7 +115,7 @@ export default function LocationSearch({ onLocationFound }) {
           <Button
             onClick={handleUseCurrentLocation}
             disabled={loading}
-            className="w-full h-14 bg-gradient-to-r from-blue-600 to-teal-600 hover:from-blue-700 hover:to-teal-700 text-white font-semibold rounded-xl shadow-lg shadow-blue-200/50 gap-3"
+            className="w-full h-14 bg-gradient-to-r from-blue-600 to-cyan-500 hover:from-blue-700 hover:to-cyan-600 text-white font-semibold rounded-xl shadow-lg shadow-blue-200/50 gap-3"
           >
             {loading ? (
               <>
@@ -132,10 +132,10 @@ export default function LocationSearch({ onLocationFound }) {
 
           <div className="relative">
             <div className="absolute inset-0 flex items-center">
-              <div className="w-full border-t border-gray-200"></div>
+              <div className="w-full border-t border-border"></div>
             </div>
             <div className="relative flex justify-center text-sm">
-              <span className="px-4 bg-white text-gray-600 font-medium">or enter an address</span>
+              <span className="px-4 bg-white text-muted-foreground font-medium">or enter an address</span>
             </div>
           </div>
 

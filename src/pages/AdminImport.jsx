@@ -194,24 +194,24 @@ export default function AdminImport() {
   return (
     <>
       <MobileHeader title="Import Hospital Data" />
-      <div className="min-h-screen bg-gradient-to-b from-slate-50 to-white">
+      <div className="min-h-screen bg-background">
       <div className="max-w-3xl mx-auto px-6 py-16">
         <div className="text-center mb-12">
-          <div className="inline-flex items-center justify-center w-16 h-16 bg-blue-100 rounded-2xl mb-6">
-            <Database className="w-8 h-8 text-blue-600" />
+          <div className="inline-flex items-center justify-center w-16 h-16 bg-primary/10 rounded-2xl mb-6">
+            <Database className="w-8 h-8 text-primary" />
           </div>
-          <h1 className="text-4xl font-bold text-gray-900 mb-4">Import Hospital Data</h1>
-          <p className="text-xl text-gray-600">
+          <h1 className="text-4xl font-bold text-foreground mb-4">Import Hospital Data</h1>
+          <p className="text-xl text-muted-foreground">
             Upload your CSV file to import hospital records
           </p>
         </div>
 
         {/* Upload Section */}
         {!results && (
-          <div className="bg-white rounded-2xl border border-gray-100 p-8 mb-8">
+          <div className="bg-white rounded-2xl border border-border p-8 mb-8">
             <div className="flex items-center gap-4 mb-6">
-              <FileSpreadsheet className="w-6 h-6 text-gray-400" />
-              <h2 className="text-xl font-semibold text-gray-900">Select CSV File</h2>
+              <FileSpreadsheet className="w-6 h-6 text-muted-foreground/60" />
+              <h2 className="text-xl font-semibold text-foreground">Select CSV File</h2>
             </div>
 
             <div className="mb-6">
@@ -242,7 +242,7 @@ export default function AdminImport() {
               disabled={!file || uploading || extracting || importing}
               aria-label="Start importing hospital data from selected CSV"
               aria-busy={uploading || extracting || importing}
-              className="w-full h-14 text-lg bg-blue-600 hover:bg-blue-700 gap-2"
+              className="w-full h-14 text-lg bg-gradient-to-r from-blue-600 to-cyan-500 hover:from-blue-700 hover:to-cyan-600 border-0 gap-2"
             >
               {uploading || extracting || importing ? (
                 <>
@@ -263,7 +263,7 @@ export default function AdminImport() {
             {(uploading || extracting || importing) && (
               <div className="mt-6">
                 <Progress value={progress} className="h-2" />
-                <p className="text-sm text-gray-600 text-center mt-2">{progress}% complete</p>
+                <p className="text-sm text-muted-foreground text-center mt-2">{progress}% complete</p>
               </div>
             )}
           </div>
@@ -275,20 +275,20 @@ export default function AdminImport() {
             <div className="inline-flex items-center justify-center w-20 h-20 bg-green-100 rounded-full mb-6">
               <CheckCircle className="w-10 h-10 text-green-600" />
             </div>
-            <h2 className="text-2xl font-bold text-gray-900 mb-4">Import Complete</h2>
+            <h2 className="text-2xl font-bold text-foreground mb-4">Import Complete</h2>
 
             <div className="grid grid-cols-3 gap-4 max-w-lg mx-auto mb-4">
               <div className="bg-white rounded-xl p-4">
-                <div className="text-3xl font-bold text-blue-600">{results.total}</div>
-                <div className="text-sm text-gray-600">Total Records</div>
+                <div className="text-3xl font-bold text-primary">{results.total}</div>
+                <div className="text-sm text-muted-foreground">Total Records</div>
               </div>
               <div className="bg-white rounded-xl p-4">
                 <div className="text-3xl font-bold text-green-600">{results.imported}</div>
-                <div className="text-sm text-gray-600">Imported</div>
+                <div className="text-sm text-muted-foreground">Imported</div>
               </div>
               <div className="bg-white rounded-xl p-4">
-                <div className="text-3xl font-bold text-gray-400">{results.skipped}</div>
-                <div className="text-sm text-gray-600">Skipped</div>
+                <div className="text-3xl font-bold text-muted-foreground/60">{results.skipped}</div>
+                <div className="text-sm text-muted-foreground">Skipped</div>
               </div>
             </div>
 
@@ -314,7 +314,7 @@ export default function AdminImport() {
             <Button
               onClick={() => navigate('/Hospitals')}
               aria-label="Go to the Hospitals list"
-              className="bg-blue-600 hover:bg-blue-700 min-h-[44px]"
+              className="bg-gradient-to-r from-blue-600 to-cyan-500 hover:from-blue-700 hover:to-cyan-600 border-0 min-h-[44px]"
             >
               View Hospitals
             </Button>

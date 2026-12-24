@@ -53,7 +53,7 @@ export default function NearbyAEDs() {
         <button
           onClick={getUserLocation}
           disabled={locatingUser}
-          className="flex items-center gap-2 text-sm font-medium text-blue-600 dark:text-blue-400 hover:underline disabled:opacity-60"
+          className="flex items-center gap-2 text-sm font-medium text-primary dark:text-blue-400 hover:underline disabled:opacity-60"
         >
           {locatingUser ? <Loader2 className="w-4 h-4 animate-spin" /> : <MapPin className="w-4 h-4" />}
           {locatingUser ? 'Finding your location...' : 'Find AEDs near me'}
@@ -76,7 +76,7 @@ export default function NearbyAEDs() {
                   href={`https://maps.google.com/?q=${aed.latitude},${aed.longitude}`}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="text-xs font-medium text-blue-600 dark:text-blue-400 underline"
+                  className="text-xs font-medium text-primary dark:text-blue-400 underline"
                 >
                   Directions
                 </a>

@@ -74,7 +74,7 @@ export default function StepTimer({ duration, label, onComplete }) {
             fill="none"
             stroke="currentColor"
             strokeWidth="8"
-            className="text-gray-200 dark:text-gray-700"
+            className="text-gray-200 dark:text-muted-foreground"
           />
           <circle
             cx="60" cy="60" r="54"
@@ -93,10 +93,10 @@ export default function StepTimer({ duration, label, onComplete }) {
             <CheckCircle className="w-10 h-10 text-green-500" />
           ) : (
             <>
-              <span className="text-3xl font-bold tabular-nums text-gray-900 dark:text-white">
+              <span className="text-3xl font-bold tabular-nums text-foreground dark:text-white">
                 {String(minutes).padStart(2, '0')}:{String(seconds).padStart(2, '0')}
               </span>
-              <span className="text-xs text-gray-500 mt-1">{label}</span>
+              <span className="text-xs text-muted-foreground mt-1">{label}</span>
             </>
           )}
         </div>
@@ -107,7 +107,7 @@ export default function StepTimer({ duration, label, onComplete }) {
           <button
             onClick={running ? pause : start}
             className={`flex items-center gap-2 px-6 py-3 rounded-xl font-medium text-white transition-colors min-h-[48px] ${
-              running ? 'bg-amber-500 hover:bg-amber-600' : 'bg-blue-600 hover:bg-blue-700'
+              running ? 'bg-amber-500 hover:bg-amber-600' : 'bg-gradient-to-r from-blue-600 to-cyan-500 hover:from-blue-700 hover:to-cyan-600 border-0'
             }`}
           >
             {running ? <Pause className="w-5 h-5" /> : <Play className="w-5 h-5" />}
@@ -116,7 +116,7 @@ export default function StepTimer({ duration, label, onComplete }) {
         )}
         <button
           onClick={reset}
-          className="flex items-center gap-2 px-4 py-3 rounded-xl font-medium bg-gray-100 text-gray-700 hover:bg-gray-200 dark:bg-gray-700 dark:text-gray-200 transition-colors min-h-[48px]"
+          className="flex items-center gap-2 px-4 py-3 rounded-xl font-medium bg-muted text-muted-foreground hover:bg-muted dark:bg-gray-700 dark:text-gray-200 transition-colors min-h-[48px]"
         >
           <RotateCcw className="w-5 h-5" />
           Reset
