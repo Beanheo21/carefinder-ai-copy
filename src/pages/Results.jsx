@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { createPageUrl } from '@/utils';
-import { useHospitals } from '@/hooks/useHospitals';
+import { useHospitalsNear } from '@/hooks/useHospitals';
 import { Loader2, MapPin, Navigation, List, Map as MapIcon } from 'lucide-react';
 import HospitalResultCard from '@/components/HospitalResultCard';
 import MobileHeader from '@/components/MobileHeader';
@@ -36,7 +36,7 @@ export default function Results() {
   // data existed on the server. Defaulting via destructuring instead (like
   // Hospitals.jsx and FindCare.jsx already do correctly) doesn't fool the
   // staleness tracking, so the real fetch always actually runs.
-  const { data: hospitals = [], isLoading, isError, refetch } = useHospitals();
+  const { data: hospitals = [], isLoading, isError, refetch } = useHospitalsNear({ latitude: userLat, longitude: userLng });
 
   const [sortedHospitals, setSortedHospitals] = useState([]);
   const [view, setView] = useState('list');
