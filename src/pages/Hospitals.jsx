@@ -1,6 +1,6 @@
-import { useState, useCallback, useMemo } from 'react';
+import { useState, useEffect, useCallback, useMemo } from 'react';
 import { useQueryClient } from '@tanstack/react-query';
-import { useHospitals, HOSPITALS_QUERY_KEY } from '@/hooks/useHospitals';
+import { useHospitalsNear, useHospitalsSearch, HOSPITALS_QUERY_KEY } from '@/hooks/useHospitals';
 import { Input } from '@/components/ui/input';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
@@ -47,7 +47,20 @@ export default function Hospitals() {
 
   const queryClient = useQueryClient();
 
-  const { data: hospitals = [], isLoading, isError, refetch } = useHospitals();
+  // Debounce the text query so each keystroke doesn't fire a server search.
+  const [debouncedSearch, setDebouncedSearch] = useState('');
+  useEffect(() => {
+    const id = setTimeout(() => setDebouncedSearch(searchQuery), 300);
+    return () => clearTimeout(id);
+  }, [searchQuery]);
+
+  // When the user taps "Find Nearby" we fetch a location box; otherwise we run
+  // a server-side search (empty term = a small capped list). Either way we pull
+  // a few hundred rows, never the whole ~16k table.
+  const near = useHospitalsNear(userLocation);
+  const searched = useHospitalsSearch(debouncedSearch, { enabled: !userLocation });
+  const active = userLocation ? near : searched;
+  const { data: hospitals = [], isLoading, isError, refetch } = active;
 
   const handleRefresh = useCallback(async () => {
     await queryClient.invalidateQueries({ queryKey: HOSPITALS_QUERY_KEY });
