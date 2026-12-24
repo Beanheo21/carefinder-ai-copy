@@ -88,22 +88,29 @@ export default function Layout({ children, currentPageName }) {
     return <TermsAgreement onAccept={handleAcceptTerms} />;
   }
 
-  const pageVariants = {
-    initial: (dir) => ({
-      x: dir === 0 ? 0 : dir > 0 ? '100%' : '-100%',
-      opacity: dir === 0 ? 0 : 1,
-    }),
-    animate: {
-      x: 0,
-      opacity: 1,
-      transition: { type: 'tween', duration: 0.28, ease: [0.25, 0.46, 0.45, 0.94] },
-    },
-    exit: (dir) => ({
-      x: dir === 0 ? 0 : dir > 0 ? '-30%' : '30%',
-      opacity: dir === 0 ? 0 : 0.5,
-      transition: { type: 'tween', duration: 0.28, ease: [0.25, 0.46, 0.45, 0.94] },
-    }),
-  };
+  // Smooth, consistent page transition — a gentle fade + lift + subtle scale
+  // on every navigation (feels polished whether you tap a tab or go back).
+  // Honors reduced-motion by collapsing to a quick fade.
+  const reduceMotion = typeof window !== 'undefined'
+    && window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+
+  const pageVariants = reduceMotion
+    ? {
+        initial: { opacity: 0 },
+        animate: { opacity: 1, transition: { duration: 0.15 } },
+        exit: { opacity: 0, transition: { duration: 0.1 } },
+      }
+    : {
+        initial: { opacity: 0, y: 10, scale: 0.99 },
+        animate: {
+          opacity: 1, y: 0, scale: 1,
+          transition: { duration: 0.32, ease: [0.22, 1, 0.36, 1] },
+        },
+        exit: {
+          opacity: 0, y: -8, scale: 0.995,
+          transition: { duration: 0.18, ease: [0.4, 0, 1, 1] },
+        },
+      };
 
   return (
     <div className="h-screen flex flex-col bg-background overflow-x-hidden">
